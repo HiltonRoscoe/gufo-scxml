@@ -1,0 +1,534 @@
+FILE references/REC-scxml-20150901.html
+SECTIONS
+state-chart-xml-scxml-state-machine-notation-for-control-abstraction		 State Chart XML (SCXML): State Machine Notation for Control Abstraction
+w3c-recommendation-1-september-2015	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 W3C Recommendation 1 September 2015
+abstract	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 Abstract
+status-of-this-document	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 Status of this Document
+w3c_process_revision	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 Table of Contents
+appendices	w3c_process_revision	 Appendices
+1-terminology	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 1 Terminology
+2-overview	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 2 Overview
+3-core-constructs	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 3 Core Constructs
+3-1-introduction	3-core-constructs	 3.1 Introduction
+3-1-1-basic-state-machine-notation	3-1-introduction	 3.1.1 Basic State Machine Notation
+3-1-2-compound-states	3-1-introduction	 3.1.2 Compound States
+3-1-3-parallel-states	3-1-introduction	 3.1.3 Parallel States
+S2Final	3-1-introduction	 3.1.4 Initial, Final, and History States
+3-1-5-type-and-transitions	3-1-introduction	 3.1.5 'Type' and Transitions
+s11	3-core-constructs	 3.2 <scxml>
+3-2-1-attribute-details	s11	 3.2.1 Attribute Details
+3-2-2-children	s11	 3.2.2 Children
+3-3-state	3-core-constructs	 3.3 <state>
+3-3-1-attribute-details	3-3-state	 3.3.1 Attribute Details
+3-3-2-children	3-3-state	 3.3.2 Children
+default-initial-state	3-core-constructs	 3.4 <parallel>
+3-4-1-attribute-details	default-initial-state	 3.4.1 Attribute Details
+3-4-2-children	default-initial-state	 3.4.2 Children
+3-5-transition	3-core-constructs	 3.5 <transition>
+3-5-1-attribute-details	3-5-transition	 3.5.1 Attribute Details
+3-5-2-children	3-5-transition	 3.5.2 Children
+3-6-initial	3-core-constructs	 3.6 <initial>
+3-6-1-attribute-details	3-6-initial	 3.6.1 Attribute Details
+3-6-2-children	3-6-initial	 3.6.2 Children
+3-7-final	3-core-constructs	 3.7 <final>
+3-7-1-attribute-details	3-7-final	 3.7.1 Attribute Details
+3-7-2-children	3-7-final	 3.7.2 Children
+3-8-onentry	3-core-constructs	 3.8 <onentry>
+3-8-1-attribute-details	3-8-onentry	 3.8.1 Attribute Details
+3-8-2-children	3-8-onentry	 3.8.2 Children
+3-9-onexit	3-core-constructs	 3.9 <onexit>
+3-9-1-attribute-details	3-9-onexit	 3.9.1 Attribute Details
+3-9-2-children	3-9-onexit	 3.9.2 Children
+3-10-history	3-core-constructs	 3.10 <history>
+3-10-1-attribute-details	3-10-history	 3.10.1 Attribute Details
+3-10-2-children	3-10-history	 3.10.2 Children
+3-11-legal-state-configurations-and-specifications	3-core-constructs	 3.11 Legal State Configurations and Specifications
+state-configuration	3-core-constructs	 3.12 SCXML Events
+3-12-1-event-descriptors	state-configuration	 3.12.1 Event Descriptors
+event-match	state-configuration	 3.12.2 Errors
+3-12-3-list-of-errors-and-events	state-configuration	 3.12.3 List of Errors and Events
+3-13-selecting-and-executing-transitions	3-core-constructs	 3.13 Selecting and Executing Transitions
+macrostep	3-core-constructs	 3.14 IDs
+4-executable-content	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 4 Executable Content
+4-1-introduction	4-executable-content	 4.1 Introduction
+4-2-raise	4-executable-content	 4.2 <raise>
+4-2-1-attribute-details	4-2-raise	 4.2.1 Attribute Details
+4-2-2-children	4-2-raise	 4.2.2 Children
+4-3-if	4-executable-content	 4.3 <if>
+4-3-1-attribute-details	4-3-if	 4.3.1 Attribute Details
+4-3-2-children	4-3-if	 4.3.2 Children
+4-4-elseif	4-executable-content	 4.4 <elseif>
+4-4-1-overview	4-4-elseif	 4.4.1 Overview
+4-5-else	4-executable-content	 4.5 <else>
+4-5-1-overview	4-5-else	 4.5.1 Overview
+4-5-2-attribute-details	4-5-else	 4.5.2 Attribute Details
+4-6-foreach	4-executable-content	 4.6 <foreach>
+4-6-1-overview	4-6-foreach	 4.6.1 Overview
+4-6-2-attribute-details	4-6-foreach	 4.6.2 Attribute Details
+4-6-3-children	4-6-foreach	 4.6.3 Children
+4-7-log	4-executable-content	 4.7 <log>
+4-7-1-overview	4-7-log	 4.7.1 Overview
+4-7-2-attribute-details	4-7-log	 4.7.2 Attribute Details
+4-7-3-children	4-7-log	 4.7.3 Children
+4-8-other-executable-content	4-executable-content	 4.8 Other Executable Content
+4-9-evaluation-of-executable-content	4-executable-content	 4.9 Evaluation of Executable Content
+4-10-extensibility-of-executable-content	4-executable-content	 4.10 Extensibility of Executable Content
+5-data-model-and-data-manipulation	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 5 Data Model and Data Manipulation
+5-1-introduction	5-data-model-and-data-manipulation	 5.1 Introduction
+5-2-datamodel	5-data-model-and-data-manipulation	 5.2 <datamodel>
+5-2-1-attribute-details	5-2-datamodel	 5.2.1 Attribute Details
+5-2-2-children	5-2-datamodel	 5.2.2 Children
+5-3-data	5-data-model-and-data-manipulation	 5.3 <data>
+5-3-1-attribute-details	5-3-data	 5.3.1 Attribute Details
+5-3-2-children	5-3-data	 5.3.2 Children
+5-3-3-data-binding	5-3-data	 5.3.3 Data Binding
+5-4-assign	5-data-model-and-data-manipulation	 5.4 <assign>
+5-4-1-attribute-details	5-4-assign	 5.4.1 Attribute Details
+5-4-2-children	5-4-assign	 5.4.2 Children
+5-5-donedata	5-data-model-and-data-manipulation	 5.5 <donedata>
+5-5-1-attribute-details	5-5-donedata	 5.5.1 Attribute Details
+5-5-2-children	5-5-donedata	 5.5.2 Children
+5-6-content	5-data-model-and-data-manipulation	 5.6 <content>
+5-6-1-attribute-details	5-6-content	 5.6.1 Attribute Details
+5-6-2-children	5-6-content	 5.6.2 Children
+5-7-param	5-data-model-and-data-manipulation	 5.7 <param>
+5-7-1-attribute-details	5-7-param	 5.7.1 Attribute Details
+5-7-2-children	5-7-param	 5.7.2 Children
+5-8-script	5-data-model-and-data-manipulation	 5.8 <script>
+5-8-1-attribute-details	5-8-script	 5.8.1 Attribute Details
+5-8-2-children	5-8-script	 5.8.2 Children
+5-9-expressions	5-data-model-and-data-manipulation	 5.9 Expressions
+5-9-1-conditional-expressions	5-9-expressions	 5.9.1 Conditional Expressions
+5-9-2-location-expressions	5-9-expressions	 5.9.2 Location Expressions
+5-9-3-legal-data-values-and-value-expressions	5-9-expressions	 5.9.3 Legal Data Values and Value Expressions
+5-9-4-errors-in-expressions	5-9-expressions	 5.9.4 Errors in Expressions
+5-10-system-variables	5-data-model-and-data-manipulation	 5.10 System Variables
+5-10-1-the-internal-structure-of-events	5-10-system-variables	 5.10.1 The Internal Structure of Events
+6-external-communications	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 6 External Communications
+6-1-introduction	6-external-communications	 6.1 Introduction
+6-2-send	6-external-communications	 6.2 <send>
+6-2-1-overview	6-2-send	 6.2.1 Overview
+6-2-2-attribute-details	6-2-send	 6.2.2 Attribute Details
+6-2-3-children	6-2-send	 6.2.3 Children
+6-2-4-the-target-of-send	6-2-send	 6.2.4 The Target of Send
+6-2-5-the-type-of-send	6-2-send	 6.2.5 The Type of Send
+6-2-6-message-content	6-2-send	 6.2.6 Message Content
+content	6-external-communications	 6.3 <cancel>
+6-3-1-attribute-details	content	 6.3.1 Attribute Details
+6-3-2-children	content	 6.3.2 Children
+6-4-invoke	6-external-communications	 6.4 <invoke>
+6-4-1-attribute-details	6-4-invoke	 6.4.1 Attribute Details
+6-4-2-children	6-4-invoke	 6.4.2 Children
+6-4-3-implementation-of-invoke	6-4-invoke	 6.4.3 Implementation of <invoke>
+6-4-4-data-sharing	6-4-invoke	 6.4.4 Data Sharing
+6-5-finalize	6-external-communications	 6.5 <finalize>
+6-5-1-attribute-details	6-5-finalize	 6.5.1 Attribute Details
+6-5-2-children	6-5-finalize	 6.5.2 Children
+a-conformance	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 A Conformance
+a-1-conforming-documents	a-conformance	 A.1 Conforming Documents
+a-2-conforming-processors	a-conformance	 A.2 Conforming Processors
+b-data-models	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 B Data Models
+b-1-the-null-data-model	b-data-models	 B.1 The Null Data Model
+b-1-1-data-model	b-1-the-null-data-model	 B.1.1 Data Model
+b-1-2-conditional-expressions	b-1-the-null-data-model	 B.1.2 Conditional Expressions
+b-1-3-location-expressions	b-1-the-null-data-model	 B.1.3 Location Expressions
+b-1-4-value-expressions	b-1-the-null-data-model	 B.1.4 Value Expressions
+b-1-5-scripting	b-1-the-null-data-model	 B.1.5 Scripting
+b-1-6-system-variables	b-1-the-null-data-model	 B.1.6 System Variables
+b-1-7-unsupported-elements	b-1-the-null-data-model	 B.1.7 Unsupported Elements
+b-2-the-ecmascript-data-model	b-data-models	 B.2 The ECMAScript Data Model
+b-2-1-data-model	b-2-the-ecmascript-data-model	 B.2.1 Data Model
+profitable	b-2-the-ecmascript-data-model	 B.2.2 Scoping
+b-2-3-conditional-expressions	b-2-the-ecmascript-data-model	 B.2.3 Conditional Expressions
+time	b-2-the-ecmascript-data-model	 B.2.4 Location Expressions
+employees	b-2-the-ecmascript-data-model	 B.2.5 Value Expressions
+myEvent	b-2-the-ecmascript-data-model	 B.2.6 <content>
+b-2-7-assign	b-2-the-ecmascript-data-model	 B.2.7 <assign>
+b-2-8-system-variables	b-2-the-ecmascript-data-model	 B.2.8 System Variables
+b-2-8-1-event-data	b-2-8-system-variables	 B.2.8.1 _event.data
+checkEventName	b-2-the-ecmascript-data-model	 B.2.9 Serialization
+b-2-10-scripting	b-2-the-ecmascript-data-model	 B.2.10 Scripting
+b-2-11-foreach	b-2-the-ecmascript-data-model	 B.2.11 <foreach>
+N112FD	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 C Event I/O Processors
+c-1-scxml-event-i-o-processor	N112FD	 C.1 SCXML Event I/O Processor
+c-1-1-ioprocessors-value	c-1-scxml-event-i-o-processor	 C.1.1 _ioprocessors Value
+c-1-2-examples	c-1-scxml-event-i-o-processor	 C.1.2 Examples
+jsoncontent	N112FD	 C.2 Basic HTTP Event I/O Processor
+c-2-1-receiving-events	jsoncontent	 C.2.1 Receiving Events
+c-2-2-sending-events	jsoncontent	 C.2.2 Sending Events
+c-2-3-ioprocessors-value	jsoncontent	 C.2.3 _ioprocessors Value
+d-algorithm-for-scxml-interpretation	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 D Algorithm for SCXML Interpretation
+InformalSemantics	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	Informal Semantics
+PrelimaryDefinitions	InformalSemantics	Preliminary definitions
+PrinciplesandConstraints	InformalSemantics	Principles and Constraints
+Algorithm	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	Algorithm
+Datatypes	Algorithm	Datatypes
+GlobalVariables	Algorithm	Global variables
+Predicates	Algorithm	Predicates
+ProceduresandFunctions	Algorithm	Procedures and Functions
+interpret	ProceduresandFunctions	 procedure  interpret(scxml,id)
+mainEventLoop	ProceduresandFunctions	 procedure  mainEventLoop()
+exitInterpreter	ProceduresandFunctions	 procedure  exitInterpreter()
+selectEventlessTransitions	ProceduresandFunctions	 function  selectEventlessTransitions()
+selectTransitions	ProceduresandFunctions	 function  selectTransitions(event)
+removeConflictingTransitions	ProceduresandFunctions	 function  removeConflictingTransitions(enabledTransitions)
+microstepProcedure	ProceduresandFunctions	 procedure  microstep(enabledTransitions)
+exitStates	ProceduresandFunctions	 procedure  exitStates(enabledTransitions)
+computeExitSet	ProceduresandFunctions	 procedure  computeExitSet(enabledTransitions)
+executeTransitionContent	ProceduresandFunctions	 procedure  executeTransitionContent(enabledTransitions)
+enterStates	ProceduresandFunctions	 procedure  enterStates(enabledTransitions)
+computeEntrySet	ProceduresandFunctions	 procedure  computeEntrySet(transitions, statesToEnter, statesForDefaultEntry, defaultHistoryContent)
+addDescendantStatesToEnter	ProceduresandFunctions	 procedure  addDescendantStatesToEnter(state,statesToEnter,statesForDefaultEntry, defaultHistoryContent)
+addAncestorStatesToEnter	ProceduresandFunctions	 procedure  addAncestorStatesToEnter(state, ancestor, statesToEnter, statesForDefaultEntry, defaultHistoryContent)
+isInFinalState	ProceduresandFunctions	 procedure  isInFinalState(s)
+getTransitionDomain	ProceduresandFunctions	 function  getTransitionDomain(transition)
+findLCCA	ProceduresandFunctions	 function  findLCCA(stateList)
+getEffectiveTargetStates	ProceduresandFunctions	 function  getEffectiveTargetStates(transition)
+getProperAncestors	ProceduresandFunctions	 function  getProperAncestors(state1, state2)
+isDescendant	ProceduresandFunctions	 function  isDescendant(state1, state2)
+getChildStates	ProceduresandFunctions	 function  getChildStates(state1)
+e-schema	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 E Schema
+f-related-work	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 F Related Work
+g-examples	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 G Examples
+g-1-language-overview	g-examples	 G.1 Language Overview
+Test2Sub1	g-examples	 G.2 Microwave Example
+cooking	g-examples	 G.3 Microwave Example (Using parallel)
+open	g-examples	 G.4 Calculator Example
+frac2	g-examples	 G.5 Examples of Invoke and finalize
+NewDealer	g-examples	 G.6 Inline Content and Namespaces
+g-7-custom-action-elements	g-examples	 G.7 Custom Action Elements
+h-mime-type	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 H MIME Type
+h-1-registration-of-mime-media-type-application-scxml-xml	h-mime-type	 H.1 Registration of MIME media type application/scxml+xml
+h-2-fragment-identifiers	h-mime-type	 H.2 Fragment Identifiers
+i-references	state-chart-xml-scxml-state-machine-notation-for-control-abstraction	 I References
+i-1-normative-references	i-references	 I.1 Normative References
+Schema	i-references	 I.2 Informative References
+PRODUCTIONS
+PROVISIONS
+1-terminology	MUST	The key words MUST , MUST NOT , REQUIRED , SHALL , SHALL NOT , SHOULD , SHOULD NOT , RECOMMENDED , MAY , and OPTIONAL in this specification are to be interpreted as described in [RFC 2119] .
+3-2-1-attribute-details	MUST	xmlns true none URI none The value MUST be "http://www.w3.org/2005/07/scxml".
+3-2-1-attribute-details	MUST	version true none decimal none The value MUST be "1.0" datamodel false none NMTOKEN platform-specific "null", "ecmascript", "xpath" or other platform-defined values.
+3-2-2-children	MUST	The SCXML processor MUST terminate processing when the state machine reaches this state.
+3-2-2-children	MUST	5.8 <script> A conformant SCXML document MUST have at least one <state>, <parallel> or <final> child.
+3-2-2-children	MUST	At system initialization time, the SCXML Processor MUST enter the states specified by the 'initial' attribute, if it is present.
+3-2-2-children	MUST	If it is not present, the Processor MUST enter the first state in document order.
+3-2-2-children	SHOULD	Platforms SHOULD document their default data model.
+3-3-1-attribute-details	MUST NOT	initial false MUST NOT be specified in conjunction with the <initial> element.
+3-3-1-attribute-details	MUST NOT	MUST NOT occur in atomic states.
+3-3-2-children	MAY	] In a conformant SCXML document, a compound state MAY specify either an "initial" attribute or an <initial> element, but not both.
+3-5-2-children	MUST	See 4 Executable Content A conformant SCXML document MUST specify at least one of 'event', 'cond' or 'target'.
+3-6-2-children	MUST NOT	In a conformant SCXML document, this transition MUST NOT contain 'cond' or 'event' attributes, and MUST specify a non-null 'target' whose value is a valid state specification consisting solely of descendants of the containing state (see 3.11 Legal State Configurations and Specifications for details).
+3-6-2-children	MAY	This transition MAY contain executable content.
+3-7-2-children	MUST	When the state machine enters the <final> child of a <state> element, the SCXML Processor MUST generate the event done.state.
+3-7-2-children	MUST	Immediately thereafter, if the parent <state> is a child of a <parallel> element, and all of the <parallel>'s other children are also in final states, the Processor MUST generate the event done.state.
+3-7-2-children	MUST	When the state machine reaches the <final> child of an <scxml> element, it MUST terminate.
+3-7-2-children	MUST	If the SCXML session was triggered as the result by an <invoke> element in another session, the SCXML processor MUST generate the event done.invoke.
+3-8-2-children	MUST	The SCXML processor MUST execute the <onentry> handlers of a state in document order when the state is entered.
+3-8-2-children	MUST	In doing so, it MUST treat each handler as a separate block of executable content.
+3-9-2-children	MUST	The SCXML processor MUST execute the <onexit> handlers of a state in document order when the state is exited.
+3-9-2-children	MUST	In doing so, it MUST treat each handler as a separate block of executable content.
+3-10-2-children	MUST NOT	In a conformant SCXML document, this transition MUST NOT contain 'cond' or 'event' attributes, and MUST specify a non-null 'target' whose value is a valid state specification (see 3.11 Legal State Configurations and Specifications ).
+3-10-2-children	MAY	This transition MAY contain executable content.
+3-10-2-children	MUST	If 'type' is "shallow", then the 'target' of this <transition> MUST contain only immediate children of the parent state.
+3-10-2-children	MUST	Otherwise it MUST contain only descendants of the parent.
+3-10-2-children	MUST	(Note that under the definition of a legal state specification, if the parent of the history element is <state> and the default state specification contains a multiple states, then, in a conformant SCXML document, the 'type' of the history element MUST be "deep" and the states MUST be atomic descendants of a <parallel> element that is itself a descendant of the parent <state> element.) If the 'type' of a <history> element is "shallow", the SCXML processor MUST record the immediately active children of its parent before taking any transition that exits the parent.
+3-10-2-children	MUST	If the 'type' of a <history> element is "deep", the SCXML processor MUST record the active atomic descendants of the parent before taking any transition that exits the parent.
+3-10-2-children	MUST	If it has, the SCXML processor MUST behave as if the transition had taken the stored state configuration for that history state as its target.
+3-10-2-children	MUST	If it has not, the SCXML processor MUST behave as if the transition had taken the default stored state configuration for that history state as its target.
+3-10-2-children	MUST	The Process MUST execute any executable content in the transition after the parent state's onentry handlers, and, in the case where the history pseudo-state is the target of an <initial> transition, the executable content inside the <initial> transition.
+3-10-2-children	MAY	(Note that in a conformant SCXML document, a <state> or <parallel> element MAY have both "deep" and "shallow" <history> children.)
+3-11-legal-state-configurations-and-specifications	MUST	Each transition that the state machine takes thereafter places the state machine in another state configuration (which need not be distinct from the former one.) A conformant SCXML document MUST place the state machine only in legal state configurations, where a legal state configuration is one that meets the following conditions: The configuration contains exactly one child of the <scxml> element.
+3-11-legal-state-configurations-and-specifications	MUST	(Note that the process of adding default initial descendants is recursive, since the 'initial' value may itself be non-atomic.) In a conformant SCXML document, the value of an 'initial' attribute or the 'target' of a <transition> MUST either be empty or contain a legal state specification.
+3-11-legal-state-configurations-and-specifications	MUST	In a conformant SCXML document, there is an additional requirement on the value of the 'initial' attribute of a <state> and on the 'target' of a <transition> inside an <initial> or <history> element: all the states MUST be descendants of the containing <state> or <parallel> element.
+state-configuration	MUST	The internal structure of events is platform-specific as long as the following external interface is observed: The SCXML processor MUST make the data contained in an event accessible via the '_event' variable, as specified in 5.10 System Variables .
+state-configuration	MUST	The SCXML processor MUST make the event's name accessible via the '_event' variable, as specified in 5.10 System Variables .
+state-configuration	MUST	The SCXML processor MUST use this same name value to match against the 'event' attribute of transitions.
+state-configuration	MAY	Platforms MAY extend the names of these automatically generated events by adding a suffix.
+3-12-1-event-descriptors	MAY	For compatibility with CCXML, and to make the prefix matching possibly more clear to a reader of the SCXML document, an event descriptor MAY also end with the wildcard '.*', which matches zero or more tokens at the end of the processed event's name.
+event-match	MUST	Once the SCXML processor has begun executing a well-formed SCXML document, it MUST signal any errors that occur by raising SCXML events whose names begin with 'error.'.
+event-match	MUST	the processor MUST place these events in the internal event queue and MUST process them like any other event.
+event-match	MAY	Therefore applications and platforms MAY extend the set of errors defined in this specification in two ways.
+event-match	MAY	In addition, platforms MAY include additional information about the nature of the error in the 'data' field of the event.
+3-13-selecting-and-executing-transitions	MUST	] To execute a microstep, the SCXML Processor MUST execute the transitions in the corresponding optimal enabled transition set.
+3-13-selecting-and-executing-transitions	MUST	To execute a set of transitions, the SCXML Processor MUST first exit all the states in the transitions' exit set in exit order .
+3-13-selecting-and-executing-transitions	MUST	It MUST then execute the executable content contained in the transitions in document order.
+3-13-selecting-and-executing-transitions	MUST	It MUST then enter the states in the transitions' entry set in entry order .
+3-13-selecting-and-executing-transitions	MUST	To exit a state, the SCXML Processor MUST execute the executable content in the state's <onexit> handler.
+3-13-selecting-and-executing-transitions	MUST	Then it MUST cancel any ongoing invocations that were triggered by that state.
+3-13-selecting-and-executing-transitions	MUST	Finally, the Processor MUST remove the state from the active state's list.
+3-13-selecting-and-executing-transitions	MUST	To enter a state, the SCXML Processor MUST add the state to the active state's list.
+3-13-selecting-and-executing-transitions	MUST	Then it MUST execute the executable content in the state's <onentry> handler.
+3-13-selecting-and-executing-transitions	MUST	If the state is a default entry state and has an <initial> child, the SCXML Processor MUST then execute the executable content in the <initial> child's <transition>.
+3-13-selecting-and-executing-transitions	MUST	At startup, the SCXML Processor MUST place the state machine in the configuration specified by the 'initial' attribute of the <scxml> element.
+3-13-selecting-and-executing-transitions	MUST	After entering the initial configuration, and after executing each microstep, the SCXML Processor MUST check the state configuration for <final> states that it has entered during the microstep.
+3-13-selecting-and-executing-transitions	MUST	If it has entered a <final> state that is a child of <scxml>, it MUST halt processing.
+3-13-selecting-and-executing-transitions	MUST	If it has entered a <final> state that is a child of a compound state, it MUST generate the event done.state.
+3-13-selecting-and-executing-transitions	MUST	If the compound state is itself the child of a <parallel> element, and all the <parallel> element's other children are in final states, the Processor MUST generate the event done.state.
+3-13-selecting-and-executing-transitions	MUST	After checking the state configuration, the Processor MUST select the optimal transition set enabled by NULL in the current configuration.
+3-13-selecting-and-executing-transitions	MUST	If the set is not empty, it MUST execute it as a microstep.
+3-13-selecting-and-executing-transitions	MUST	If the set is empty, the Processor MUST remove events from the internal event queue until the queue is empty or it finds an event that enables a non-empty optimal transition set in the current configuration.
+3-13-selecting-and-executing-transitions	MUST	If it finds such a set, the processor MUST then execute it as a microstep.
+3-13-selecting-and-executing-transitions	MUST	(Otherwise the internal event queue is empty and the Processor has completed a macrostep.) After completing a macrostep, the SCXML Processor MUST execute in document order the <invoke> handlers in all states that have been entered since the completion of the last macrostep.
+3-13-selecting-and-executing-transitions	MUST	Then the Processor MUST remove events from the external event queue, waiting till events appear if necessary, until it finds one that enables a non-empty optimal transition set in the current configuration.
+3-13-selecting-and-executing-transitions	MUST	The Processor MUST then execute that set as a microstep.
+macrostep	MUST	[This section is normative.] In a conformant SCXML document, the values of all attributes of type "id" MUST be unique within the session.
+macrostep	MUST	When such an attribute is defined to be optional and the author omits it, then, for elements other than <send> and <invoke>, the SCXML processor MUST generate a unique id automatically at document load time.
+macrostep	MUST	In a conformant SCXML document, they MUST be unique within the session, but in the case where the author does not provide them, the processor MUST generate a new unique ID not at load time but each time the element is executed .
+macrostep	MAY	The SCXML processor MAY generate all other ids in any format, as long as they are unique.
+4-2-2-children	MUST	The SCXML processor MUST place the event that is generated at the rear of the session's internal event queue.
+4-3-2-children	MAY	In a conformant SCXML document, a partition MAY be empty.
+4-3-2-children	MUST	In a conformant SCXML document, <else> MUST occur after all <elseif> tags.
+4-3-2-children	MUST	When the <if> element is executed, the SCXML processor MUST execute the first partition in document order that is defined by a tag whose 'cond' attribute evaluates to true, if there is one.
+4-3-2-children	MUST	Otherwise, it MUST execute the partition defined by the <else> tag, if there is one.
+4-3-2-children	MUST NOT	Otherwise it MUST NOT execute any of the executable content.
+4-6-3-children	MUST	(Note that they are considered to be part of the same block of executable content as the parent <foreach> element.) The SCXML processor MUST declare a new variable if the one specified by 'item' is not already defined.
+4-6-3-children	MUST	If 'index' is present, the SCXML processor MUST declare a new variable if the one specified by 'index' is not already defined.
+4-6-3-children	MUST	If 'array' does not evaluate to a legal iterable collection, or if 'item' does not specify a legal variable name, the SCXML processor MUST terminate execution of the <foreach> element and the block that contains it, and place the error error.execution on the internal event queue.
+4-6-3-children	MUST	The SCXML processor MUST act as if it has made a shallow copy of the collection produced by the evaluation of 'array'.
+4-6-3-children	MUST NOT	Specifically, modifications to the collection during the execution of <foreach> MUST NOT affect the iteration behavior.
+4-6-3-children	MUST	The SCXML processor MUST start with the first item in the collection and proceed to the last item in the iteration order that is defined for the collection.
+4-6-3-children	MUST	) For each item in turn, the processor MUST assign it to the item variable.
+4-6-3-children	MAY	(Note that the assigned value MAY be null or undefined if the collection contains a null or undefined item.) After making the assignment, the SCXML processor MUST evaluate its child executable content.
+4-6-3-children	MUST	It MUST then proceed to the next item in iteration order.
+4-6-3-children	MUST	If the evaluation of any child element causes an error, the processor MUST cease execution of the <foreach> element and the block that contains it.
+4-7-3-children	MUST	The SCXML processor MUST ensure that <log> has no side-effects on document interpretation.
+4-8-other-executable-content	MAY	They MAY occur wherever executable content is allowed and MUST NOT occur anyplace else.
+4-9-evaluation-of-executable-content	MAY	[This section is normative.] Wherever executable content is permitted, an arbitrary number of elements MAY occur.
+4-9-evaluation-of-executable-content	MUST	The SCXML processor MUST execute the elements of a block in document order.
+4-9-evaluation-of-executable-content	MUST NOT	If the processing of an element causes an error to be raised, the processor MUST NOT process the remaining elements of the block.
+4-10-extensibility-of-executable-content	MAY	[This section is normative.] Implementations MAY provide additional executable content corresponding to special features of their implementations.
+4-10-extensibility-of-executable-content	MUST NOT	The functionality of such platform-specific content is not restricted, except that it MUST NOT cause transitions or any form of change of state (except indirectly, by raising events that trigger transitions).
+4-10-extensibility-of-executable-content	MUST NOT	In a conformant SCXML document any extensions to executable content MUST NOT be defined the 'scxml' namespace.
+5-3-2-children	MAY	In a conformant SCXML document, a <data> element MAY have either a 'src' or an 'expr' attribute, but MUST NOT have both.
+5-3-2-children	MUST NOT	Furthermore, if either attribute is present, the element MUST NOT have any children.
+5-3-2-children	MUST	The SCXML Processor MUST use any values provided by the environment at instantiation time in place of those contained in the top-level <data> elements.
+5-3-2-children	MUST	If the 'expr' attribute is present, the Platform MUST evaluate the corresponding expression at the time specified by the 'binding' attribute of <scxml> and MUST assign the resulting value as the value of the data element.
+5-3-2-children	MUST	If the 'src' attribute is present, the Platform MUST fetch the specified object at the time specified by the 'binding' attribute of <scxml> and MUST assign it as the value of the data element.
+5-3-2-children	MUST	If child content is specified, the Platform MUST assign it as the value of the data element at the time specified by the 'binding' attribute of <scxml>.
+5-3-2-children	MUST	If the value specified for a <data> element (by 'src', children, or the environment) is not a legal data value, the SCXML Processor MUST raise place error.execution in the internal event queue and MUST create an empty data element in the data model with the specified id.
+5-3-2-children	MAY	Implementations MAY predeclare and predefine variables in the data model.
+5-3-2-children	SHOULD NOT	However, conformant SCXML implementations SHOULD NOT assume the existence of any predeclared or predefined variables (i.e., ones not explicitly defined by <data>).
+5-3-3-data-binding	MUST	When 'binding' is assigned the value "early" (the default), the SCXML Processor MUST create all data elements and assign their initial values at document initialization time.
+5-3-3-data-binding	MUST	When 'binding' is assigned the value "late", the SCXML Processor MUST create the data elements at document initialization time, but MUST assign the specified initial value to a given data element only when the state that contains it is entered for the first time, before any <onentry> markup.
+5-4-2-children	MUST	A conformant SCXML document MUST specify either "expr" or children of <assign>, but not both.
+5-4-2-children	MUST	If the location expression does not denote a valid location in the data model or if the value specified (by 'expr' or children) is not a legal value for the location specified, the SCXML Processor MUST place the error 'error.execution' in the internal event queue.
+5-4-2-children	MUST	Otherwise, the SCXML Processor MUST place the specified value at the specified location.
+5-4-2-children	MAY	Note also that data models MAY support additional attributes for <assign> beyond those specified here.
+5-5-2-children	MUST	A conformant SCXML document MUST specify either a single <content> element or one or more <param> elements as children of <donedata>, but not both.
+5-5-2-children	MUST	In cases where the SCXML Processor generates a 'done' event upon entry into the final state, it MUST evaluate the <donedata> elements <param> or <content> children and place the resulting data in the _event.data field.
+5-5-2-children	SHOULD	In other cases (namely when the <final> element is a child of <scxml> and the state machine has not been triggered by <invoke>), the SCXML Processor SHOULD return the data to the environment in an implementation-dependent manner.
+5-6-2-children	MUST NOT	A conformant SCXML document MUST NOT specify both the 'expr' attribute and child content.
+5-6-2-children	MAY	When present, the children of <content> MAY consist of text, XML from any namespace, or a mixture of both.
+5-6-2-children	MUST	When the SCXML Processor evaluates the <content> element, if the 'expr' value expression is present, the Processor MUST evaluate it and use the result as the output of the <content> element.
+5-6-2-children	MUST	If the evaluation of 'expr' produces an error, the Processor MUST place error.execution in the internal event queue and use the empty string as the value of the <content> element.
+5-6-2-children	MUST	If the 'expr' attribute is not present, the Processor MUST use the children of <content> as the output.
+5-7-1-attribute-details	MUST	A conformant SCXML document MUST specify either the 'expr' attribute of <param> or the 'location' attribute, but MUST NOT specify both.
+5-7-1-attribute-details	MUST	If the 'location' attribute does not refer to a valid location in the data model, or if the evaluation of the 'expr' produces an error, the SCXML Processor MUST place the error 'error.execution' on the internal event queue and MUST ignore the name and value.
+5-8-2-children	MUST	A conformant SCXML document MUST specify either the 'src' attribute or child content, but not both.
+5-8-2-children	MUST	If 'src' is specified, the SCXML Processor MUST download the script from the specified location at load time.
+5-8-2-children	MUST	If the script can not be downloaded within a platform-specific timeout interval, the document is considered non-conformant, and the platform MUST reject it.
+5-8-2-children	MUST	The SCXML Processor MUST evaluate any <script> element that is a child of <scxml> at document load time.
+5-8-2-children	MUST	It MUST evaluate all other <script> elements as part of normal executable content evaluation.
+5-8-2-children	MAY	In a conformant SCXML document, the name of any script variable MAY be used as a location expression (see 5.9.2 Location Expressions ).
+5-9-expressions	MUST	When "late" data binding is used, accessing data substructure in expressions before the corresponding <data> element is loaded MUST yield the same execution-time behavior as accessing non-existent data substructure in a loaded <data> instance.
+5-9-1-conditional-expressions	MUST	If a conditional expression cannot be evaluated as a boolean value ('true' or 'false') or if its evaluation causes an error, the SCXML Processor MUST treat the expression as if it evaluated to 'false' and MUST place the error 'error.execution' in the internal event queue.
+5-9-1-conditional-expressions	MUST	The set of operators in conditional expressions varies depending on the data model, but all data models MUST support the 'In()' predicate, which takes a state ID as its argument and returns true if the state machine is in that state.
+5-9-1-conditional-expressions	SHOULD NOT	Conditional expressions in conformant SCXML documents SHOULD NOT have side effects.
+5-9-2-location-expressions	MUST	If a location expression cannot be evaluated to yield a valid location, the SCXML processor MUST place the error 'error.execution' in the internal event queue.
+5-9-3-legal-data-values-and-value-expressions	MUST	If a value expression does not return a legal data value, the SCXML Processor MUST place the error 'error.execution' in the internal event queue.
+5-9-4-errors-in-expressions	MAY	The SCXML Processor MAY reject documents containing syntactically ill-formed expressions at document load time, or it MAY wait and place 'error.execution' in the internal event queue at runtime when the expressions are evaluated.
+5-9-4-errors-in-expressions	MUST	If the processor waits until it evaluates the expressions at runtime to raise errors, it MUST raise errors caused by expressions returning illegal values at the points at which the expressions are to be evaluated.
+5-10-system-variables	MUST	[This section is normative.] The SCXML Processor MUST maintain a protected portion of the data model containing information that can be useful to applications.
+5-10-system-variables	MUST	Implementations MUST provide the following system variables, and MAY support others.
+5-10-system-variables	MUST	The SCXML Processor MUST use the variable '_event' to hold a structure containing the current event's name and any data contained in the event (see 5.10.1 The Internal Structure of Events .
+5-10-system-variables	MUST	The SCXML Processor MUST bind the _event variable when an event is pulled off the internal or external event queue to be processed, and MUST keep the variable bound to that event until another event is processed.
+5-10-system-variables	MUST NOT	In these cases, _event will be bound to the last event that was matched against a transition.) The SCXML Processor MUST NOT bind _event at initialization time until the first event is processed.
+5-10-system-variables	MUST	If the data in the event is not a legal instance of the data model language, and the Processor cannot translate it into one, then the Processor MUST place the error 'error.execution' in the internal event queue at the point at which it attempts to bind _event.
+5-10-system-variables	MUST	In this case, the Processor MUST leave the event data part of the _event structure unbound.
+5-10-system-variables	MUST	The SCXML Processor MUST bind the variable _sessionid at load time to the system-generated id for the current SCXML session.
+5-10-system-variables	MUST	(This is of type NMTOKEN.) The Processor MUST keep the variable bound to this value until the session terminates.
+5-10-system-variables	MUST	The SCXML Processor MUST bind the variable _name at load time to the value of the 'name' attribute of the <scxml> element.
+5-10-system-variables	MUST	The Processor MUST keep the variable bound to this value until the session terminates.
+5-10-system-variables	MUST	The SCXML Processor MUST bind the variable _ioprocessors to a set of values, one for each Event I/O Processor that it supports.
+5-10-system-variables	MUST	The Processor MUST keep the variable bound to this set of values until the session terminates.
+5-10-system-variables	MUST	The Processor MUST place all platform-specific system variables underneath it.
+5-10-system-variables	MUST NOT	A conformant SCXML document MUST NOT contain ids beginning with '_' in the <data> element.
+5-10-system-variables	MUST	Platforms MUST place all platform-specific system variables under the '_x' root.
+5-10-system-variables	MUST	The Processor MUST cause any attempt to change the value of a system variable to fail and MUST place the error 'error.execution' on the internal event queue when such an attempt is made.
+5-10-1-the-internal-structure-of-events	MUST	The SCXML Processor MUST ensure that the following fields are present in all events, whether internal or external.
+5-10-1-the-internal-structure-of-events	MUST	The SCXML Processor MUST set the name field to the name of this event.
+5-10-1-the-internal-structure-of-events	MUST	The SCXML Processor MUST set it to: "platform" (for events raised by the platform itself, such as error events), "internal" (for events raised by <raise> and <send> with target '_internal') or "external" (for all other events).
+5-10-1-the-internal-structure-of-events	MUST	If the sending entity has specified a value for this, the Processor MUST set this field to that value (see C Event I/O Processors for details).
+5-10-1-the-internal-structure-of-events	MUST	Otherwise, in the case of error events triggered by a failed attempt to send an event, the Processor MUST set this field to the send id of the triggering <send> element.
+5-10-1-the-internal-structure-of-events	MUST	Otherwise it MUST leave it blank.
+5-10-1-the-internal-structure-of-events	SHOULD	For external events, the SCXML Processor SHOULD set this field to a value which, when used as the value of 'target', will allow the receiver of the event to <send> a response back to the originating entity via the Event I/O Processor specified in 'origintype'.
+5-10-1-the-internal-structure-of-events	MUST	For internal and platform events, the Processor MUST leave this field blank.
+5-10-1-the-internal-structure-of-events	SHOULD	For external events, the SCXML Processor SHOULD set this field to a value which, when used as the value of 'type', will allow the receiver of the event to <send> a response back to the originating entity at the URI specified by 'origin'.
+5-10-1-the-internal-structure-of-events	MUST	For internal and platform events, the Processor MUST leave this field blank.
+5-10-1-the-internal-structure-of-events	MUST	If this event is generated from an invoked child process, the SCXML Processor MUST set this field to the invoke id of the invocation that triggered the child process.
+5-10-1-the-internal-structure-of-events	MUST	Otherwise it MUST leave it blank.
+5-10-1-the-internal-structure-of-events	SHOULD	The receiving SCXML Processor SHOULD reformat this data to match its data model, but MUST NOT otherwise modify it.
+5-10-1-the-internal-structure-of-events	MUST	If the conversion is not possible, the Processor MUST leave the field blank and MUST place an error 'error.execution' in the internal event queue.
+6-2-2-attribute-details	MUST	If this attribute is present, the SCXML Processor MUST evaluate it when the parent <send> element is evaluated and treat the result as if it had been entered as the value of 'event'.
+6-2-2-attribute-details	MUST	If this attribute is present, the SCXML Processor MUST evaluate it when the parent <send> element is evaluated and treat the result as if it had been entered as the value of 'target'.
+6-2-2-attribute-details	MUST	If this attribute is present, the SCXML Processor MUST evaluate it when the parent <send> element is evaluated and treat the result as if it had been entered as the value of 'type'.
+6-2-2-attribute-details	MUST	If this attribute is present, the SCXML Processor MUST evaluate it when the parent <send> element is evaluated and treat the result as if it had been entered as the value of 'delay'.
+6-2-3-children	MUST	The SCXML Processor MUST evaluate this element when the parent <send> element is evaluated and pass the resulting data to the external service when the message is delivered.
+6-2-3-children	MUST	The SCXML Processor MUST evaluate this element when the parent <send> element is evaluated and pass the resulting data to the external service when the message is delivered.
+6-2-3-children	MUST	A conformant SCXML document MUST specify exactly one of 'event', 'eventexpr' and <content>.
+6-2-3-children	MUST NOT	A conformant document MUST NOT specify "namelist" or <param> with <content>.
+6-2-3-children	MUST	The SCXML Processor MUST include all attributes and values provided by <param> or 'namelist' even if duplicates occur.
+6-2-3-children	MUST	If 'idlocation' is present, the SCXML Processor MUST generate an id when the parent <send> element is evaluated and store it in this location.
+6-2-3-children	MUST	If a delay is specified via 'delay' or 'delayexpr', the SCXML Processor MUST interpret the character string as a time interval.
+6-2-3-children	MUST	It MUST dispatch the message only when the delay interval elapses.
+6-2-3-children	MUST	(Note that the evaluation of the send tag will return immediately.) The Processor MUST evaluate all arguments to <send> when the <send> element is evaluated, and not when the message is actually dispatched.
+6-2-3-children	MUST	If the evaluation of <send>'s arguments produces an error, the Processor MUST discard the message without attempting to deliver it.
+6-2-3-children	MUST	If the SCXML session terminates before the delay interval has elapsed, the SCXML Processor MUST discard the message without attempting to deliver it.
+6-2-4-the-target-of-send	MUST	If the value of the 'target' or 'targetexpr' attribute is not supported or invalid, the Processor MUST place the error error.execution on the internal event queue.
+6-2-4-the-target-of-send	MUST	If it is unable to dispatch the message, the Processor MUST place the error error.communication on the internal event queue.
+6-2-5-the-type-of-send	MUST	The type of the <send> operation specifies the method that the SCXML processor MUST use to deliver the message to its target.
+6-2-5-the-type-of-send	MAY	A conformant SCXML document MAY use either the 'type' or the 'typeexpr' attribute to define the type.
+6-2-5-the-type-of-send	MUST	If neither the 'type' nor the 'typeexpr' is defined, the SCXML Processor MUST assume the default value of http://www.w3.org/TR/scxml/#SCXMLEventProcessor.
+6-2-5-the-type-of-send	MUST	If the SCXML Processor does not support the type that is specified, it MUST place the event error.execution on the internal event queue.
+6-2-5-the-type-of-send	MUST	SCXML Processors MUST support the following type: Value Details http://www.w3.org/TR/scxml/#SCXMLEventProcessor Target is an SCXML session.
+6-2-5-the-type-of-send	MAY	Processors MAY support other types such as web-services, SIP or basic HTTP GET.
+6-2-5-the-type-of-send	SHOULD	When they do so, they SHOULD assign such types the URI of the description of the relevant Event I/O Processor.
+6-2-5-the-type-of-send	MAY	Processors MAY define short form notations as an authoring convenience (e.g., "scxml" as equivalent to http://www.w3.org/TR/scxml/#SCXMLEventProcessor).
+6-2-6-message-content	MUST	The sending SCXML Interpreter MUST not alter the content of the <send> and MUST include it in the message that it sends to the destination specified in the target attribute of <send>.
+content	MUST NOT	The SCXML Processor MUST NOT allow <cancel> to affect events that were not raised in the same session.
+content	SHOULD	The Processor SHOULD make its best attempt to cancel all delayed events with the specified id.
+6-3-1-attribute-details	MUST	If this attribute is present, the SCXML Processor MUST evaluate it when the parent <cancel> element is evaluated and treat the result as if it had been entered as the value of 'sendid'.
+6-3-1-attribute-details	MUST	A conformant SCXML document MUST specify exactly one of sendid or sendidexpr.
+6-4-1-attribute-details	MUST	If this attribute is present, the SCXML Processor MUST evaluate it when the parent <invoke> element is evaluated and treat the result as if it had been entered as the value of 'type'.
+6-4-1-attribute-details	MUST	If this attribute is present, the SCXML Processor MUST evaluate it when the parent <invoke> element is evaluated and treat the result as if it had been entered as the value of 'src'.
+6-4-2-children	MUST	The SCXML Processor MUST evaluate this element when the parent <invoke> element is evaluated and pass the resulting data to the invoked service.
+6-4-2-children	MUST	Platforms MUST support http://www.w3.org/TR/scxml/ as a value for the 'type' attribute.
+6-4-2-children	MAY	Platforms MAY support http://www.w3.org/TR/voicexml21/, which indicates a VoiceXML 2.1 interpreter, http://www.w3.org/TR/voicexml30/, which indicates a VoiceXML 3.x interpreter, and http://www.w3.org/TR/ccxml/, which indicates a CCXML 1.0 interpreter.
+6-4-2-children	MAY	Platforms MAY support additional values, but they SHOULD assign them the URI of a description of the relevant service.
+6-4-2-children	MAY	Processors MAY define short form notations as an authoring convenience (e.g., "scxml" as equivalent to http://www.w3.org/TR/scxml/).
+6-4-2-children	MAY	A conformant SCXML document MAY specify either the 'id' or 'idlocation' attribute, but MUST NOT specify both.
+6-4-2-children	MUST	If the 'idlocation' attribute is present, the SCXML Processor MUST generate an id automatically when the <invoke> element is evaluated and store it in the location specified by 'idlocation'.
+6-4-2-children	MUST	The automatically generated identifier MUST have the form stateid.platformid , where stateid is the id of the state containing this element and platformid is automatically generated.
+6-4-2-children	MUST	platformid MUST be unique within the current session.
+6-4-2-children	MUST	When the <invoke> element is executed, if the evaluation of its arguments produces an error, the SCXML Processor MUST terminate the processing of the element without further action.
+6-4-2-children	MUST	Otherwise the Processor MUST start a new logical instance of the external service specified in 'type' or 'typeexpr', passing it the URL specified by 'src' or the data specified by <content>, "namelist" or <param>.
+6-4-2-children	MAY	See 6.4.3 Implementation of <invoke> for a discussion of how the passed data is treated by an invoked SCXML service.) The service instance MAY be local or remote.
+6-4-2-children	MUST	In addition to the explicit arguments, the Processor MUST keep track of the unique invokeid and ensure that it is included in all events that the invoked service returns to the invoking session.
+6-4-2-children	MUST	When the 'autoforward' attribute is set to true, the SCXML Processor MUST send an exact copy of every external event it receives to the invoked process.
+6-4-2-children	MUST	All the fields specified in 5.10.1 The Internal Structure of Events MUST have the same values in the forwarded copy of the event.
+6-4-2-children	MUST	The SCXML Processor MUST forward the event at the point at which it removes it from the external event queue of the invoking session for processing.
+6-4-2-children	MAY	The external service MAY return multiple events while it is processing.
+6-4-2-children	MUST	If there is a <finalize> handler in the instance of <invoke> that created the service that generated the event, the SCXML Processor MUST execute the code in that <finalize> handler right before it removes the event from the event queue for processing.
+6-4-2-children	MUST NOT	It MUST NOT execute the <finalize> handler in any other instance of <invoke>.
+6-4-2-children	MUST	Once the external service has finished processing it MUST return a special event 'done.invoke.
+6-4-2-children	MUST NOT	The external service MUST NOT generate any other events after this done event.
+6-4-2-children	MUST	id ' event, the SCXML Processor MUST automatically cancel the invoked component and stop its processing.
+6-4-2-children	MUST	The cancel operation MUST act as if it were the final <onexit> handler in the invoking state.
+6-4-2-children	MUST	Invoked services of type http://www.w3.org/TR/scxml/, http://www.w3.org/TR/ccxml/, http://www.w3.org/TR/voicexml30/, or http://www.w3.org/TR/voicexml21/ MUST interpret values specified by the <content> element or 'src' attribute as markup to be executed.
+6-4-2-children	MUST	Similarly, they MUST interpret values specified by <param> element or 'namelist' attribute as values that are to be injected into their data models.
+6-4-2-children	MUST	However, these services MUST treat values specified by <param> and namelist identically.
+6-4-2-children	MUST	They MUST also treat values specified by 'src' and <content> identically.
+6-4-3-implementation-of-invoke	MUST	The implementation of <invoke>, including communication between parent and child processes, is platform-specific, but the following requirements hold in the case where the invoked process is itself an SCXML session: If the 'name' of a <param> element in the <invoke> matches the 'id' of a <data> element in the top-level data declarations of the invoked session, the SCXML Processor MUST use the value of the <param> element as the initial value of the corresponding <data> element.
+6-4-3-implementation-of-invoke	MUST	If the value of a key in the namelist matches the 'id' of a <data> element in the top-level data model of the invoked session, the SCXML Processor MUST use the value of the key as the initial value of the corresponding <data> element.
+6-4-3-implementation-of-invoke	MUST NOT	If the names do not match, the Processor MUST NOT add the value of the <param> element or namelist key/value pair to the invoked session's data model.
+6-4-3-implementation-of-invoke	MAY	However the Processor MAY make the values available by some other platform-specific means.
+6-4-3-implementation-of-invoke	MUST	When the invoked state machine reaches a top-level final state, the Processor MUST place the event done.invoke.
+6-4-3-implementation-of-invoke	MUST	However, when it is cancelled, the invoked session MUST exit at the end of the next microstep.
+6-4-3-implementation-of-invoke	MUST	The Processor MUST execute the <onexit> handlers for all active states in the invoked session, but it MUST NOT generate the done.invoke.
+6-4-3-implementation-of-invoke	MUST	Once it cancels the invoked session, the Processor MUST ignore any events it receives from that session.
+6-4-3-implementation-of-invoke	MUST NOT	In particular it MUST NOT not insert them into the external event queue of the invoking session.
+6-4-3-implementation-of-invoke	MUST	The SCXML Processor MUST support the use of SCXML Event/IO processor ( C.1 SCXML Event I/O Processor ) to communicate between the invoking and the invoked sessions.
+6-4-3-implementation-of-invoke	MAY	The Processor MAY support the use of other Event/IO processors to communicate between the invoking and the invoked sessions.
+6-5-2-children	MUST NOT	In a conformant SCXML document, the executable content inside <finalize> MUST NOT raise events or invoke external actions.
+6-5-2-children	MUST NOT	In particular, the <send> and <raise> elements MUST NOT occur.
+6-5-2-children	MUST	If one or more elements of executable content is specified, the SCXML Processor MUST execute them each time an event is received from the child process that was created by the parent <invoke> element.
+6-5-2-children	MUST	The Processor MUST execute them right before the event is pulled off the external event queue for processing.
+6-5-2-children	MUST NOT	The Processor MUST NOT execute them at any other time or in response to any other events.
+6-5-2-children	MUST	If no executable content is specified, the SCXML Processor MUST update the data model each time an event is received from the child process that was created by the parent <invoke> element.
+6-5-2-children	MUST	Specifically if the parent <invoke> element contains a 'namelist' attribute or one or more <param> children containing 'location' attributes, then for each item in the 'namelist' attribute and each such <param> element, the Processor MUST update the corresponding location as if by <assign> with any return value that has a name that matches the 'namelist' item or the 'name' of the <param> element.
+a-1-conforming-documents	MUST	The root element of the document MUST be <scxml>.
+a-1-conforming-documents	MUST	The <scxml> element MUST include a "version" attribute with the value "1.0".
+a-1-conforming-documents	MUST	The <scxml> element MUST designate the SCXML namespace.
+a-1-conforming-documents	MUST	The document MUST conform to all the syntactic constraints defined in this specification, including those contained in the schema, those contained in the "Attribute Constraints" and "Valid Values" fields in the attribute tables, and those contained in the definition of its children.
+a-1-conforming-documents	MUST	The document MUST conform to any additional syntactic constraints that are defined for the data model that it has chosen.
+a-2-conforming-processors	MUST	In a Conforming SCXML 1.0 Processor, the XML parser MUST be able to parse and process all well-formed XML constructs defined within [XML] and [XMLNames] .
+a-2-conforming-processors	MUST	A Conforming SCXML 1.0 Processor MUST support the syntax and semantics of all mandatory SCXML elements described in this document.
+a-2-conforming-processors	MAY	A Conforming SCXML 1.0 Processor MAY support the syntax and semantics of any optional SCXML elements described in this document.
+b-data-models	MAY	A conformant SCXML document MAY specify the data model it uses.
+b-data-models	MUST	Conformant SCXML processors MUST support the null data model, and MAY support other data models, including the ECMAScript and XPath data models.
+b-data-models	MUST	The ECMAScript and XPath model definitions given here are normative in the sense that they define how implementations that support one of these languages MUST behave.
+b-data-models	MUST	The definition of a data model MUST : Specify the boolean expression language used as the value of the 'cond' attribute in <transition>, <if> and <elseif> This language MUST not have side effects and MUST include the predicate 'In', which takes a single argument, the id of a state in the enclosing state machine, and returns 'true' if the state machine is in that state.
+b-1-2-conditional-expressions	MUST	The predicate MUST return 'true' if and only if that state is in the current state configuration.
+b-2-the-ecmascript-data-model	MUST	Implementations that support this value MUST support the third edition of ECMAScript [ECMASCRIPT-262] .
+b-2-the-ecmascript-data-model	MAY	Implementations MAY support JSON [RFC 4627] or ECMAScript for XML (E4X) [E4X] .
+b-2-1-data-model	MUST	For each <data> element in the document, the SCXML Processor MUST create an ECMAScript variable object whose name is the value of the 'id' attribute of <data> .
+b-2-1-data-model	SHOULD	In cases where the 'src' attribute or in-line content is provided in the <data> element, then if an indication of the type of the content is available (e.g., via a Content-Type header), then the Processor SHOULD try to interpret the content according to that indication.
+b-2-1-data-model	MUST	Otherwise if the content (whether fetched or provided in-line) is JSON (and the Processor supports JSON), the SCXML Processor MUST create the corresponding ECMAScript object.
+b-2-1-data-model	MUST	Otherwise, if the content is a valid XML document, the Processor MUST create the corresponding DOM structure and assign it as the value of the variable.
+b-2-1-data-model	MUST	Otherwise the Processor MUST treat the content as a space-normalized string literal and assign it as the value of the variable.
+b-2-1-data-model	MUST	If no value is assigned, the SCXML Processor MUST assign the variable the default value ECMAScript undefined.
+profitable	MUST	The Processor MUST place all variables in a single global ECMAScript scope.
+profitable	MUST	Specifically, the SCXML Processor MUST allow any data element to be accessed from any state.
+profitable	MUST	In the case of early binding, the SCXML Processor MUST evaluate all <data> elements at initialization time but MAY do so in any order it chooses.
+profitable	MUST	When late binding is selected, the SCXML Processor MUST create data model elements at initialization time but MAY do so in any order it chooses.
+profitable	MUST	Similarly, the processor MUST assign the specified initial values to data elements only when the state containing them is first entered, but MAY do so in any order it chooses.
+b-2-3-conditional-expressions	MUST	The Processor MUST convert ECMAScript expressions used in conditional expressions into their effective boolean value using the ToBoolean operator as described in Section 9.2 of [ECMASCRIPT-262] .
+b-2-3-conditional-expressions	MUST	<state id="errorSwitch"> <datamodel> <data id="time"/> </datamodel> <onentry> <assign location="time" expr="currentDateTime()"/> </onentry> <transition cond="yearFromDatetime(time) > 2009" target="newBehavior"/> <transition target="currentBehavior"/> </state> The SCXML processor MUST define an ECMAScript function named 'In()' that takes a stateID as its argument and returns 'true' if and only if that state is in the current state configuration, as described in 5.9.1 Conditional Expressions .
+time	MUST	The SCXML Processor MUST accept any ECMAScript left-hand-side expression as a location expression.
+employees	MUST	The SCXML Processor MUST accept any ECMAScript expression as a value expression.
+myEvent	MUST	When <content> is a child of <donedata>, the Processor MUST interpret its value as defined in B.2.8.1 _event.data .
+b-2-7-assign	MUST	When evaluating an <assign> element in the ECMAScript data model, the SCXML Processor MUST replace the existing value at 'location' with the value produced by evaluating 'expr'.
+b-2-7-assign	MUST	If it is unable to do so (for example, if the <assign> element attempts to assign to a read-only attribute), it MUST place the error error.execution on the internal event queue.
+b-2-8-system-variables	MUST	The SCXML Processor MUST define an ECMAScript read-only variable for each system variable defined in 5.10 System Variables .
+b-2-8-system-variables	MUST	In cases where this specification does not specify a value for one of these fields or states that the field is empty or has no value, the Processor MUST set the value to ECMAScript undefined.
+b-2-8-system-variables	MUST	As the value of the _ioprocessors system variable the Processor MUST create an object with a named property for each Event I/O processor that it supports, where the name of the property is the same as that of the I/O processor and the value of the property is an object that represents the I/O processor.
+b-2-8-system-variables	MUST	For the SCXML and BasicHTTP Event I/O processors, the Processor MUST create a "location" property under that object, assigning the access URI as its String value.
+b-2-8-1-event-data	SHOULD	In such cases, the Processor SHOULD try to format the data according to those indications.
+b-2-8-1-event-data	MUST	Otherwise, if the SCXML Processsor can interpret the content as key-value pairs, then for each unique key, the Processor MUST create a property of _event.data whose name is the name of the key-value pair and whose value is the value of the key-value pair.
+b-2-8-1-event-data	MUST	(Note that content specified by <param> or delivered as POST parameters via the BasicHTTP Event I/O Processor consists unambiguously of key-value pairs.) Otherwise (i.e., if the content does not consist of key-value pairs), if the Processor supports JSON and it can interpret the content as JSON, it MUST create the corresponding ECMAScript object(s) as the value of _event.data.
+b-2-8-1-event-data	MUST	Otherwise, if the Processor can interpret the content as a valid XML document, it MUST create the corresponding DOM structure and assign it as the value _event.data.
+b-2-8-1-event-data	MUST	Otherwise, the Processor MUST treat the content as a space-normalized string literal and assign it as the value of _event.data.
+checkEventName	MUST	In such cases, if the Processor supports JSON, and is able to serialize the data in sufficient detail to allow its reconstruction, the Processor MUST serialize the data to JSON.
+checkEventName	MAY	Otherwise, the Processor MAY use platform-specific methods (including JSON despite the loss of information) to serialize the data.
+checkEventName	SHOULD	The Processor SHOULD provide a warning if the serialization entails loss of information or if it is unable to serialize at all.
+b-2-10-scripting	MUST	The SCXML Processor MUST accept any ECMAScript program as defined in Section 14 of [ECMASCRIPT-262] as the content of a <script> element.
+b-2-11-foreach	MUST	In the ECMAScript data model, the SCXML Processor MUST support iteration over objects that satisfy instanceof(Array) in ECMAScript.
+b-2-11-foreach	MAY	It MAY support iteration over other types of objects.
+b-2-11-foreach	MUST	In cases where ECMAScript specification defines the iteration order for the object, the Processor MUST follow that ordering.
+b-2-11-foreach	MAY	(For arrays and strings, this goes from 0 to length-1.) In cases where the ECMAScript specification does not define the iteration order, the Processor MAY follow any order that it chooses as long as 1) it iterates over the object's own enumerable properties only 2) it visits each such property once and only once.
+c-1-scxml-event-i-o-processor	MUST	The sending and receiving SCXML Processors MUST maintain the following mappings: The 'name' field of the event raised in the receiving session MUST match the value of the 'event' attribute of the <send> element in the sending session.
+c-1-scxml-event-i-o-processor	MUST	The 'origin' field of the event raised in the receiving session MUST match the value of the 'location' field inside the entry for the SCXML Event I/O Processor in the _ioprocessors system variable in the sending session.
+c-1-scxml-event-i-o-processor	MUST	The 'sendid' field of the event raised in the receiving session MUST match the sendid in the sending session, if the author of the sending session specifies either the 'id' or 'idlocation' attribute.
+c-1-scxml-event-i-o-processor	MUST	If the author does not specify either the 'id' or 'idlocation' attribute, the 'sendid' field MUST be left empty.
+c-1-scxml-event-i-o-processor	MUST	The 'origintype' field of the event raised in the receiving session MUST have the value "scxml".
+c-1-scxml-event-i-o-processor	MUST	The 'data' field of the event raised in the receiving session MUST contain a copy of the data specified in the 'namelist' attribute or in <param> or <content> elements in the sending session.
+c-1-scxml-event-i-o-processor	MUST	However, the Processor MUST ensure that changes to the transmitted data in the receiving session do not affect the data in the sending session and vice-versa.
+c-1-scxml-event-i-o-processor	MUST	When using the SCXML Event I/O Processor, SCXML Processors MUST support the following special targets for <send>: #_internal.
+c-1-scxml-event-i-o-processor	MUST	If the target is the special term '#_internal', the Processor MUST add the event to the internal event queue of the sending session.
+c-1-scxml-event-i-o-processor	MUST	If the target is the special term '#_scxml_ sessionid ', where sessionid is the id of an SCXML session that is accessible to the Processor, the Processor MUST add the event to the external queue of that session.
+c-1-scxml-event-i-o-processor	MUST	If the target is the special term '#_parent', the Processor MUST add the event to the external event queue of the SCXML session that invoked the sending session, if there is one.
+c-1-scxml-event-i-o-processor	MUST	If the target is the special term '#_ invokeid ', where invokeid is the invokeid of an SCXML session that the sending session has created by <invoke>, the Processor MUST add the event to the external queue of that session.
+c-1-scxml-event-i-o-processor	MUST	If neither the 'target' nor the 'targetexpr' attribute is specified, the SCXML Processor MUST add the event to the external event queue of the sending session.
+c-1-scxml-event-i-o-processor	MUST	If the sending SCXML session specifies a session that does not exist or is inaccessible, the SCXML Processor MUST place the error error.communication on the internal event queue of the sending session.
+c-1-scxml-event-i-o-processor	MUST	If the receiving Processor cannot handle the data format contained in the message, the receiving Processor MUST place the error error.communication in internal queue of the session for which the message was intended and MUST ignore the message.
+c-1-scxml-event-i-o-processor	SHOULD	The Processor SHOULD also notify the sending processor of the error.
+c-1-scxml-event-i-o-processor	MUST	If no errors occur, the receiving Processor MUST convert the message into an SCXML event, using the mapping defined above, and insert the event into the appropriate queue, as defined in 6.2.4 The Target of Send
+c-1-1-ioprocessors-value	MUST	SCXML Processors MUST maintain a 'http://www.w3.org/TR/scxml/#SCXMLEventProcessor' entry in the _ioprocessors system variable.
+c-1-1-ioprocessors-value	MUST	The Processor MUST maintain a 'location' field inside this entry whose value holds an address that external entities can use to communicate with this SCXML session using the SCXML Event I/O Processor.
+c-2-1-receiving-events	MUST	An SCXML Processor that supports the Basic HTTP Event I/O Processor MUST accept messages at the access URI as HTTP POST requests (see [RFC 2616] ).
+c-2-1-receiving-events	MUST	The SCXML Processor MUST validate the message it receives and then MUST build the appropriate SCXML event and MUST add it to the external event queue.
+c-2-1-receiving-events	MUST	If a single instance of the parameter '_scxmleventname' is present, the SCXML Processor MUST use its value as the name of the SCXML event that it raises.
+c-2-1-receiving-events	MUST	If the parameter '_scxmleventname' is not present, the SCXML Processor MUST use the name of the HTTP method that was used to deliver the message as the name of the event that it raises.
+c-2-1-receiving-events	MUST	The processor MUST use any message content other than '_scxmleventname' to populate _event.data.
+c-2-1-receiving-events	MUST	After it adds the received message to the appropriate event queue, the SCXML Processor MUST then indicate the result to the external component via a success response code 2XX.
+c-2-1-receiving-events	MUST	In the cases where the message cannot be formed into an SCXML event, the Processor MUST return an HTTP error code as defined in [RFC 2616] .
+c-2-2-sending-events	MUST	If neither the 'target' nor the 'targetexpr' attribute is specified, the SCXML Processor MUST add the event error.communication to the internal event queue of the sending session.
+c-2-2-sending-events	MUST	The SCXML Processor MUST attempt to deliver the message using HTTP method "POST" and with parameter values encoded by default in an application/x-www-form-urlencoded body (POST method).
+c-2-2-sending-events	MAY	An SCXML Processor MAY support other encodings, and allow them to be specified in a platform-specific way.
+c-2-2-sending-events	MUST	If the 'event' parameter of <send> is defined, the SCXML Processor MUST use its value as the value of the HTTP POST parameter _scxmleventname.
+c-2-2-sending-events	MUST	If the namelist attribute is defined, the SCXML Processor MUST map its variable names and values to HTTP POST parameters.
+c-2-2-sending-events	MUST	If one or more <param> children are present, the SCXML Processor MUST map their names (i.e.
+c-2-2-sending-events	MUST	If a <content> child is present, the SCXML Processor MUST use its value as the body of the message.
+c-2-3-ioprocessors-value	MUST	SCXML Processors that support the BasicHTTP Event I/O Processor MUST maintain a 'http://www.w3.org/TR/scxml/#BasicHTTPEventProcessor' entry in the _ioprocessors system variable.
+c-2-3-ioprocessors-value	MUST	The Processor MUST maintain a 'location' field inside this entry whose value holds an address that external entities can use to communicate with this SCXML session using the Basic HTTP Event I/O Processor.
+h-1-registration-of-mime-media-type-application-scxml-xml	MAY	Interoperability considerations: This specification describes processing semantics that dictate behavior that must be followed when dealing with, among other things, unrecognized elements.Because SCXML is extensible, conformant " application/scxml+xml " processors MAY expect that content received is well-formed XML, but processors SHOULD NOT assume that the content is valid SCXML or expect to recognize all of the elements and attributes in the document.

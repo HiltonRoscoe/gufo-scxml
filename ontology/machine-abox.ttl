@@ -1,0 +1,50 @@
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#machine-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/scxml#> ;
+    dc:title "gUFO-SCXML machine examples"@en ;
+    rdfs:comment "One machine, two states, one configuration, one transition, one instruction, one queued message, one run, and one processor. A specific state is a situation type and a subclass of Configuration. A specific machine is an event type and a subclass of Interpretation. Neither class is itself a configuration or a run."@en .
+
+scxml:exampleMachine a owl:Class , gufo:EventType , scxml:StateMachine ;
+    rdfs:subClassOf scxml:Interpretation ;
+    rdfs:label "example machine"@en .
+
+scxml:exampleOff a owl:Class , gufo:SituationType , scxml:AtomicState , scxml:State ;
+    rdfs:subClassOf scxml:Configuration ;
+    owl:disjointWith scxml:exampleOn ;
+    rdfs:label "off"@en .
+
+scxml:exampleOn a owl:Class , gufo:SituationType , scxml:AtomicState , scxml:State ;
+    rdfs:subClassOf scxml:Configuration ;
+    rdfs:label "on"@en .
+
+scxml:exampleConfiguration a scxml:LegalConfiguration ;
+    scxml:hasActiveState scxml:exampleOff ;
+    rdfs:label "example configuration"@en ;
+    rdfs:comment "A situation in which off is active. The state off is a subclass of Configuration and is not itself a configuration."@en .
+
+scxml:exampleLog a scxml:Log ;
+    rdfs:label "example log instruction"@en .
+
+scxml:exampleMessage a scxml:QueuedEvent ;
+    rdfs:label "example queued message"@en .
+
+scxml:exampleTransition a scxml:Transition ;
+    gufo:broughtAbout scxml:exampleConfiguration ;
+    scxml:hasExecutableContent scxml:exampleLog ;
+    scxml:matches scxml:exampleMessage ;
+    rdfs:label "example transition"@en .
+
+scxml:exampleRun a scxml:Interpretation ;
+    rdfs:label "example run"@en ;
+    rdfs:comment "The example interpretation. The machine definition is not this event."@en .
+
+scxml:exampleProcessor a scxml:ScxmlProcessor ;
+    rdfs:label "example processor"@en .
+
+scxml:exampleNull a scxml:NullDataModel ;
+    rdfs:label "null"@en .

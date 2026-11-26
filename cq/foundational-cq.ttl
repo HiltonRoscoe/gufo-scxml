@@ -1,0 +1,291 @@
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/scxml#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-SCXML competency questions"@en ;
+    rdfs:comment "A configuration is a situation. A transition is an event. The run is an event and is not a functional complex. Executable content is not that event. A powertype is a type and is not a subclass of the type it categorizes. An instance of the powertype is a subclass of that base type."@en .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-imports-xml> a cq:Question ;
+    cq:id "imports-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#> owl:imports <https://hiltonroscoe.com/ns/gufo/xml#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-configuration-situation> a cq:Question ;
+    cq:id "configuration-is-a-situation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#exampleConfiguration> a gufo:Situation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-transition-event> a cq:Question ;
+    cq:id "transition-is-an-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#exampleTransition> a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-run-event> a cq:Question ;
+    cq:id "run-is-an-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#exampleRun> a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-content> a cq:Question ;
+    cq:id "log-is-executable-content" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#exampleLog> a <https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-processor> a cq:Question ;
+    cq:id "processor-is-an-object" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#exampleProcessor> a gufo:Object }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-state-type> a cq:Question ;
+    cq:id "state-is-a-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#State> a gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-categorizes> a cq:Question ;
+    cq:id "state-categorizes-configuration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#State>
+            gufo:categorizes
+            <https://hiltonroscoe.com/ns/gufo/scxml#Configuration>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-machine-categorizes> a cq:Question ;
+    cq:id "machine-categorizes-run" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#StateMachine>
+            gufo:categorizes
+            <https://hiltonroscoe.com/ns/gufo/scxml#Interpretation>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-example-off-subclass> a cq:Question ;
+    cq:id "example-state-specializes-configuration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#exampleOff>
+            rdfs:subClassOf
+            <https://hiltonroscoe.com/ns/gufo/scxml#Configuration>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-example-machine-subclass> a cq:Question ;
+    cq:id "example-machine-specializes-run" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#exampleMachine>
+            rdfs:subClassOf
+            <https://hiltonroscoe.com/ns/gufo/scxml#Interpretation>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-align-state> a cq:Question ;
+    cq:id "state-aligns-with-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#State>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-align-transition> a cq:Question ;
+    cq:id "transition-aligns-with-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#Transition>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-state-disjoint> a cq:Question ;
+    cq:id "state-disjoint-configuration" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/scxml#State> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/scxml#Configuration> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-machine-disjoint> a cq:Question ;
+    cq:id "machine-disjoint-run" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/scxml#StateMachine> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/scxml#Interpretation> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-content-disjoint> a cq:Question ;
+    cq:id "content-disjoint-transition" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/scxml#Transition> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-run-disjoint-complex> a cq:Question ;
+    cq:id "run-disjoint-functional-complex" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/scxml#Interpretation> ;
+    cq:right <http://purl.org/nemo/gufo#FunctionalComplex> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-processor-disjoint> a cq:Question ;
+    cq:id "processor-disjoint-run" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/scxml#ScxmlProcessor> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/scxml#Interpretation> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-queued-disjoint> a cq:Question ;
+    cq:id "queued-event-disjoint-transition" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/scxml#Transition> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-state-not-configuration> a cq:Question ;
+    cq:id "state-individual-is-not-a-configuration" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+        scxml:exampleOff a scxml:Configuration .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-state-not-subclass> a cq:Question ;
+    cq:id "classifying-state-is-not-a-subclass" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        scxml:State rdfs:subClassOf scxml:Configuration .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-machine-not-subclass> a cq:Question ;
+    cq:id "classifying-machine-is-not-a-subclass" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        scxml:StateMachine rdfs:subClassOf scxml:Interpretation .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-state-not-ait> a cq:Question ;
+    cq:id "state-is-not-an-abstract-individual-type" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        scxml:State a gufo:AbstractIndividualType .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-content-not-event> a cq:Question ;
+    cq:id "executable-content-is-not-the-transition" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+        scxml:contentAsTransition a scxml:ExecutableContent , scxml:Transition .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-document-not-run> a cq:Question ;
+    cq:id "document-is-not-the-run" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        scxml:documentAsRun a scxml:Interpretation , gufo:FunctionalComplex .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-processor-not-run> a cq:Question ;
+    cq:id "processor-is-not-the-run" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+        scxml:processorAsRun a scxml:ScxmlProcessor , scxml:Interpretation .
+        """ .

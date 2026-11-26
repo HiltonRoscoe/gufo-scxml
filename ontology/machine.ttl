@@ -1,0 +1,535 @@
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+skos:definition a owl:AnnotationProperty .
+
+# Reference rows, before the axioms. Particular, then stereotype, on every class.
+#
+# XML 1.0. Appendix I.1 cites Extensible Markup Language (XML) 1.0
+# (Fifth Edition), W3C Recommendation, November 2008, at http://www.w3.org/TR/xml/.
+# That is XML 1.0 (Fifth Edition, 26 November 2008). The spine imports it.
+# xml1:hasDocumentType does not require a document type declaration in the prolog.
+# This module does not declare a document class and does not subclass xml1:Element.
+# The alignment module names the element axiom that is false.
+#
+# Namespaces in XML 1.0. T2. Cited edition "Namespaces in XML 1.0
+# (Second Edition), August 2006". Modeled edition "Namespaces in XML 1.0
+# (Third Edition, 8 December 2009)". No owner axiom is false of the absolute
+# SCXML namespace name: a relative reference is allowed, not required.
+# This module does not import that ontology, does not subclass the
+# namespace-name class, and does not align with it.
+#
+# XPath 1.0 is not cited by this recommendation. The separate Working Group
+# Note is not the recommendation that https://hiltonroscoe.com/ns/gufo/xpath10#
+# models. This module does not import that ontology and does not declare an
+# expression class from it.
+#
+# A configuration is a situation. A transition is an event. The run is an event.
+# The document that spells the machine is not that run. Executable content is
+# an instruction, not the transition and not the queued message.
+# scxml:State is a powertype of configurations. scxml:StateMachine is a
+# powertype of runs. Each is a gufo:Type, not a gufo:AbstractIndividualType,
+# not a gufo:ConcreteIndividualType, and not a subclass of the type it
+# categorizes. gufo:categorizes relates the powertype to the base type.
+# An instance of the powertype is a subclass of that base type.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#machine> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/scxml#> ;
+    dc:title "gUFO-SCXML machine"@en ;
+    rdfs:comment "The machine, its states, the run, the transition, and the instructions. Definitions are original wording."@en .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+scxml:hasActiveState a owl:ObjectProperty ;
+    rdfs:domain scxml:Configuration ;
+    rdfs:range scxml:State ;
+    rdfs:label "has active state"@en ;
+    skos:definition "Relates a configuration to a state that is active in it."@en ;
+    cov:clauseNumber "3.11" .
+
+scxml:hasExecutableContent a owl:ObjectProperty ;
+    rdfs:domain scxml:Transition ;
+    rdfs:range scxml:ExecutableContent ;
+    rdfs:label "has executable content"@en ;
+    skos:definition "Relates a transition to an instruction carried out while the transition occurs."@en ;
+    rdfs:comment "The instruction is not the transition."@en ;
+    cov:clauseNumber "3.5" .
+
+scxml:matches a owl:ObjectProperty ;
+    rdfs:domain scxml:Transition ;
+    rdfs:range scxml:QueuedEvent ;
+    rdfs:label "matches"@en ;
+    skos:definition "Relates a transition to a queued event whose name the transition selects."@en ;
+    rdfs:comment "The queued event is not the transition."@en ;
+    cov:clauseNumber "3.12" .
+
+scxml:hasHistoryType a owl:ObjectProperty ;
+    rdfs:domain scxml:HistoryMarker ;
+    rdfs:range scxml:HistoryType ;
+    rdfs:label "has history type"@en ;
+    skos:definition "Relates a history marker to the depth it records."@en ;
+    cov:clauseNumber "3.10" .
+
+# ---------------------------------------------------------------------------
+# Language and processors. A processor is an object, not the run.
+# ---------------------------------------------------------------------------
+
+scxml:ScxmlLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "SCXML language"@en ;
+    skos:definition "The rule-set of this recommendation. The publication that states the rules is a different individual."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:comment "Abstract individual. The overview introduces the language. The constructs are the later classes."@en .
+
+scxml:ScxmlProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    owl:disjointWith scxml:Interpretation ;
+    rdfs:label "SCXML processor"@en ;
+    skos:definition "A program that reads a machine definition and produces a run."@en ;
+    cov:clauseNumber "A.2" ;
+    rdfs:comment "No finer gUFO class applies: a processor is not a functional complex, a collection, or a quantity. The processor is not the run."@en .
+
+scxml:EventIoProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "event I/O processor"@en ;
+    skos:definition "A program that delivers messages for a processor."@en ;
+    rdfs:comment "No finer gUFO class applies: it is not a functional complex, a collection, or a quantity. It is not the processor and it is not the queued message."@en .
+
+scxml:ScxmlEventIoProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf scxml:EventIoProcessor ;
+    rdfs:label "SCXML event I/O processor"@en ;
+    skos:definition "The I/O processor whose type is the SCXML processor type."@en ;
+    cov:clauseNumber "C.1" ;
+    rdfs:comment "A kind of I/O processor. Not the send instruction and not the run."@en .
+
+scxml:BasicHttpEventIoProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf scxml:EventIoProcessor ;
+    owl:disjointWith scxml:ScxmlEventIoProcessor ;
+    rdfs:label "basic HTTP event I/O processor"@en ;
+    skos:definition "The I/O processor whose type is the basic HTTP type."@en ;
+    cov:clauseNumber "C.2" ;
+    rdfs:comment "A kind of I/O processor. Not the send instruction and not the run."@en .
+
+# ---------------------------------------------------------------------------
+# Classifying types. Type only. Not a subclass of the type they classify.
+# ---------------------------------------------------------------------------
+
+scxml:StateMachine a owl:Class , gufo:Type ;
+    owl:disjointWith scxml:Interpretation , scxml:Transition , scxml:ExecutableContent ;
+    rdfs:label "state machine"@en ;
+    skos:definition "A powertype of runs. A specific machine is an instance of this class and a subclass of Interpretation, and that class is not itself a run."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "Higher-order type. Not an abstract-individual type and not a concrete-individual type. Not a subclass of the run. Not a document class. xml1:Element is a functional complex with exactly one element type; this class is not that functional complex."@en .
+
+scxml:State a owl:Class , gufo:Type ;
+    owl:disjointWith scxml:Configuration , scxml:Transition , scxml:Interpretation ,
+        scxml:QueuedEvent , scxml:ExecutableContent ;
+    rdfs:label "state"@en ;
+    skos:definition "A powertype of configurations. A specific state is an instance of this class and a subclass of Configuration, and that class is not itself a configuration."@en ;
+    cov:clauseNumber "3.3" ;
+    rdfs:comment "Higher-order type. Not an abstract-individual type and not a concrete-individual type. Not a subclass of a configuration. A history marker and an initial marker are not states."@en .
+
+scxml:AtomicState a owl:Class , gufo:Type ;
+    rdfs:subClassOf scxml:State ;
+    rdfs:label "atomic state"@en ;
+    skos:definition "A state with no child state."@en ;
+    cov:clauseNumber "3.3" .
+
+scxml:CompoundState a owl:Class , gufo:Type ;
+    rdfs:subClassOf scxml:State ;
+    owl:disjointWith scxml:AtomicState ;
+    rdfs:label "compound state"@en ;
+    skos:definition "A state that has child states and is not a parallel state."@en ;
+    cov:clauseNumber "3.3" .
+
+scxml:ParallelState a owl:Class , gufo:Type ;
+    rdfs:subClassOf scxml:State ;
+    owl:disjointWith scxml:AtomicState , scxml:CompoundState ;
+    rdfs:label "parallel state"@en ;
+    skos:definition "A state whose child states are active together."@en ;
+    cov:clauseNumber "3.4" .
+
+scxml:FinalState a owl:Class , gufo:Type ;
+    rdfs:subClassOf scxml:AtomicState ;
+    rdfs:label "final state"@en ;
+    skos:definition "An atomic state that marks completion of its parent."@en ;
+    cov:clauseNumber "3.7" .
+
+scxml:InitialMarker a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith scxml:State , scxml:HistoryMarker ;
+    rdfs:label "initial marker"@en ;
+    skos:definition "A marker that names the state to enter when a compound state is entered."@en ;
+    cov:clauseNumber "3.6" ;
+    rdfs:comment "A pseudo-state. Not a state, not a configuration, and not a transition."@en .
+
+scxml:HistoryMarker a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith scxml:State ;
+    rdfs:label "history marker"@en ;
+    skos:definition "A marker that remembers the last active configuration of a state."@en ;
+    cov:clauseNumber "3.10" ;
+    rdfs:comment "A pseudo-state. Not a state and not the configuration it remembers."@en .
+
+scxml:HistoryType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( scxml:deepHistory scxml:shallowHistory )
+    ] ;
+    rdfs:label "history type"@en ;
+    skos:definition "The depth a history marker records: the whole descendant configuration, or only the child state."@en ;
+    cov:clauseNumber "3.10" .
+
+scxml:deepHistory a scxml:HistoryType ;
+    rdfs:label "deep"@en .
+
+scxml:shallowHistory a scxml:HistoryType ;
+    rdfs:label "shallow"@en .
+
+# The domain of gufo:categorizes excludes these two stereotypes. Asserted here
+# so a probe does not depend on the imported domain.
+scxml:StateMachine a [
+        a owl:Class ; owl:complementOf gufo:AbstractIndividualType
+    ] , [
+        a owl:Class ; owl:complementOf gufo:ConcreteIndividualType
+    ] ;
+    gufo:categorizes scxml:Interpretation .
+
+scxml:State a [
+        a owl:Class ; owl:complementOf gufo:AbstractIndividualType
+    ] , [
+        a owl:Class ; owl:complementOf gufo:ConcreteIndividualType
+    ] ;
+    gufo:categorizes scxml:Configuration .
+
+# ---------------------------------------------------------------------------
+# Situations and events
+# ---------------------------------------------------------------------------
+
+scxml:Configuration a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith scxml:Transition , scxml:Interpretation ;
+    rdfs:label "configuration"@en ;
+    skos:definition "A situation that obtains while a set of states is active."@en ;
+    cov:clauseNumber "3.11" ;
+    rdfs:comment "A situation. Not a state, and not the run."@en .
+
+scxml:LegalConfiguration a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf scxml:Configuration ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty scxml:hasActiveState ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass scxml:State
+    ] ;
+    rdfs:label "legal configuration"@en ;
+    skos:definition "A configuration that contains at least one atomic state, exactly one child of the machine, the ancestors of every active state, exactly one child of each active compound state, and every child of each active parallel state."@en ;
+    cov:clauseNumber "3.11" ;
+    rdfs:comment "The ancestor closure and the exactly-one-child conditions are recursive. The cardinality axiom in this module states only that a legal configuration has at least one active state."@en .
+
+scxml:Transition a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith scxml:ExecutableContent , scxml:QueuedEvent , scxml:Interpretation ;
+    rdfs:label "transition"@en ;
+    skos:definition "An event in which a processor leaves a source configuration and enters a target configuration."@en ;
+    cov:clauseNumber "3.5" ;
+    rdfs:comment "An event. The instructions carried out during it are not this event. An element endures; this event does not."@en .
+
+scxml:Interpretation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith gufo:FunctionalComplex , scxml:ExecutableContent , scxml:ScxmlProcessor ;
+    rdfs:label "interpretation"@en ;
+    skos:definition "An event in which a processor follows one machine from an initial configuration until the machine stops."@en ;
+    cov:clauseNumber "A.2" ;
+    rdfs:comment "The run. The document that spells the machine is not this event. A document would be a functional complex, and this ontology does not declare a document class."@en .
+
+scxml:QueuedEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith scxml:Transition , scxml:ExecutableContent , scxml:Interpretation ;
+    rdfs:label "queued event"@en ;
+    skos:definition "An event in which a named message waits on a queue until a processor matches it."@en ;
+    cov:clauseNumber "3.12" ;
+    rdfs:comment "The message is not the transition that matches it, and it is not an instruction."@en .
+
+scxml:ErrorEvent a owl:Class , gufo:EventType ;
+    rdfs:subClassOf scxml:QueuedEvent ;
+    rdfs:label "error event"@en ;
+    skos:definition "An event in which a processor places a failure name on the queue."@en ;
+    cov:clauseNumber "3.12" ;
+    rdfs:comment "A queued event. Not an instruction and not the transition."@en .
+
+# ---------------------------------------------------------------------------
+# Instructions. Not events.
+# ---------------------------------------------------------------------------
+
+scxml:ExecutableContent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith scxml:Transition , scxml:Interpretation , scxml:QueuedEvent ;
+    rdfs:label "executable content"@en ;
+    skos:definition "An instruction a processor carries out while taking a transition."@en ;
+    rdfs:comment "The instruction is not the transition, not the run, and not the queued message."@en .
+
+scxml:OnEntry a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "on entry"@en ;
+    skos:definition "An instruction container carried out when a state is entered."@en ;
+    cov:clauseNumber "3.8" .
+
+scxml:OnExit a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "on exit"@en ;
+    skos:definition "An instruction container carried out when a state is exited."@en ;
+    cov:clauseNumber "3.9" .
+
+scxml:Raise a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "raise"@en ;
+    skos:definition "An instruction that places an internal message on the queue."@en ;
+    cov:clauseNumber "4.2" ;
+    rdfs:comment "The message may later wait on the queue. This instruction is not that message and is not the transition."@en .
+
+scxml:If a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "if"@en ;
+    skos:definition "An instruction that selects a branch when a condition holds."@en ;
+    cov:clauseNumber "4.3" .
+
+scxml:ElseIf a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "else if"@en ;
+    skos:definition "An instruction branch taken when an earlier condition failed and this condition holds."@en ;
+    cov:clauseNumber "4.4" .
+
+scxml:Else a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "else"@en ;
+    skos:definition "An instruction branch taken when every earlier condition failed."@en ;
+    cov:clauseNumber "4.5" .
+
+scxml:Foreach a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "foreach"@en ;
+    skos:definition "An instruction that walks the items of a collection and carries out a body for each item."@en ;
+    cov:clauseNumber "4.6" ;
+    rdfs:comment "The walk order is a control sequence. This class is the instruction, not that sequence and not the transition."@en .
+
+scxml:Log a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "log"@en ;
+    skos:definition "An instruction that records a diagnostic message."@en ;
+    cov:clauseNumber "4.7" .
+
+scxml:OtherExecutableContent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "platform instruction"@en ;
+    skos:definition "An instruction defined by a platform, outside the elements this recommendation names."@en ;
+    cov:clauseNumber "4.8" .
+
+scxml:Assign a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "assign"@en ;
+    skos:definition "An instruction that stores a value at a location in the data model."@en ;
+    cov:clauseNumber "5.4" .
+
+scxml:Script a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "script"@en ;
+    skos:definition "An instruction that is a block of the data model's scripting language."@en ;
+    cov:clauseNumber "5.8" ;
+    rdfs:comment "The block is an instruction. It is not the transition."@en .
+
+scxml:Send a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "send"@en ;
+    skos:definition "An instruction that requests delivery of a message through an I/O processor."@en ;
+    cov:clauseNumber "6.2" ;
+    rdfs:comment "The request is not the queued message and not the transition."@en .
+
+scxml:Cancel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "cancel"@en ;
+    skos:definition "An instruction that withdraws a message previously submitted for delivery."@en ;
+    cov:clauseNumber "6.3" .
+
+scxml:Invoke a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "invoke"@en ;
+    skos:definition "An instruction that starts an external service for the life of a state."@en ;
+    cov:clauseNumber "6.4" ;
+    rdfs:comment "The instruction is not the run of this machine and not the service's own run."@en .
+
+scxml:Finalize a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ExecutableContent ;
+    rdfs:label "finalize"@en ;
+    skos:definition "An instruction that applies data from an invoked service back to the machine."@en ;
+    cov:clauseNumber "6.5" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    scxml:OnEntry scxml:OnExit scxml:Raise scxml:If scxml:ElseIf scxml:Else
+    scxml:Foreach scxml:Log scxml:OtherExecutableContent scxml:Assign scxml:Script
+    scxml:Send scxml:Cancel scxml:Invoke scxml:Finalize
+  )
+] .
+
+# ---------------------------------------------------------------------------
+# Data. Expressions are not an import of XPath.
+# ---------------------------------------------------------------------------
+
+scxml:DataModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "data model"@en ;
+    skos:definition "A binding of expression languages and of the data a machine may hold."@en ;
+    cov:clauseNumber "5.2" ;
+    rdfs:comment "The recommendation names a datamodel token xpath and does not define that model. A separate note defines an XPath data model for this language. This class does not import that note."@en .
+
+scxml:NullDataModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:DataModel ;
+    rdfs:label "null data model"@en ;
+    skos:definition "The data model in which the data is absent, the only conditional form is the In test, and there is no location language, value language, or scripting language."@en ;
+    cov:clauseNumber "B.1" .
+
+scxml:EcmaScriptDataModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:DataModel ;
+    owl:disjointWith scxml:NullDataModel ;
+    rdfs:label "ECMAScript data model"@en ;
+    skos:definition "The data model whose expression language is ECMAScript and whose XML navigation is E4X."@en ;
+    cov:clauseNumber "B.2" ;
+    rdfs:comment "ECMAScript and E4X are citations. They are not imported."@en .
+
+scxml:DataItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "data item"@en ;
+    skos:definition "A named slot in a data model."@en ;
+    cov:clauseNumber "5.3" .
+
+scxml:Expression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "expression"@en ;
+    skos:definition "A formula in the data model of a machine."@en ;
+    cov:clauseNumber "5.9" ;
+    rdfs:comment "Not an XPath expression class. The recommendation defines properties shared by every expression language and leaves the operators to the data model."@en .
+
+scxml:ConditionalExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:Expression ;
+    rdfs:label "conditional expression"@en ;
+    skos:definition "A formula used as a guard. A formula that cannot be read as true or false is treated as false, and a failure is queued."@en ;
+    cov:clauseNumber "5.9" .
+
+scxml:LocationExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:Expression ;
+    owl:disjointWith scxml:ConditionalExpression ;
+    rdfs:label "location expression"@en ;
+    skos:definition "A formula that designates where a value is stored."@en ;
+    cov:clauseNumber "5.9" .
+
+scxml:ValueExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:Expression ;
+    owl:disjointWith scxml:ConditionalExpression , scxml:LocationExpression ;
+    rdfs:label "value expression"@en ;
+    skos:definition "A formula that yields a value."@en ;
+    cov:clauseNumber "5.9" .
+
+scxml:InPredicate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf scxml:ConditionalExpression ;
+    rdfs:label "In predicate"@en ;
+    skos:definition "A conditional expression that is true when the named state is active."@en ;
+    cov:clauseNumber "B.1" .
+
+scxml:SystemVariable a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "system variable"@en ;
+    skos:definition "A name the processor binds when the data model exposes the current event, the session, or a related value."@en ;
+    cov:clauseNumber "5.10" .
+
+scxml:DoneData a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "done data"@en ;
+    skos:definition "A description of the data produced when a final state is reached."@en ;
+    cov:clauseNumber "5.5" ;
+    rdfs:comment "A description of data. Not the completion event and not the transition."@en .
+
+scxml:Payload a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "payload"@en ;
+    skos:definition "A block of data carried by a message or by completion of a final state."@en ;
+    cov:clauseNumber "5.6" .
+
+scxml:Param a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith scxml:Payload ;
+    rdfs:label "parameter"@en ;
+    skos:definition "A named parameter supplied to a message or an invocation."@en ;
+    cov:clauseNumber "5.7" .
+
+scxml:MachineNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "machine namespace"@en ;
+    skos:definition "A namespace name assigned to the elements of this language."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "The SCXML name is absolute. No owner axiom is false of an absolute name. The cited namespaces edition is not the modeled edition, so this class is not a subclass of the namespace-name class."@en .
+
+scxml:scxmlNamespace a scxml:MachineNamespace ;
+    rdfs:label "http://www.w3.org/2005/07/scxml"@en ;
+    rdfs:comment "The namespace name this recommendation assigns to its elements."@en .
+
+# ---------------------------------------------------------------------------
+# Rules and conformance situations. No document class.
+# ---------------------------------------------------------------------------
+
+scxml:VersionConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "version constraint"@en ;
+    skos:definition "A rule that the machine version is 1.0."@en ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseNumber "A.1" .
+
+scxml:IdConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    owl:disjointWith scxml:VersionConstraint ;
+    rdfs:label "identifier constraint"@en ;
+    skos:definition "A rule that identifier values in one machine are distinct."@en ;
+    cov:clauseNumber "3.14" .
+
+scxml:ExtensionConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    owl:disjointWith scxml:VersionConstraint , scxml:IdConstraint ;
+    rdfs:label "extension constraint"@en ;
+    skos:definition "A rule a platform adds for the names of its own instructions."@en ;
+    cov:clauseNumber "4.10" ;
+    rdfs:comment "The rule is not itself an instruction."@en .
+
+scxml:DocumentConformance a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith scxml:Interpretation ;
+    rdfs:label "document conformance"@en ;
+    skos:definition "A situation in which a machine definition meets the document conformance rules."@en ;
+    cov:clauseNumber "A.1" ;
+    rdfs:comment "A situation. This ontology does not declare a document class. The definition is not the run."@en .
+
+scxml:ProcessorConformance a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith scxml:DocumentConformance , scxml:Interpretation ;
+    rdfs:label "processor conformance"@en ;
+    skos:definition "A situation in which a processor meets the processor conformance rules."@en ;
+    cov:clauseNumber "A.2" .
+
+scxml:ScxmlMediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "SCXML media type"@en ;
+    skos:definition "A media type name registered for documents in this language."@en ;
+    cov:clauseNumber "H.1" ;
+    rdfs:comment "The name is a media type. It is not a document class."@en .
+
+scxml:applicationScxmlXml a scxml:ScxmlMediaType ;
+    rdfs:label "application/scxml+xml"@en .

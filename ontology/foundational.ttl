@@ -1,0 +1,60 @@
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    dc:title "gUFO-SCXML spine"@en ;
+    rdfs:comment """
+        Phase 1 spine of State Chart XML (SCXML): State Machine Notation for
+        Control Abstraction, W3C Recommendation 1 September 2015.
+        The imports are gUFO, markup, and XML 1.0. No domain class is declared.
+        Classes are in ontology/machine.ttl, after the rows in docs/clause-map.md.
+        An upstream ontology is imported only when the cited edition is the
+        modeled edition and a parent axiom that would be inherited still holds.
+        XML 1.0 passes that test. Namespaces in XML 1.0 and XPath 1.0 do not.
+
+        Edition test, before any import.
+        XML 1.0. Appendix I.1 cites Extensible Markup Language (XML) 1.0
+        (Fifth Edition), W3C Recommendation, November 2008, at
+        http://www.w3.org/TR/xml/. That is XML 1.0 (Fifth Edition,
+        26 November 2008), which https://hiltonroscoe.com/ns/gufo/xml# models.
+        This spine imports that ontology. xml1:hasDocumentType does not require
+        a document type declaration in the prolog. This ontology does not
+        declare a document class. Importing the ontology does not make an
+        SCXML class a subclass of xml1:Element. The alignment module names the
+        element axiom that is false of a state, a machine, and a transition:
+        xml1:Element is a functional complex with exactly one element type.
+
+        Namespaces in XML 1.0. The normative entry names the Second Edition,
+        August 2006. https://hiltonroscoe.com/ns/gufo/xmlns# models the Third
+        Edition, 8 December 2009. T2. Not an import. Not a subclass.
+        No owner axiom is false of the absolute SCXML namespace name, so
+        there is no alignment.
+
+        XPath 1.0. This recommendation does not cite XPath 1.0. The XPath data
+        model was removed before the Recommendation and published as a separate
+        Working Group Note. https://hiltonroscoe.com/ns/gufo/xpath10# models
+        XPath 1.0, 16 November 1999. That note is not that recommendation.
+        T4. Not an import. This ontology does not declare an XPath expression class.
+
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype of
+        each class. Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        scxml:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        A reasoned spine does not import the citation vocabulary or the coverage vocabulary.
+    """@en .
+
+scxml:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
