@@ -16,7 +16,7 @@
                 <https://hiltonroscoe.com/ns/gufo/markup#> ,
                 <https://hiltonroscoe.com/ns/gufo/scxml#> ;
     dc:title "gUFO-SCXML citation records"@en ;
-    rdfs:comment "T2 where an ontology models a different edition. T4 where no ontology models the cited document. No import whose edition test fails."@en .
+    rdfs:comment "The XML edition strings are the same edition, and the spine imports that ontology. T2 where an ontology models a different edition. T4 where no ontology models the cited document."@en .
 
 scxml:recommendation a markup:Recommendation , markup:HostSpecification ;
     rdfs:label "State Chart XML (SCXML), 1 September 2015"@en ;
@@ -29,10 +29,10 @@ scxml:errata a markup:Erratum ;
     rdfs:comment "Editorial errata E1 through E7. The page was last updated on 28 December 2016. The errata do not add a class and do not restore a removed data model."@en .
 
 scxml:xml10 a markup:ReferencedPublication ;
-    rdfs:label "XML 1.0 (Fifth Edition), November 2008"@en ;
-    cit:citedEdition "XML 1.0 (Fifth Edition), November 2008" ;
+    rdfs:label "XML 1.0 (Fifth Edition, 26 November 2008)"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition, 26 November 2008)" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
-    rdfs:comment "The normative entry names the Fifth Edition and November 2008, and gives the undated address of the latest version. That address is not 26 November 2008."@en .
+    rdfs:comment "Appendix I.1 cites Extensible Markup Language (XML) 1.0 (Fifth Edition), W3C Recommendation, November 2008, at http://www.w3.org/TR/xml/. That is this edition, and the spine imports the ontology. xml1:hasDocumentType does not require a document type declaration in the prolog. The parent axiom that is false of scxml:State, scxml:StateMachine, and scxml:Transition is that xml1:Element is a functional complex with exactly one xml1:hasElementType. Those classes align with xml1:Element and are not subclasses of it. There is no document class."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
 

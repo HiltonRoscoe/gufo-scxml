@@ -401,7 +401,7 @@ scxml:Coverage-H_2 a cov:ClauseCoverage ;
 scxml:Coverage-I_1 a cov:ClauseCoverage ;
     cov:clauseNumber "I.1" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Normative references are citation individuals in ontology/references.ttl. XML 1.0 is cited as the Fifth Edition, November 2008, and the XML ontology models the Fifth Edition of 26 November 2008, so that ontology is not imported. Namespaces in XML 1.0 is cited as the Second Edition, August 2006, and the namespace ontology models the Third Edition of 8 December 2009, so that ontology is not imported. XPath 1.0 is not a normative reference of this recommendation." ;
+    cov:nonAxiomatizationRationale "Normative references are citation individuals in ontology/references.ttl. Appendix I.1 cites Extensible Markup Language (XML) 1.0 (Fifth Edition), W3C Recommendation, November 2008, at http://www.w3.org/TR/xml/. That is the Fifth Edition of 26 November 2008, and the spine imports that ontology. Namespaces in XML 1.0 is cited as the Second Edition of August 2006, and the namespace ontology models the Third Edition of 8 December 2009, so that ontology is not imported. XPath 1.0 is not a normative reference of this recommendation." ;
     rdfs:label "I.1 coverage"@en .
 
 scxml:Coverage-I_2 a cov:ClauseCoverage ;

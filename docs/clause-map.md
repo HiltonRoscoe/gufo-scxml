@@ -8,20 +8,18 @@ Namespace `https://hiltonroscoe.com/ns/gufo/scxml#`. Prefix `scxml`. There is no
 
 A configuration is a situation (`scxml:Configuration`, `gufo:SituationType`). A transition is an event (`scxml:Transition`, `gufo:EventType`). The run is `scxml:Interpretation`, an event. The document that spells the machine is not that run: the run is disjoint with `gufo:FunctionalComplex`, which is what a document would be, and this ontology does not declare a document class. Executable content is an instruction (`scxml:ExecutableContent`, an abstract individual). It is disjoint with the transition, the run, and the queued message.
 
-A classifying class is a `gufo:Type`. `scxml:State` classifies configurations. `scxml:StateMachine` classifies runs. Neither class is a `gufo:AbstractIndividualType` or a `gufo:ConcreteIndividualType`, and neither is a subclass of the type it classifies. An example state is a type and is not a subclass of the example configuration.
-
-`gufo:categorizes` is not used. The bundled shape on that property requires each instance of the categorizing type to be a subclass of the categorized type. `scxml:classifies` records the classification without that subclass axiom. Its domain is a type that is neither an abstract-individual type nor a concrete-individual type.
+`scxml:State` and `scxml:StateMachine` are powertypes. Each is a `gufo:Type`. Neither is a `gufo:AbstractIndividualType`, a `gufo:ConcreteIndividualType`, or a subclass of the type it categorizes. `scxml:State` `gufo:categorizes` `scxml:Configuration`. `scxml:StateMachine` `gufo:categorizes` `scxml:Interpretation`. An instance of the powertype is a subclass of the base type: `scxml:exampleOff` and `scxml:exampleOn` are situation types and subclasses of `scxml:Configuration`; `scxml:exampleMachine` is an event type and a subclass of `scxml:Interpretation`. The powertype class is not that subclass.
 
 A processor is a kind of `gufo:Object`. No finer gUFO class applies. The processor is not the run.
 
 ## Editions
 
-An ontology is imported only when the cited edition is the modeled edition and every parent axiom still holds. None of the three candidates pass. Alignment, where used, is `markup:alignsWith` in `ontology/alignment.ttl`. That module does not import the target and does not subclass it.
+An ontology is imported when the cited edition is the modeled edition. Alignment stays only where a parent axiom is false, and the citation names that axiom. `markup:alignsWith` is in `ontology/alignment.ttl`. That module does not subclass the target.
 
 | Cited by this recommendation | Modeled edition | Repository head | Decision |
 |---|---|---|---|
-| XML 1.0 (Fifth Edition), November 2008, undated latest-version address | XML 1.0 (Fifth Edition, 26 November 2008) | `gufo-xml1.0` `2ba8a023fdf5cc8d8190048aac59ad362116597b` (`master`; no branch named `main`) | T2. Not an import. The document class also requires exactly one document type, which an SCXML document need not have. An element is a functional complex with exactly one element type. A machine and a state are higher-order types, and a transition is an event. `scxml:StateMachine`, `scxml:State`, and `scxml:Transition` align with the element class. |
-| Namespaces in XML 1.0 (Second Edition), August 2006 | Namespaces in XML 1.0 (Third Edition, 8 December 2009) | `gufo-xmlns` `ce63707f3e5e4cc6713523769f969f92a93dafe0` (`master`; no branch named `main`) | T2. Not an import. No owner axiom is false of the absolute SCXML namespace name: a relative reference is allowed, not required. The edition test still fails. `scxml:MachineNamespace` aligns with the namespace-name class. |
+| XML 1.0 (Fifth Edition), November 2008, at `http://www.w3.org/TR/xml/` | XML 1.0 (Fifth Edition, 26 November 2008) | `gufo-xml1.0` `2ba8a023fdf5cc8d8190048aac59ad362116597b` (`master`; no branch named `main`) | Same edition. The spine imports it. `xml1:hasDocumentType` does not require a document type declaration in the prolog. There is no document class, and an SCXML class is not required to subclass `xml1:Element`. The parent axiom that is false of `scxml:State`, `scxml:StateMachine`, and `scxml:Transition` is that `xml1:Element` is a functional complex with exactly one element type. Those three classes align with `xml1:Element`. |
+| Namespaces in XML 1.0 (Second Edition), August 2006 | Namespaces in XML 1.0 (Third Edition, 8 December 2009) | `gufo-xmlns` `ce63707f3e5e4cc6713523769f969f92a93dafe0` (`master`; no branch named `main`) | T2. Not an import. No owner axiom is false of the absolute SCXML namespace name: a relative reference is allowed, not required. The edition test still fails. There is no alignment. |
 | XPath 1.0 is not a normative reference | XPath 1.0, W3C Recommendation 16 November 1999, at `gufo-xpath1.0` `303f3e6d424ffb1a17d046f206333a24f83d9b41` (`master`; no branch named `main`) | same | Not imported. The XPath data model was removed before this Recommendation and published as the Working Group Note of 11 August 2015. That note is a citation with no `cit:modeledBy`. It is not the 1999 recommendation, and it also uses a definition from XPath 2.0. This ontology does not declare an XPath expression class. |
 
 Imported ontologies, pinned in `ci/upstream.lock`:
@@ -30,6 +28,7 @@ Imported ontologies, pinned in `ci/upstream.lock`:
 |---|---|---|
 | gUFO | spine | bundled with the harness pin |
 | gufo-markup | spine | `ac634429519e0faaa2694a15ba7a7b34f2f21e51` (`master`; no branch named `main`) |
+| gufo-xml1.0 | spine | `2ba8a023fdf5cc8d8190048aac59ad362116597b` (`master`; no branch named `main`) |
 | gufo-citation | `ontology/references.ttl` only | `09188169fc5d1fd5596756476b2408605254b265` (`main`) |
 | gufo-harness | gate, not an OWL import | `5dcc208cdd1a5a9a20d4139408342d7806c3acdc` (`master`; no branch named `main`) |
 | gufo-coverage | vocabulary declared locally; not an OWL import | `19796f63140573fccad9bebe2a8a2bc4ac0a22b3` (`main`) |

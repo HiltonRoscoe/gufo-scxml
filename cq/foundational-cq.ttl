@@ -8,7 +8,7 @@
 # A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/scxml#foundational-cq> a owl:Ontology ;
     dc:title "gUFO-SCXML competency questions"@en ;
-    rdfs:comment "A configuration is a situation. A transition is an event. The run is an event and is not a functional complex. Executable content is not that event. A classifying class is a type and is not a subclass of the type it classifies."@en .
+    rdfs:comment "A configuration is a situation. A transition is an event. The run is an event and is not a functional complex. Executable content is not that event. A powertype is a type and is not a subclass of the type it categorizes. An instance of the powertype is a subclass of that base type."@en .
 
 <https://hiltonroscoe.com/ns/gufo/scxml#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -28,6 +28,16 @@
     cq:sparql """
         PREFIX owl: <http://www.w3.org/2002/07/owl#>
         ASK { <https://hiltonroscoe.com/ns/gufo/scxml#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-imports-xml> a cq:Question ;
+    cq:id "imports-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/scxml#> owl:imports <https://hiltonroscoe.com/ns/gufo/xml#> }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/scxml#cq-configuration-situation> a cq:Question ;
@@ -89,28 +99,58 @@
         ASK { <https://hiltonroscoe.com/ns/gufo/scxml#State> a gufo:Type }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/scxml#cq-classifies> a cq:Question ;
-    cq:id "state-classifies-configuration" ;
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-categorizes> a cq:Question ;
+    cq:id "state-categorizes-configuration" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
         ASK {
           <https://hiltonroscoe.com/ns/gufo/scxml#State>
-            <https://hiltonroscoe.com/ns/gufo/scxml#classifies>
+            gufo:categorizes
             <https://hiltonroscoe.com/ns/gufo/scxml#Configuration>
         }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/scxml#cq-machine-classifies> a cq:Question ;
-    cq:id "machine-classifies-run" ;
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-machine-categorizes> a cq:Question ;
+    cq:id "machine-categorizes-run" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
         ASK {
           <https://hiltonroscoe.com/ns/gufo/scxml#StateMachine>
-            <https://hiltonroscoe.com/ns/gufo/scxml#classifies>
+            gufo:categorizes
+            <https://hiltonroscoe.com/ns/gufo/scxml#Interpretation>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-example-off-subclass> a cq:Question ;
+    cq:id "example-state-specializes-configuration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#exampleOff>
+            rdfs:subClassOf
+            <https://hiltonroscoe.com/ns/gufo/scxml#Configuration>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cq-example-machine-subclass> a cq:Question ;
+    cq:id "example-machine-specializes-run" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/scxml#exampleMachine>
+            rdfs:subClassOf
             <https://hiltonroscoe.com/ns/gufo/scxml#Interpretation>
         }
         """ .
@@ -138,19 +178,6 @@
         ASK {
           <https://hiltonroscoe.com/ns/gufo/scxml#Transition>
             markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element>
-        }
-        """ .
-
-<https://hiltonroscoe.com/ns/gufo/scxml#cq-align-namespace> a cq:Question ;
-    cq:id "namespace-aligns-with-namespace-name" ;
-    cq:polarity "positive" ;
-    cq:form "entailment" ;
-    cq:expectedCount 1 ;
-    cq:sparql """
-        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
-        ASK {
-          <https://hiltonroscoe.com/ns/gufo/scxml#MachineNamespace>
-            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmlns#NamespaceName>
         }
         """ .
 

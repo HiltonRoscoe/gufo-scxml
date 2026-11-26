@@ -1,31 +1,31 @@
 @prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
-@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-# T2 already matched for XML 1.0 and for Namespaces in XML 1.0.
-# This module does not import either ontology, and it does not subclass their classes.
+# The spine imports XML 1.0. This module does not import it again and does
+# not subclass xml1:Element.
 # markup:alignsWith is the alignment property declared in gufo-markup.
 # It is not declared again here.
 #
-# xml1:Element. This owner axiom is false of a machine and of a state: an element
-# is a functional complex with exactly one element type, and those classes are
-# higher-order types. The same owner axiom is false of a transition: an element
-# endures, and a transition is an event.
-# xmlns:NamespaceName. No owner axiom is false of the absolute SCXML namespace
-# name. The edition test failed, so the class is not a subclass.
-# XPath classes are not aligned. This recommendation does not cite that language,
-# and this ontology does not declare an expression class from it.
+# The parent axiom that is false of scxml:State, scxml:StateMachine, and
+# scxml:Transition: xml1:Element is a functional complex with exactly one
+# xml1:hasElementType. A state and a machine are higher-order types. A
+# transition is an event. xml1:hasDocumentType does not require a document
+# type declaration in the prolog, and that cardinality is not this axiom.
+#
+# Namespaces in XML 1.0 stays a citation. No owner axiom is false of the
+# absolute SCXML namespace name, so this module does not align it.
+# XPath classes are not aligned. This recommendation does not cite that
+# language, and this ontology does not declare an expression class from it.
 
 <https://hiltonroscoe.com/ns/gufo/scxml#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/scxml#> ;
     dc:title "gUFO-SCXML alignment"@en ;
-    rdfs:comment "Alignment only. Same idea, different constraints, or the same idea at a different edition. Not an import and not a subclass."@en .
+    rdfs:comment "Alignment only where a parent axiom is false. The citation in ontology/references.ttl names that axiom. Not a subclass."@en .
 
 scxml:StateMachine markup:alignsWith xml1:Element .
 scxml:State markup:alignsWith xml1:Element .
 scxml:Transition markup:alignsWith xml1:Element .
-scxml:MachineNamespace markup:alignsWith xmlns:NamespaceName .

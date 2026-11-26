@@ -37,6 +37,7 @@ class FoundationalGateTest {
 
     private static final String NS = "https://hiltonroscoe.com/ns/gufo/scxml#";
     private static final String MARKUP = "https://hiltonroscoe.com/ns/gufo/markup#";
+    private static final String XML = "https://hiltonroscoe.com/ns/gufo/xml#";
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
     private static final Pattern LEAF = Pattern.compile("isLeaf(?:\\s*>)?\\s+true");
     private static final Pattern DOCUMENT_CLASS = Pattern.compile("scxml:Document(?![A-Za-z])");
@@ -67,11 +68,11 @@ class FoundationalGateTest {
                 "prefix scxml was truncated or replaced");
         assertTrue(spineText.contains("owl:imports <http://purl.org/nemo/gufo#>"));
         assertTrue(spineText.contains("<https://hiltonroscoe.com/ns/gufo/markup#>"));
+        assertTrue(spineText.contains("<https://hiltonroscoe.com/ns/gufo/xml#>"));
 
         for (Path file : recorded) {
             String text = Files.readString(file, StandardCharsets.UTF_8);
             for (String iri : List.of(
-                    "https://hiltonroscoe.com/ns/gufo/xml#",
                     "https://hiltonroscoe.com/ns/gufo/xml11#",
                     "https://hiltonroscoe.com/ns/gufo/xmlns#",
                     "https://hiltonroscoe.com/ns/gufo/xpath10#",
@@ -81,6 +82,7 @@ class FoundationalGateTest {
                     "https://hiltonroscoe.com/ns/gufo/grove#")) {
                 assertFalse(text.contains("owl:imports <" + iri + ">"), file + " imports " + iri);
             }
+            assertFalse(text.contains(NS + "classifies"), file + " keeps scxml:classifies");
             if (!file.getFileName().toString().equals("references.ttl")) {
                 assertFalse(text.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/citation#>"),
                         file + " imports the citation vocabulary");
@@ -119,17 +121,33 @@ class FoundationalGateTest {
                 merged.createResource(NS + "StateMachine"),
                 subClassOf,
                 merged.createResource(NS + "Interpretation")));
-        assertFalse(merged.contains(
+        assertTrue(merged.contains(
                 merged.createResource(NS + "exampleOff"),
                 subClassOf,
                 merged.createResource(NS + "Configuration")));
-        assertFalse(merged.contains(null, categorizes, (org.apache.jena.rdf.model.RDFNode) null));
+        assertTrue(merged.contains(
+                merged.createResource(NS + "exampleOn"),
+                subClassOf,
+                merged.createResource(NS + "Configuration")));
+        assertTrue(merged.contains(
+                merged.createResource(NS + "exampleMachine"),
+                subClassOf,
+                merged.createResource(NS + "Interpretation")));
+        assertTrue(merged.contains(
+                merged.createResource(NS + "State"),
+                categorizes,
+                merged.createResource(NS + "Configuration")));
+        assertTrue(merged.contains(
+                merged.createResource(NS + "StateMachine"),
+                categorizes,
+                merged.createResource(NS + "Interpretation")));
 
         String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
         for (String pin : List.of(
                 "gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3",
                 "gufo-harness=5dcc208cdd1a5a9a20d4139408342d7806c3acdc",
                 "gufo-markup=ac634429519e0faaa2694a15ba7a7b34f2f21e51",
+                "gufo-xml1.0=2ba8a023fdf5cc8d8190048aac59ad362116597b",
                 "gufo-citation=09188169fc5d1fd5596756476b2408605254b265")) {
             assertTrue(lock.contains(pin), pin);
         }
@@ -164,6 +182,7 @@ class FoundationalGateTest {
         var ids = cqs.stream().map(CqSpec::id).toList();
         assertTrue(ids.contains("imports-gufo"), ids.toString());
         assertTrue(ids.contains("imports-markup"), ids.toString());
+        assertTrue(ids.contains("imports-xml"), ids.toString());
         assertTrue(ids.contains("configuration-is-a-situation"), ids.toString());
         assertTrue(ids.contains("transition-is-an-event"), ids.toString());
         assertTrue(ids.contains("document-is-not-the-run"), ids.toString());
@@ -175,6 +194,10 @@ class FoundationalGateTest {
                 .normalize();
         assertTrue(Files.isRegularFile(markup),
                 "sibling ontology is required and was not found: " + markup);
+        Path xml = ROOT.resolve("..").resolve("gufo-xml1.0").resolve("ontology").resolve("foundational.ttl")
+                .normalize();
+        assertTrue(Files.isRegularFile(xml),
+                "sibling ontology is required and was not found: " + xml);
 
         var coverage = new CoverageSpec(
                 ROOT.resolve("ontology/clauses.ttl"),
@@ -183,7 +206,8 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/provisions.tsv"));
         var gate = new Gate(NS, files, List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup)),
+                new SupportOntology(MARKUP, markup),
+                new SupportOntology(XML, xml)),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());

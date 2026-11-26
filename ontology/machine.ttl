@@ -12,21 +12,19 @@ skos:definition a owl:AnnotationProperty .
 
 # Reference rows, before the axioms. Particular, then stereotype, on every class.
 #
-# XML 1.0. T2. Cited edition "XML 1.0 (Fifth Edition), November 2008".
-# Modeled edition "XML 1.0 (Fifth Edition, 26 November 2008)".
-# The undated latest-version address is not an edition match.
-# This module does not import the XML ontology and does not declare a document class.
-# An element is a functional complex with exactly one element type. A machine
-# and a state are higher-order types, and a transition is an event. Those
-# parent axioms do not hold, so the alignment module uses markup:alignsWith
-# and this module does not subclass the element class.
+# XML 1.0. Appendix I.1 cites Extensible Markup Language (XML) 1.0
+# (Fifth Edition), W3C Recommendation, November 2008, at http://www.w3.org/TR/xml/.
+# That is XML 1.0 (Fifth Edition, 26 November 2008). The spine imports it.
+# xml1:hasDocumentType does not require a document type declaration in the prolog.
+# This module does not declare a document class and does not subclass xml1:Element.
+# The alignment module names the element axiom that is false.
 #
 # Namespaces in XML 1.0. T2. Cited edition "Namespaces in XML 1.0
 # (Second Edition), August 2006". Modeled edition "Namespaces in XML 1.0
 # (Third Edition, 8 December 2009)". No owner axiom is false of the absolute
 # SCXML namespace name: a relative reference is allowed, not required.
-# The edition test still fails, so this module does not subclass the
-# namespace-name class. Alignment is markup:alignsWith.
+# This module does not import that ontology, does not subclass the
+# namespace-name class, and does not align with it.
 #
 # XPath 1.0 is not cited by this recommendation. The separate Working Group
 # Note is not the recommendation that https://hiltonroscoe.com/ns/gufo/xpath10#
@@ -36,9 +34,11 @@ skos:definition a owl:AnnotationProperty .
 # A configuration is a situation. A transition is an event. The run is an event.
 # The document that spells the machine is not that run. Executable content is
 # an instruction, not the transition and not the queued message.
-# A classifying class is a gufo:Type. It is not a gufo:AbstractIndividualType
-# and not a gufo:ConcreteIndividualType, and it is not a subclass of the type
-# it classifies. gufo:categorizes is not used: its shape requires that subclass.
+# scxml:State is a powertype of configurations. scxml:StateMachine is a
+# powertype of runs. Each is a gufo:Type, not a gufo:AbstractIndividualType,
+# not a gufo:ConcreteIndividualType, and not a subclass of the type it
+# categorizes. gufo:categorizes relates the powertype to the base type.
+# An instance of the powertype is a subclass of that base type.
 
 <https://hiltonroscoe.com/ns/gufo/scxml#machine> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/scxml#> ;
@@ -48,20 +48,6 @@ skos:definition a owl:AnnotationProperty .
 # ---------------------------------------------------------------------------
 # Properties
 # ---------------------------------------------------------------------------
-
-scxml:classifies a owl:ObjectProperty ;
-    rdfs:domain [
-        a owl:Class ;
-        owl:intersectionOf (
-            gufo:Type
-            [ a owl:Class ; owl:complementOf gufo:AbstractIndividualType ]
-            [ a owl:Class ; owl:complementOf gufo:ConcreteIndividualType ]
-        )
-    ] ;
-    rdfs:range gufo:Type ;
-    rdfs:label "classifies"@en ;
-    skos:definition "Relates a higher-order type to the type whose instances it classifies."@en ;
-    rdfs:comment "Not gufo:categorizes. The shape on that property requires each instance of the subject to be a subclass of the object. This ontology does not assert that subclass."@en .
 
 scxml:hasActiveState a owl:ObjectProperty ;
     rdfs:domain scxml:Configuration ;
@@ -140,15 +126,15 @@ scxml:BasicHttpEventIoProcessor a owl:Class , gufo:SubKind ;
 scxml:StateMachine a owl:Class , gufo:Type ;
     owl:disjointWith scxml:Interpretation , scxml:Transition , scxml:ExecutableContent ;
     rdfs:label "state machine"@en ;
-    skos:definition "A type of runs. An instance classifies runs of one machine and is not itself a run."@en ;
+    skos:definition "A powertype of runs. A specific machine is an instance of this class and a subclass of Interpretation, and that class is not itself a run."@en ;
     cov:clauseNumber "3.2" ;
-    rdfs:comment "Higher-order type. Not an abstract-individual type and not a concrete-individual type. Not a subclass of the run. Not a document class. An element is a functional complex with one element type; this class is not that functional complex."@en .
+    rdfs:comment "Higher-order type. Not an abstract-individual type and not a concrete-individual type. Not a subclass of the run. Not a document class. xml1:Element is a functional complex with exactly one element type; this class is not that functional complex."@en .
 
 scxml:State a owl:Class , gufo:Type ;
     owl:disjointWith scxml:Configuration , scxml:Transition , scxml:Interpretation ,
         scxml:QueuedEvent , scxml:ExecutableContent ;
     rdfs:label "state"@en ;
-    skos:definition "A type of configurations. An instance names a state that may be active and is not itself a configuration."@en ;
+    skos:definition "A powertype of configurations. A specific state is an instance of this class and a subclass of Configuration, and that class is not itself a configuration."@en ;
     cov:clauseNumber "3.3" ;
     rdfs:comment "Higher-order type. Not an abstract-individual type and not a concrete-individual type. Not a subclass of a configuration. A history marker and an initial marker are not states."@en .
 
@@ -210,21 +196,21 @@ scxml:deepHistory a scxml:HistoryType ;
 scxml:shallowHistory a scxml:HistoryType ;
     rdfs:label "shallow"@en .
 
-# The domain of classifies excludes these two stereotypes. Asserted here so a
-# probe does not depend on the imported domain of another property.
+# The domain of gufo:categorizes excludes these two stereotypes. Asserted here
+# so a probe does not depend on the imported domain.
 scxml:StateMachine a [
         a owl:Class ; owl:complementOf gufo:AbstractIndividualType
     ] , [
         a owl:Class ; owl:complementOf gufo:ConcreteIndividualType
     ] ;
-    scxml:classifies scxml:Interpretation .
+    gufo:categorizes scxml:Interpretation .
 
 scxml:State a [
         a owl:Class ; owl:complementOf gufo:AbstractIndividualType
     ] , [
         a owl:Class ; owl:complementOf gufo:ConcreteIndividualType
     ] ;
-    scxml:classifies scxml:Configuration .
+    gufo:categorizes scxml:Configuration .
 
 # ---------------------------------------------------------------------------
 # Situations and events
