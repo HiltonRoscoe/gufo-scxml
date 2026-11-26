@@ -1,0 +1,715 @@
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#clauses> a owl:Ontology ;
+    dc:title "gUFO-SCXML clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of SCXML, W3C Recommendation 1 September 2015. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+scxml:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Terminology"@en .
+
+scxml:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Overview"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2 Overview"@en .
+
+scxml:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Core Constructs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Core Constructs"@en .
+
+scxml:Clause-3_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Introduction"@en .
+
+scxml:Clause-3_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "scxml"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 scxml"@en .
+
+scxml:Clause-3_3 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "state"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 state"@en .
+
+scxml:Clause-3_4 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "parallel"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4 parallel"@en .
+
+scxml:Clause-3_5 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "transition"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5 transition"@en .
+
+scxml:Clause-3_6 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "initial"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6 initial"@en .
+
+scxml:Clause-3_7 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "final"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.7 final"@en .
+
+scxml:Clause-3_8 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.8" ;
+    cov:clauseTitle "onentry"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.8 onentry"@en .
+
+scxml:Clause-3_9 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.9" ;
+    cov:clauseTitle "onexit"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.9 onexit"@en .
+
+scxml:Clause-3_10 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.10" ;
+    cov:clauseTitle "history"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10 history"@en .
+
+scxml:Clause-3_11 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.11" ;
+    cov:clauseTitle "Legal State Configurations and Specifications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.11 Legal State Configurations and Specifications"@en .
+
+scxml:Clause-3_12 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.12" ;
+    cov:clauseTitle "SCXML Events"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.12 SCXML Events"@en .
+
+scxml:Clause-3_13 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.13" ;
+    cov:clauseTitle "Selecting and Executing Transitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.13 Selecting and Executing Transitions"@en .
+
+scxml:Clause-3_14 a cov:Clause ;
+    cov:parentClause scxml:Clause-3 ;
+    cov:clauseNumber "3.14" ;
+    cov:clauseTitle "IDs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.14 IDs"@en .
+
+scxml:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Executable Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Executable Content"@en .
+
+scxml:Clause-4_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Introduction"@en .
+
+scxml:Clause-4_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "raise"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2 raise"@en .
+
+scxml:Clause-4_3 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "if"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 if"@en .
+
+scxml:Clause-4_4 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "elseif"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4 elseif"@en .
+
+scxml:Clause-4_5 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "else"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5 else"@en .
+
+scxml:Clause-4_6 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "foreach"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.6 foreach"@en .
+
+scxml:Clause-4_7 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "log"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7 log"@en .
+
+scxml:Clause-4_8 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.8" ;
+    cov:clauseTitle "Other Executable Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8 Other Executable Content"@en .
+
+scxml:Clause-4_9 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.9" ;
+    cov:clauseTitle "Evaluation of Executable Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9 Evaluation of Executable Content"@en .
+
+scxml:Clause-4_10 a cov:Clause ;
+    cov:parentClause scxml:Clause-4 ;
+    cov:clauseNumber "4.10" ;
+    cov:clauseTitle "Extensibility of Executable Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10 Extensibility of Executable Content"@en .
+
+scxml:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Data Model and Data Manipulation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Data Model and Data Manipulation"@en .
+
+scxml:Clause-5_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Introduction"@en .
+
+scxml:Clause-5_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "datamodel"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 datamodel"@en .
+
+scxml:Clause-5_3 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3 data"@en .
+
+scxml:Clause-5_4 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "assign"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4 assign"@en .
+
+scxml:Clause-5_5 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "donedata"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5 donedata"@en .
+
+scxml:Clause-5_6 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6 content"@en .
+
+scxml:Clause-5_7 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "param"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7 param"@en .
+
+scxml:Clause-5_8 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.8" ;
+    cov:clauseTitle "script"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.8 script"@en .
+
+scxml:Clause-5_9 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.9" ;
+    cov:clauseTitle "Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.9 Expressions"@en .
+
+scxml:Clause-5_10 a cov:Clause ;
+    cov:parentClause scxml:Clause-5 ;
+    cov:clauseNumber "5.10" ;
+    cov:clauseTitle "System Variables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.10 System Variables"@en .
+
+scxml:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "External Communications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "6 External Communications"@en .
+
+scxml:Clause-6_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-6 ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1 Introduction"@en .
+
+scxml:Clause-6_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-6 ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "send"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.2 send"@en .
+
+scxml:Clause-6_3 a cov:Clause ;
+    cov:parentClause scxml:Clause-6 ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "cancel"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.3 cancel"@en .
+
+scxml:Clause-6_4 a cov:Clause ;
+    cov:parentClause scxml:Clause-6 ;
+    cov:clauseNumber "6.4" ;
+    cov:clauseTitle "invoke"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.4 invoke"@en .
+
+scxml:Clause-6_5 a cov:Clause ;
+    cov:parentClause scxml:Clause-6 ;
+    cov:clauseNumber "6.5" ;
+    cov:clauseTitle "finalize"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.5 finalize"@en .
+
+scxml:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "A Conformance"@en .
+
+scxml:Clause-A_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-A ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Conforming Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Conforming Documents"@en .
+
+scxml:Clause-A_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-A ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Conforming Processors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "A.2 Conforming Processors"@en .
+
+scxml:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Data Models"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "B Data Models"@en .
+
+scxml:Clause-B_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-B ;
+    cov:clauseNumber "B.1" ;
+    cov:clauseTitle "The Null Data Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "B.1 The Null Data Model"@en .
+
+scxml:Clause-B_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-B ;
+    cov:clauseNumber "B.2" ;
+    cov:clauseTitle "The ECMAScript Data Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "B.2 The ECMAScript Data Model"@en .
+
+scxml:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Event I/O Processors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "C Event I/O Processors"@en .
+
+scxml:Clause-C_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-C ;
+    cov:clauseNumber "C.1" ;
+    cov:clauseTitle "SCXML Event I/O Processor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "C.1 SCXML Event I/O Processor"@en .
+
+scxml:Clause-C_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-C ;
+    cov:clauseNumber "C.2" ;
+    cov:clauseTitle "Basic HTTP Event I/O Processor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "C.2 Basic HTTP Event I/O Processor"@en .
+
+scxml:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Algorithm for SCXML Interpretation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "D Algorithm for SCXML Interpretation"@en .
+
+scxml:Clause-D_0 a cov:Clause ;
+    cov:parentClause scxml:Clause-D ;
+    cov:clauseNumber "D.0" ;
+    cov:clauseTitle "Status of the illustrative algorithm"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.0 Status of the illustrative algorithm"@en .
+
+scxml:Clause-D_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-D ;
+    cov:clauseNumber "D.1" ;
+    cov:clauseTitle "Informal Semantics"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "D.1 Informal Semantics"@en .
+
+scxml:Clause-D_1_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-D_1 ;
+    cov:clauseNumber "D.1.1" ;
+    cov:clauseTitle "Preliminary definitions"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.1 Preliminary definitions"@en .
+
+scxml:Clause-D_1_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-D_1 ;
+    cov:clauseNumber "D.1.2" ;
+    cov:clauseTitle "Principles and Constraints"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.2 Principles and Constraints"@en .
+
+scxml:Clause-D_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-D ;
+    cov:clauseNumber "D.2" ;
+    cov:clauseTitle "Algorithm"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "D.2 Algorithm"@en .
+
+scxml:Clause-D_2_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-D_2 ;
+    cov:clauseNumber "D.2.1" ;
+    cov:clauseTitle "Datatypes"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2.1 Datatypes"@en .
+
+scxml:Clause-D_2_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-D_2 ;
+    cov:clauseNumber "D.2.2" ;
+    cov:clauseTitle "Global variables"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2.2 Global variables"@en .
+
+scxml:Clause-D_2_3 a cov:Clause ;
+    cov:parentClause scxml:Clause-D_2 ;
+    cov:clauseNumber "D.2.3" ;
+    cov:clauseTitle "Predicates"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2.3 Predicates"@en .
+
+scxml:Clause-D_2_4 a cov:Clause ;
+    cov:parentClause scxml:Clause-D_2 ;
+    cov:clauseNumber "D.2.4" ;
+    cov:clauseTitle "Procedures and Functions"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2.4 Procedures and Functions"@en .
+
+scxml:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Schema"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E Schema"@en .
+
+scxml:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ;
+    cov:clauseTitle "Related Work"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "F Related Work"@en .
+
+scxml:Clause-G a cov:Clause ;
+    cov:clauseNumber "G" ;
+    cov:clauseTitle "Examples"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "G Examples"@en .
+
+scxml:Clause-G_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-G ;
+    cov:clauseNumber "G.1" ;
+    cov:clauseTitle "Language Overview"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G.1 Language Overview"@en .
+
+scxml:Clause-G_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-G ;
+    cov:clauseNumber "G.2" ;
+    cov:clauseTitle "Microwave Example"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G.2 Microwave Example"@en .
+
+scxml:Clause-G_3 a cov:Clause ;
+    cov:parentClause scxml:Clause-G ;
+    cov:clauseNumber "G.3" ;
+    cov:clauseTitle "Microwave Example (Using parallel)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G.3 Microwave Example (Using parallel)"@en .
+
+scxml:Clause-G_4 a cov:Clause ;
+    cov:parentClause scxml:Clause-G ;
+    cov:clauseNumber "G.4" ;
+    cov:clauseTitle "Calculator Example"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G.4 Calculator Example"@en .
+
+scxml:Clause-G_5 a cov:Clause ;
+    cov:parentClause scxml:Clause-G ;
+    cov:clauseNumber "G.5" ;
+    cov:clauseTitle "Examples of Invoke and finalize"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G.5 Examples of Invoke and finalize"@en .
+
+scxml:Clause-G_6 a cov:Clause ;
+    cov:parentClause scxml:Clause-G ;
+    cov:clauseNumber "G.6" ;
+    cov:clauseTitle "Inline Content and Namespaces"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G.6 Inline Content and Namespaces"@en .
+
+scxml:Clause-G_7 a cov:Clause ;
+    cov:parentClause scxml:Clause-G ;
+    cov:clauseNumber "G.7" ;
+    cov:clauseTitle "Custom Action Elements"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G.7 Custom Action Elements"@en .
+
+scxml:Clause-H a cov:Clause ;
+    cov:clauseNumber "H" ;
+    cov:clauseTitle "MIME Type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "H MIME Type"@en .
+
+scxml:Clause-H_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-H ;
+    cov:clauseNumber "H.1" ;
+    cov:clauseTitle "Registration of MIME media type application/scxml+xml"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "H.1 Registration of MIME media type application/scxml+xml"@en .
+
+scxml:Clause-H_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-H ;
+    cov:clauseNumber "H.2" ;
+    cov:clauseTitle "Fragment Identifiers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "H.2 Fragment Identifiers"@en .
+
+scxml:Clause-I a cov:Clause ;
+    cov:clauseNumber "I" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "I References"@en .
+
+scxml:Clause-I_1 a cov:Clause ;
+    cov:parentClause scxml:Clause-I ;
+    cov:clauseNumber "I.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "I.1 Normative References"@en .
+
+scxml:Clause-I_2 a cov:Clause ;
+    cov:parentClause scxml:Clause-I ;
+    cov:clauseNumber "I.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "I.2 Informative References"@en .
+

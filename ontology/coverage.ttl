@@ -1,0 +1,412 @@
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/scxml#coverage> a owl:Ontology ;
+    dc:title "gUFO-SCXML clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Definitions are not copied from the recommendation."@en .
+
+scxml:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1 adopts the requirement words of RFC 2119, March 1997. Those words are the citation individual scxml:rfc2119. They are not a domain class." ;
+    rdfs:label "1 coverage"@en .
+
+scxml:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:ScxmlLanguage ;
+    rdfs:label "2 coverage"@en .
+
+scxml:Coverage-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.1 is an informative introduction to the core constructs. The classes of those constructs are encoded in clauses 3.2 through 3.14." ;
+    rdfs:label "3.1 coverage"@en .
+
+scxml:Coverage-3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:StateMachine , scxml:MachineNamespace , scxml:VersionConstraint ;
+    rdfs:label "3.2 coverage"@en .
+
+scxml:Coverage-3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:State , scxml:AtomicState , scxml:CompoundState ;
+    rdfs:label "3.3 coverage"@en .
+
+scxml:Coverage-3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:ParallelState ;
+    rdfs:label "3.4 coverage"@en .
+
+scxml:Coverage-3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Transition ;
+    rdfs:label "3.5 coverage"@en .
+
+scxml:Coverage-3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:InitialMarker ;
+    rdfs:label "3.6 coverage"@en .
+
+scxml:Coverage-3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:FinalState ;
+    rdfs:label "3.7 coverage"@en .
+
+scxml:Coverage-3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:OnEntry ;
+    rdfs:label "3.8 coverage"@en .
+
+scxml:Coverage-3_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:OnExit ;
+    rdfs:label "3.9 coverage"@en .
+
+scxml:Coverage-3_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:HistoryMarker , scxml:HistoryType ;
+    rdfs:label "3.10 coverage"@en .
+
+scxml:Coverage-3_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Configuration , scxml:LegalConfiguration ;
+    rdfs:label "3.11 coverage"@en .
+
+scxml:Coverage-3_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:QueuedEvent , scxml:ErrorEvent ;
+    rdfs:label "3.12 coverage"@en .
+
+scxml:Coverage-3_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.13 defines when a transition is enabled, which transition set is taken, and the order exit, then executable content, then entry. That order is a control sequence. OWL 2 DL does not state a control sequence. The occurrence is scxml:Transition, encoded at clause 3.5. NULL is a definitional stand-in used only in these definitions and is not a scxml:QueuedEvent." ;
+    rdfs:label "3.13 coverage"@en .
+
+scxml:Coverage-3_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:IdConstraint ;
+    rdfs:label "3.14 coverage"@en .
+
+scxml:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.1 is an informative introduction. The instruction classes are encoded in clauses 4.2 through 4.8 and 4.10, and the instructions are not the transition." ;
+    rdfs:label "4.1 coverage"@en .
+
+scxml:Coverage-4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Raise ;
+    rdfs:label "4.2 coverage"@en .
+
+scxml:Coverage-4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:If ;
+    rdfs:label "4.3 coverage"@en .
+
+scxml:Coverage-4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:ElseIf ;
+    rdfs:label "4.4 coverage"@en .
+
+scxml:Coverage-4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Else ;
+    rdfs:label "4.5 coverage"@en .
+
+scxml:Coverage-4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Foreach ;
+    rdfs:label "4.6 coverage"@en .
+
+scxml:Coverage-4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Log ;
+    rdfs:label "4.7 coverage"@en .
+
+scxml:Coverage-4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:OtherExecutableContent ;
+    rdfs:label "4.8 coverage"@en .
+
+scxml:Coverage-4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.9 orders evaluation of the instructions that belong to one transition, including document order and the foreach body before the next item. That order is a control sequence. OWL 2 DL does not state it. The instructions are subclasses of scxml:ExecutableContent. They are not the transition." ;
+    rdfs:label "4.9 coverage"@en .
+
+scxml:Coverage-4_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:ExtensionConstraint ;
+    rdfs:label "4.10 coverage"@en .
+
+scxml:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.1 is an informative introduction. The data classes are encoded in clauses 5.2 through 5.10. Expressions are not an import of XPath 1.0, which this recommendation does not cite." ;
+    rdfs:label "5.1 coverage"@en .
+
+scxml:Coverage-5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:DataModel , scxml:NullDataModel , scxml:EcmaScriptDataModel ;
+    rdfs:label "5.2 coverage"@en .
+
+scxml:Coverage-5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:DataItem ;
+    rdfs:label "5.3 coverage"@en .
+
+scxml:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Assign ;
+    rdfs:label "5.4 coverage"@en .
+
+scxml:Coverage-5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:DoneData ;
+    rdfs:label "5.5 coverage"@en .
+
+scxml:Coverage-5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Payload ;
+    rdfs:label "5.6 coverage"@en .
+
+scxml:Coverage-5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Param ;
+    rdfs:label "5.7 coverage"@en .
+
+scxml:Coverage-5_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Script ;
+    rdfs:label "5.8 coverage"@en .
+
+scxml:Coverage-5_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Expression , scxml:ConditionalExpression , scxml:LocationExpression , scxml:ValueExpression ;
+    rdfs:label "5.9 coverage"@en .
+
+scxml:Coverage-5_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:SystemVariable ;
+    rdfs:label "5.10 coverage"@en .
+
+scxml:Coverage-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 6.1 is an informative introduction. Send, cancel, invoke, and finalize are encoded in clauses 6.2 through 6.5 as instructions, not as events." ;
+    rdfs:label "6.1 coverage"@en .
+
+scxml:Coverage-6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Send ;
+    rdfs:label "6.2 coverage"@en .
+
+scxml:Coverage-6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Cancel ;
+    rdfs:label "6.3 coverage"@en .
+
+scxml:Coverage-6_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Invoke ;
+    rdfs:label "6.4 coverage"@en .
+
+scxml:Coverage-6_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:Finalize ;
+    rdfs:label "6.5 coverage"@en .
+
+scxml:Coverage-A_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:DocumentConformance , scxml:VersionConstraint , scxml:MachineNamespace ;
+    rdfs:label "A.1 coverage"@en .
+
+scxml:Coverage-A_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:ScxmlProcessor , scxml:ProcessorConformance , scxml:Interpretation ;
+    rdfs:label "A.2 coverage"@en .
+
+scxml:Coverage-B_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:NullDataModel , scxml:InPredicate ;
+    rdfs:label "B.1 coverage"@en .
+
+scxml:Coverage-B_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:EcmaScriptDataModel ;
+    rdfs:label "B.2 coverage"@en .
+
+scxml:Coverage-C_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:ScxmlEventIoProcessor ;
+    rdfs:label "C.1 coverage"@en .
+
+scxml:Coverage-C_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:BasicHttpEventIoProcessor ;
+    rdfs:label "C.2 coverage"@en .
+
+scxml:Coverage-D_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.0" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The opening of appendix D says the algorithm is a guide and that implementations may interpret a machine in any way they choose. The run is scxml:Interpretation, encoded at clause A.2. This opening does not make the procedure the definition of the run." ;
+    rdfs:label "D.0 coverage"@en .
+
+scxml:Coverage-D_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The preliminary definitions name state, pseudo-state, transition target, atomic state, and the least common compound ancestor for the illustrative algorithm. A pseudo-state is scxml:InitialMarker or scxml:HistoryMarker, already disjoint with scxml:State. This subsection adds no further class." ;
+    rdfs:label "D.1.1 coverage"@en .
+
+scxml:Coverage-D_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The principles restate entry and legality for the illustrative algorithm. The legal configuration is scxml:LegalConfiguration. This subsection does not add a control sequence." ;
+    rdfs:label "D.1.2 coverage"@en .
+
+scxml:Coverage-D_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The datatype declarations are programming types for the illustrative procedure. They are not a second data model beside scxml:DataModel." ;
+    rdfs:label "D.2.1 coverage"@en .
+
+scxml:Coverage-D_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The global variables of the illustrative procedure hold a configuration and queues. The configuration is scxml:Configuration and a queued message is scxml:QueuedEvent. The variable store is not a further class." ;
+    rdfs:label "D.2.2 coverage"@en .
+
+scxml:Coverage-D_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The predicates are boolean tests used by the illustrative procedure. They are not OWL class axioms." ;
+    rdfs:label "D.2.3 coverage"@en .
+
+scxml:Coverage-D_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The procedures interpret, select transitions, exit, execute content, and enter are an ordered destructive sequence. OWL 2 DL does not state that control sequence. The occurrence is scxml:Transition and the run is scxml:Interpretation. The recommendation presents the algorithm as a guide." ;
+    rdfs:label "D.2.4 coverage"@en .
+
+scxml:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E points at XML Schema documents for this language. A content model is an ordered grammar. This ontology does not import XML Schema Part 2 and does not restate that ordered grammar as a class." ;
+    rdfs:label "E coverage"@en .
+
+scxml:Coverage-F a cov:ClauseCoverage ;
+    cov:clauseNumber "F" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix F names related languages. Each one is a citation individual. This appendix states no class of this language." ;
+    rdfs:label "F coverage"@en .
+
+scxml:Coverage-G_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "G.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G.1 is an example. It illustrates classes encoded in the normative clauses and states no additional constraint." ;
+    rdfs:label "G.1 coverage"@en .
+
+scxml:Coverage-G_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "G.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G.2 is an example. It illustrates classes encoded in the normative clauses and states no additional constraint." ;
+    rdfs:label "G.2 coverage"@en .
+
+scxml:Coverage-G_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "G.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G.3 is an example of parallel states. ParallelState is encoded at clause 3.4. This appendix states no additional constraint." ;
+    rdfs:label "G.3 coverage"@en .
+
+scxml:Coverage-G_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "G.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G.4 is an example. It illustrates classes encoded in the normative clauses and states no additional constraint." ;
+    rdfs:label "G.4 coverage"@en .
+
+scxml:Coverage-G_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "G.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G.5 is an example of invoke and finalize. Those instructions are encoded at clauses 6.4 and 6.5. This appendix states no additional constraint." ;
+    rdfs:label "G.5 coverage"@en .
+
+scxml:Coverage-G_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "G.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G.6 is an example of inline content and namespaces. Payload and MachineNamespace are encoded at clauses 5.6 and 3.2. This appendix states no additional constraint." ;
+    rdfs:label "G.6 coverage"@en .
+
+scxml:Coverage-G_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "G.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix G.7 is an example of custom instructions. OtherExecutableContent and ExtensionConstraint are encoded at clauses 4.8 and 4.10. This appendix states no additional constraint." ;
+    rdfs:label "G.7 coverage"@en .
+
+scxml:Coverage-H_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "H.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy scxml:ScxmlMediaType ;
+    rdfs:label "H.1 coverage"@en .
+
+scxml:Coverage-H_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "H.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Fragment identifiers for the media type are those of application/xml in RFC 3023, January 2001. No ontology of that RFC is imported. This section states no second fragment syntax." ;
+    rdfs:label "H.2 coverage"@en .
+
+scxml:Coverage-I_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "I.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Normative references are citation individuals in ontology/references.ttl. XML 1.0 is cited as the Fifth Edition, November 2008, and the XML ontology models the Fifth Edition of 26 November 2008, so that ontology is not imported. Namespaces in XML 1.0 is cited as the Second Edition, August 2006, and the namespace ontology models the Third Edition of 8 December 2009, so that ontology is not imported. XPath 1.0 is not a normative reference of this recommendation." ;
+    rdfs:label "I.1 coverage"@en .
+
+scxml:Coverage-I_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "I.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Informative references are citation individuals in ontology/references.ttl. This appendix states no class of this language." ;
+    rdfs:label "I.2 coverage"@en .
+

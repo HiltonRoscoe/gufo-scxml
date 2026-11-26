@@ -1,0 +1,140 @@
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. These properties are bookkeeping, not the domain T-box.
+# The edition test compares cit:citedEdition with cit:modeledEdition.
+# Where they differ, the file list must not owl:imports the modeled ontology.
+# A latest-version address is not copied into either string as if it were a date.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/scxml#> ;
+    dc:title "gUFO-SCXML citation records"@en ;
+    rdfs:comment "T2 where an ontology models a different edition. T4 where no ontology models the cited document. No import whose edition test fails."@en .
+
+scxml:recommendation a markup:Recommendation , markup:HostSpecification ;
+    rdfs:label "State Chart XML (SCXML), 1 September 2015"@en ;
+    markup:defines scxml:ScxmlLanguage ;
+    rdfs:comment "The pinned recommendation. The errata page amends it. The errata are editorial."@en .
+
+scxml:errata a markup:Erratum ;
+    rdfs:label "SCXML errata, 28 December 2016"@en ;
+    markup:amends scxml:recommendation ;
+    rdfs:comment "Editorial errata E1 through E7. The page was last updated on 28 December 2016. The errata do not add a class and do not restore a removed data model."@en .
+
+scxml:xml10 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 (Fifth Edition), November 2008"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition), November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The normative entry names the Fifth Edition and November 2008, and gives the undated address of the latest version. That address is not 26 November 2008."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+scxml:namespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 (Second Edition), August 2006"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Second Edition), August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The normative entry names the Second Edition and August 2006. The namespace ontology models the Third Edition of 8 December 2009."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+scxml:xpathDataModelNote a markup:ReferencedPublication ;
+    rdfs:label "XPath Data Model for SCXML, 11 August 2015"@en ;
+    cit:citedEdition "XPath Data Model for SCXML, W3C Working Group Note 11 August 2015" ;
+    rdfs:comment "Not a section of this recommendation and not a normative reference of it. The note was split out before the Recommendation. It is not XPath 1.0, 16 November 1999, and it also uses a definition from XPath 2.0. No modeledBy. Not an import."@en .
+
+scxml:ecmascript a markup:ReferencedPublication ;
+    rdfs:label "ECMAScript Edition 5.1, June 2011"@en ;
+    cit:citedEdition "ECMAScript Language Specification, Standard ECMA-262, Edition 5.1, June 2011" ;
+    rdfs:comment "Normative. No ontology of this edition is imported."@en .
+
+scxml:e4x a markup:ReferencedPublication ;
+    rdfs:label "ECMAScript for XML, 2nd Edition, December 2005"@en ;
+    cit:citedEdition "ECMAScript for XML (E4X), Standard ECMA-357, 2nd Edition, December 2005" ;
+    rdfs:comment "Normative. No ontology of this edition is imported."@en .
+
+scxml:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119, March 1997"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:comment "Requirement words. No ontology."@en .
+
+scxml:rfc2396 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2396, August 1998"@en ;
+    cit:citedEdition "RFC 2396, August 1998" ;
+    rdfs:comment "Normative. No ontology of this edition is imported."@en .
+
+scxml:rfc2616 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616, June 1999"@en ;
+    cit:citedEdition "RFC 2616, June 1999" ;
+    rdfs:comment "Normative. No ontology of this edition is imported."@en .
+
+scxml:rfc4627 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4627, July 2006"@en ;
+    cit:citedEdition "RFC 4627, July 2006" ;
+    rdfs:comment "Normative. No ontology of this edition is imported."@en .
+
+scxml:rfc3023 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023, January 2001"@en ;
+    cit:citedEdition "RFC 3023, January 2001" ;
+    rdfs:comment "Normative. Fragment identifiers for the media type follow this RFC. No ontology of this edition is imported."@en .
+
+scxml:rfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986, January 2005"@en ;
+    cit:citedEdition "RFC 3986, January 2005" ;
+    rdfs:comment "Normative. No ontology of this edition is imported."@en .
+
+scxml:xmlSchemaDatatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes Second Edition, October 2004"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, October 2004" ;
+    rdfs:comment "Normative. The entry gives the undated address of the latest version. No schema ontology is imported."@en .
+
+scxml:ebxml a markup:ReferencedPublication ;
+    rdfs:label "ebXML Business Process Specification Schema v2.0"@en ;
+    cit:citedEdition "ebXML Business Process Specification Schema v2.0" ;
+    rdfs:comment "Informative. No ontology."@en .
+
+scxml:jspExpressionLanguage a markup:ReferencedPublication ;
+    rdfs:label "JSP 2.0 Expression Language Interpreter"@en ;
+    cit:citedEdition "EL: The JSP 2.0 Expression Language Interpreter" ;
+    rdfs:comment "Informative. No ontology."@en .
+
+scxml:harelAndPoliti a markup:ReferencedPublication ;
+    rdfs:label "Modeling Reactive Systems with Statecharts, 1998"@en ;
+    cit:citedEdition "Modeling Reactive Systems with Statecharts: The STATEMATE Approach, 1998" ;
+    rdfs:comment "Informative. No ontology."@en .
+
+scxml:ccxml a markup:ReferencedPublication ;
+    rdfs:label "CCXML 1.0, July 2011"@en ;
+    cit:citedEdition "Voice Browser Call Control: CCXML Version 1.0, July 2011" ;
+    rdfs:comment "Informative. No ontology."@en .
+
+scxml:voicexml a markup:ReferencedPublication ;
+    rdfs:label "VoiceXML 2.0, March 2004"@en ;
+    cit:citedEdition "VoiceXML 2.0, March 2004" ;
+    rdfs:comment "Informative. No ontology."@en .
+
+scxml:uml a markup:ReferencedPublication ;
+    rdfs:label "UML 2.3, 2009"@en ;
+    cit:citedEdition "UML Specification Version 2.3, 2009" ;
+    rdfs:comment "Informative. No ontology."@en .
+
+scxml:xinclude a markup:ReferencedPublication ;
+    rdfs:label "XInclude 1.0 (Second Edition), 2006"@en ;
+    cit:citedEdition "XML Inclusions (XInclude) Version 1.0 (Second Edition), 2006" ;
+    rdfs:comment "Informative. The entry gives the undated address of the latest version. No ontology of this edition is imported."@en .
+
+scxml:xmi a markup:ReferencedPublication ;
+    rdfs:label "XML Metadata Exchange 2.4.1, August 2011"@en ;
+    cit:citedEdition "XML Metadata Exchange version 2.4.1, August 2011" ;
+    rdfs:comment "Informative. No ontology."@en .
+
+scxml:xtnd a markup:ReferencedPublication ;
+    rdfs:label "XML Transition Network Definition, November 2000"@en ;
+    cit:citedEdition "XML Transition Network Definition, W3C Note, November 2000" ;
+    rdfs:comment "Informative. No ontology."@en .
