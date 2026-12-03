@@ -1,0 +1,47 @@
+machine FinalHalt_flag /* The same guards. stopped records the halt. take stays disabled once phase is halted. */
+
+refines FinalHalt
+
+sees ScxmlFinalHalt
+
+variables
+  phase /* Retained from the abstract machine. */
+  stopped /* Processing has halted. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag stopped∈BOOL /* The flag is Boolean. */
+  @glue phase=halted⇔stopped=TRUE /* Gluing invariant. Halted is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ running
+  @init_flag stopped ≔ FALSE
+  end
+
+  event halt /* The same halt guard, and record the stop. */
+  refines halt
+  any topLevelFinal
+  where
+  @grd_phase phase=running
+  @grd_final_type topLevelFinal∈BOOL
+  @grd_final topLevelFinal=TRUE
+  then
+  @act_phase phase ≔ halted
+  @act_flag stopped ≔ TRUE
+  end
+
+  event take /* The same open guard. The flag stays false. */
+  refines take
+  any topLevelFinal
+  where
+  @grd_phase phase=running
+  @grd_final_type topLevelFinal∈BOOL
+  @grd_open topLevelFinal=FALSE
+  then
+  @act_phase phase ≔ running
+  @act_flag stopped ≔ FALSE
+  end
+
+end

@@ -1,0 +1,32 @@
+machine Startup_flag /* The same guard. placed records that the initial configuration is in force. */
+
+refines Startup
+
+sees ScxmlStartup
+
+variables
+  phase /* Retained from the abstract machine. */
+  placed /* The initial configuration was placed. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag placed∈BOOL /* The flag is Boolean. */
+  @glue phase=started⇔placed=TRUE /* Gluing invariant. Started is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unstarted
+  @init_flag placed ≔ FALSE
+  end
+
+  event placeInitial /* The same startup guard, and record the placement. */
+  refines placeInitial
+  where
+  @grd_phase phase=unstarted
+  then
+  @act_phase phase ≔ started
+  @act_flag placed ≔ TRUE
+  end
+
+end

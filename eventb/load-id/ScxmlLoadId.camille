@@ -1,0 +1,13 @@
+context ScxmlLoadId /* Shallow context for an identifier generated at load. Phase is machine state. */
+
+sets
+  Phase /* The document is not loaded, or omitted identifiers have been generated. */
+
+constants
+  pending
+  issued
+
+axioms
+  @phases partition(Phase,{pending},{issued}) /* Not loaded, or the omitted identifier has been generated. */
+
+end

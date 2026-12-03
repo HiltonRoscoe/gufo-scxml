@@ -1,0 +1,13 @@
+context ScxmlBlock /* Shallow context for one block of executable content. Phase is machine state. The error name is not a second subject. */
+
+sets
+  Phase /* The block is still running, or an error has stopped it. */
+
+constants
+  inBlock
+  blocked
+
+axioms
+  @phases partition(Phase,{inBlock},{blocked}) /* Still executing the block, or stopped by an error. */
+
+end

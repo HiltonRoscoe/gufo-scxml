@@ -1,0 +1,64 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML identifiers issued at load
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#load-id-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML identifiers issued at load"@en ;
+    rdfs:comment "Clause 3.14 generates an omitted identifier when the document is loaded. Send and invoke identifiers are the other development."@en .
+
+scxml:EventB-load-id-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlLoadId.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or issued."@en ;
+    rdfs:label "load-id phase"@en .
+
+scxml:EventB-load-id-issueAtLoad a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:IdConstraint ;
+    ebcov:rodinComponent "LoadId.bum" ;
+    ebcov:rodinElement "issueAtLoad" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ issued" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#IdConstraint; class: Transition; claim: phase=pending, then phase ≔ issued. An omitted identifier is generated at load."@en ;
+    rdfs:label "load-id issueAtLoad"@en .
+
+scxml:EventB-load-id-issueAtLoad-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:IdConstraint ;
+    ebcov:rodinComponent "LoadId_flag.bum" ;
+    ebcov:rodinElement "issueAtLoad" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ issued" ;
+    ebcov:action "issuedAtLoad ≔ TRUE" ;
+    ebcov:refines "issueAtLoad" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#IdConstraint; class: Transition; claim: phase=pending, then phase ≔ issued and issuedAtLoad ≔ TRUE."@en ;
+    rdfs:label "load-id issueAtLoad refinement"@en .
+
+scxml:EventB-load-id-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:IdConstraint ;
+    ebcov:rodinComponent "LoadId_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#IdConstraint; class: Transition; claim: phase=issued exactly when issuedAtLoad is TRUE."@en ;
+    rdfs:label "load-id gluing invariant"@en .
+
+scxml:EventB-load-id-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LoadId_flag.bum" ;
+    ebcov:rodinElement "issuedAtLoad" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: issuedAtLoad records an identifier generated at document load. Send and invoke use the other machine."@en ;
+    rdfs:label "load-id flag"@en .

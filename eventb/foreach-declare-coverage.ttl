@@ -1,0 +1,64 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML foreach declarations
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#foreach-declare-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML foreach declarations"@en ;
+    rdfs:comment "Clause 4.6 declares item and index when they are absent. The iteration step is recorded separately."@en .
+
+scxml:EventB-foreach-declare-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlForeachDeclare.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is absent or declared."@en ;
+    rdfs:label "foreach-declare phase"@en .
+
+scxml:EventB-foreach-declare-declareMissing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Foreach ;
+    ebcov:rodinComponent "ForeachDeclare.bum" ;
+    ebcov:rodinElement "declareMissing" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:action "phase ≔ declared" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Foreach; class: Transition; claim: phase=absent, then phase ≔ declared. Item and index are declared when they are absent."@en ;
+    rdfs:label "foreach-declare declareMissing"@en .
+
+scxml:EventB-foreach-declare-declareMissing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Foreach ;
+    ebcov:rodinComponent "ForeachDeclare_flag.bum" ;
+    ebcov:rodinElement "declareMissing" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:action "phase ≔ declared" ;
+    ebcov:action "variableDeclared ≔ TRUE" ;
+    ebcov:refines "declareMissing" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Foreach; class: Transition; claim: phase=absent, then phase ≔ declared and variableDeclared ≔ TRUE."@en ;
+    rdfs:label "foreach-declare declareMissing refinement"@en .
+
+scxml:EventB-foreach-declare-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Foreach ;
+    ebcov:rodinComponent "ForeachDeclare_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Foreach; class: Transition; claim: phase=declared exactly when variableDeclared is TRUE."@en ;
+    rdfs:label "foreach-declare gluing invariant"@en .
+
+scxml:EventB-foreach-declare-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ForeachDeclare_flag.bum" ;
+    ebcov:rodinElement "variableDeclared" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: variableDeclared records item or index. It is not an index value."@en ;
+    rdfs:label "foreach-declare flag"@en .

@@ -1,0 +1,15 @@
+context ScxmlMicrostep /* Shallow context for the clause 3.13 microstep. Phase is machine state. It is not a gUFO class and it is not a second configuration class. The machine module does not import this file. */
+
+sets
+  Phase /* Microstep phase. Not an OWL class. */
+
+constants
+  ready
+  exited
+  contentDone
+  entered
+
+axioms
+  @phases partition(Phase,{ready},{exited},{contentDone},{entered}) /* Before the microstep, after exit, after executable content, or after entry. */
+
+end

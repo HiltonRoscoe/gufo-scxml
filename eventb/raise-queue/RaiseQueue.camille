@@ -1,0 +1,37 @@
+machine RaiseQueue /* raiseNow queues the event while the block is still running. processRaised is enabled only after the block has finished. */
+
+sees ScxmlRaise
+
+variables
+  phase /* Whether the raised event has been processed. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event raiseNow /* Place the raised event on the internal queue while the block is still running. Clause 4.2. */
+  any blockRunning
+  where
+  @grd_phase phase=pending
+  @grd_block_type blockRunning∈BOOL
+  @grd_block blockRunning=TRUE
+  then
+  @act_phase phase ≔ queued
+  end
+
+  event processRaised /* Process the raised event only after the block has finished. Clause 4.2. */
+  any blockRunning
+  where
+  @grd_phase phase=queued
+  @grd_block_type blockRunning∈BOOL
+  @grd_done blockRunning=FALSE
+  then
+  @act_phase phase ≔ processed
+  end
+
+end

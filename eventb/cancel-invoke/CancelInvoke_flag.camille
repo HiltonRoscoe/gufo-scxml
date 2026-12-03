@@ -1,0 +1,35 @@
+machine CancelInvoke_flag /* The same guard. invocationCancelled records the cancellation. */
+
+refines CancelInvoke
+
+sees ScxmlCancel
+
+variables
+  phase /* Retained from the abstract machine. */
+  invocationCancelled /* Exit cancelled the invocation. Not a second instruction. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag invocationCancelled∈BOOL /* The flag is Boolean. */
+  @glue phase=cancelled⇔invocationCancelled=TRUE /* Gluing invariant. Cancelled is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ ongoing
+  @init_flag invocationCancelled ≔ FALSE
+  end
+
+  event cancelOngoing /* The same exit guard, and record the cancellation. */
+  refines cancelOngoing
+  any exiting
+  where
+  @grd_phase phase=ongoing
+  @grd_exit_type exiting∈BOOL
+  @grd_exit exiting=TRUE
+  then
+  @act_phase phase ≔ cancelled
+  @act_flag invocationCancelled ≔ TRUE
+  end
+
+end

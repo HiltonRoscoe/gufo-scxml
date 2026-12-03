@@ -1,0 +1,27 @@
+machine EventlessTake /* takeNull is enabled only when NULL enables a non-empty optimal set. */
+
+sees ScxmlEventless
+
+variables
+  phase /* Whether an eventless transition has been taken. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ checking
+  end
+
+  event takeNull /* Take the eventless set when NULL enables it. Clauses 3.12.1 and 3.13. */
+  any nullEnables
+  where
+  @grd_phase phase=checking
+  @grd_null_type nullEnables∈BOOL
+  @grd_null nullEnables=TRUE
+  then
+  @act_phase phase ≔ taken
+  end
+
+end

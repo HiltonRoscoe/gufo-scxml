@@ -1,0 +1,94 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML data binding time
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#data-binding-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML data binding time"@en ;
+    rdfs:comment "Clause 5.3.3 assigns initial values at initialization when binding is early, and on first entry before onentry when binding is late."@en .
+
+scxml:EventB-data-binding-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlBinding.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is unassigned or assigned."@en ;
+    rdfs:label "data-binding phase"@en .
+
+scxml:EventB-data-binding-mode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlBinding.buc" ;
+    ebcov:rodinElement "Binding" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: binding is early or late. Those constants are machine state because the closure has no OWL individuals for them."@en ;
+    rdfs:label "binding mode"@en .
+
+scxml:EventB-data-binding-assignInitial a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:DataItem ;
+    ebcov:rodinComponent "DataBinding.bum" ;
+    ebcov:rodinElement "assignInitial" ;
+    ebcov:guard "phase=unassigned" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:action "phase ≔ assigned" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#DataItem; class: Transition; claim: phase=unassigned, then phase ≔ assigned."@en ;
+    rdfs:label "data-binding assignInitial"@en .
+
+scxml:EventB-data-binding-assign_early-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:DataItem ;
+    ebcov:rodinComponent "DataBinding_flag.bum" ;
+    ebcov:rodinElement "assign_early" ;
+    ebcov:guard "phase=unassigned" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "binding=early" ;
+    ebcov:action "phase ≔ assigned" ;
+    ebcov:action "valueAssigned ≔ TRUE" ;
+    ebcov:refines "assignInitial" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#DataItem; class: Transition; claim: phase=unassigned and binding=early, then phase ≔ assigned. The value is assigned at initialization."@en ;
+    rdfs:label "data-binding assign_early refinement"@en .
+
+scxml:EventB-data-binding-assign_late-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:DataItem ;
+    ebcov:rodinComponent "DataBinding_flag.bum" ;
+    ebcov:rodinElement "assign_late" ;
+    ebcov:guard "phase=unassigned" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "binding=late" ;
+    ebcov:guard "firstEntry∈BOOL" ;
+    ebcov:guard "firstEntry=TRUE" ;
+    ebcov:guard "beforeOnentry∈BOOL" ;
+    ebcov:guard "beforeOnentry=TRUE" ;
+    ebcov:action "phase ≔ assigned" ;
+    ebcov:action "valueAssigned ≔ TRUE" ;
+    ebcov:refines "assignInitial" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#DataItem; class: Transition; claim: phase=unassigned, binding=late, first entry, and before onentry, then phase ≔ assigned."@en ;
+    rdfs:label "data-binding assign_late refinement"@en .
+
+scxml:EventB-data-binding-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:DataItem ;
+    ebcov:rodinComponent "DataBinding_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#DataItem; class: Transition; claim: phase=assigned exactly when valueAssigned is TRUE."@en ;
+    rdfs:label "data-binding gluing invariant"@en .
+
+scxml:EventB-data-binding-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DataBinding_flag.bum" ;
+    ebcov:rodinElement "valueAssigned" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: valueAssigned records the initial value. It is not a second data item."@en ;
+    rdfs:label "data-binding flag"@en .

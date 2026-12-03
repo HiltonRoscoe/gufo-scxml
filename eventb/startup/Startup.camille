@@ -1,0 +1,24 @@
+machine Startup /* placeInitial is enabled only before startup and places the initial configuration. */
+
+sees ScxmlStartup
+
+variables
+  phase /* Whether the initial configuration has been placed. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unstarted
+  end
+
+  event placeInitial /* Place the configuration named by the initial attribute. Clause 3.13. */
+  where
+  @grd_phase phase=unstarted
+  then
+  @act_phase phase ≔ started
+  end
+
+end

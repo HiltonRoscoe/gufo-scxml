@@ -1,0 +1,27 @@
+machine SendTarget /* route may deliver the send internally, deliver it externally, or reject it. */
+
+sees ScxmlSendTarget
+
+variables
+  phase /* Where the send was delivered. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event route /* Deliver a send or reject it. Clauses 6.2 and C.1. */
+  any target sessionKnown
+  where
+  @grd_phase phase=pending
+  @grd_target_type target∈Target
+  @grd_known_type sessionKnown∈BOOL
+  then
+  @act_phase phase:∈{internallyQueued,externallyQueued,rejected}
+  end
+
+end

@@ -1,0 +1,35 @@
+machine SystemWrite_flag /* The same guard. signaledError records the queued error. */
+
+refines SystemWrite
+
+sees ScxmlSystemWrite
+
+variables
+  phase /* Retained from the abstract machine. */
+  signaledError /* error.execution was queued. Not a second error class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag signaledError∈BOOL /* The flag is Boolean. */
+  @glue phase=signaled⇔signaledError=TRUE /* Gluing invariant. Signaled is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ stable
+  @init_flag signaledError ≔ FALSE
+  end
+
+  event rejectWrite /* The same guard, and record the queued error. */
+  refines rejectWrite
+  any targetsSystem
+  where
+  @grd_phase phase=stable
+  @grd_target_type targetsSystem∈BOOL
+  @grd_target targetsSystem=TRUE
+  then
+  @act_phase phase ≔ signaled
+  @act_flag signaledError ≔ TRUE
+  end
+
+end

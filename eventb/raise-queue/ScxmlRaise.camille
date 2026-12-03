@@ -1,0 +1,14 @@
+context ScxmlRaise /* Shallow context for raise. Phase is machine state. The instruction stays distinct from the queued event. */
+
+sets
+  Phase /* Not raised, raised while the block runs, or processed after the block. */
+
+constants
+  pending
+  queued
+  processed
+
+axioms
+  @phases partition(Phase,{pending},{queued},{processed}) /* The raise has not happened, is waiting, or has been processed. */
+
+end

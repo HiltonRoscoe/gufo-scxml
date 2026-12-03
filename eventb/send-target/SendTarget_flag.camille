@@ -1,0 +1,105 @@
+machine SendTarget_flag /* Each event keeps the abstract guards and selects one delivery. A missing session is the only rejection. */
+
+refines SendTarget
+
+sees ScxmlSendTarget
+
+variables
+  phase /* Retained from the abstract machine. */
+  rejectedSend /* error.communication was queued. Not a second error class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag rejectedSend∈BOOL /* The flag is Boolean. */
+  @glue phase=rejected⇔rejectedSend=TRUE /* Gluing invariant. Rejected is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag rejectedSend ≔ FALSE
+  end
+
+  event routeInternal /* The internal target places the event on the sender internal queue. */
+  refines route
+  any target sessionKnown
+  where
+  @grd_phase phase=pending
+  @grd_target_type target∈Target
+  @grd_known_type sessionKnown∈BOOL
+  @grd_internal target=internalTarget
+  then
+  @act_phase phase ≔ internallyQueued
+  @act_flag rejectedSend ≔ FALSE
+  end
+
+  event routeSender /* No target places the event on the sending session external queue. */
+  refines route
+  any target sessionKnown
+  where
+  @grd_phase phase=pending
+  @grd_target_type target∈Target
+  @grd_known_type sessionKnown∈BOOL
+  @grd_sender target=senderExternal
+  then
+  @act_phase phase ≔ externallyQueued
+  @act_flag rejectedSend ≔ FALSE
+  end
+
+  event routeNamed /* A named session that is present receives the event on its external queue. */
+  refines route
+  any target sessionKnown
+  where
+  @grd_phase phase=pending
+  @grd_target_type target∈Target
+  @grd_known_type sessionKnown∈BOOL
+  @grd_named target=namedSession
+  @grd_known sessionKnown=TRUE
+  then
+  @act_phase phase ≔ externallyQueued
+  @act_flag rejectedSend ≔ FALSE
+  end
+
+  event routeParent /* A present parent session receives the event on its external queue. */
+  refines route
+  any target sessionKnown
+  where
+  @grd_phase phase=pending
+  @grd_target_type target∈Target
+  @grd_known_type sessionKnown∈BOOL
+  @grd_parent target=parentSession
+  @grd_known sessionKnown=TRUE
+  then
+  @act_phase phase ≔ externallyQueued
+  @act_flag rejectedSend ≔ FALSE
+  end
+
+  event routeInvoke /* A present invoking session receives the event on its external queue. */
+  refines route
+  any target sessionKnown
+  where
+  @grd_phase phase=pending
+  @grd_target_type target∈Target
+  @grd_known_type sessionKnown∈BOOL
+  @grd_invoke target=invokeSession
+  @grd_known sessionKnown=TRUE
+  then
+  @act_phase phase ≔ externallyQueued
+  @act_flag rejectedSend ≔ FALSE
+  end
+
+  event routeMissing /* A missing or inaccessible session queues error.communication and ignores the message. */
+  refines route
+  any target sessionKnown
+  where
+  @grd_phase phase=pending
+  @grd_target_type target∈Target
+  @grd_known_type sessionKnown∈BOOL
+  @grd_remote target∈{namedSession,parentSession,invokeSession}
+  @grd_missing sessionKnown=FALSE
+  then
+  @act_phase phase ≔ rejected
+  @act_flag rejectedSend ≔ TRUE
+  end
+
+end

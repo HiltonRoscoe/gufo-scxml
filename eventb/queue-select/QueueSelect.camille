@@ -1,0 +1,27 @@
+machine QueueSelect /* consume is enabled only when the eventless optimal set is empty. Clause 3.13. */
+
+sees ScxmlQueue
+
+variables
+  phase /* Whether a queued event is still held. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ held
+  end
+
+  event consume /* Remove a queued event only when NULL enables nothing. Clause 3.13. */
+  any nullEnabled
+  where
+  @grd_phase phase=held
+  @grd_null_type nullEnabled∈BOOL
+  @grd_null nullEnabled=FALSE
+  then
+  @act_phase phase ≔ consumed
+  end
+
+end

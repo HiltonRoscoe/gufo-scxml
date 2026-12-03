@@ -1,0 +1,13 @@
+context ScxmlEventless /* Shallow context for an eventless transition. Phase is machine state. NULL is not added to an event enumeration. */
+
+sets
+  Phase /* Checking for an eventless transition, or one has been taken. */
+
+constants
+  checking
+  taken
+
+axioms
+  @phases partition(Phase,{checking},{taken}) /* Not yet taken, or the eventless set was executed. */
+
+end

@@ -1,0 +1,100 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML identifiers issued at execution
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#send-id-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML identifiers issued at execution"@en ;
+    rdfs:comment "Clause 3.14 generates a send identifier and an invoke identifier when that element is executed, not at document load."@en .
+
+scxml:EventB-send-id-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlSendId.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is loaded or executed."@en ;
+    rdfs:label "send-id phase"@en .
+
+scxml:EventB-send-id-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlSendId.buc" ;
+    ebcov:rodinElement "ExecutedElement" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the element is sendElement or invokeElement. Machine state, because those instructions are classes rather than an OWL enumeration."@en ;
+    rdfs:label "executed element"@en .
+
+scxml:EventB-send-id-issueId a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SendId.bum" ;
+    ebcov:rodinElement "issueId" ;
+    ebcov:guard "phase=loaded" ;
+    ebcov:guard "elementKind∈ExecutedElement" ;
+    ebcov:action "phase ≔ executed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=loaded, then phase ≔ executed. Document load does not issue the identifier."@en ;
+    rdfs:label "send-id issueId"@en .
+
+scxml:EventB-send-id-issueSend-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendId_flag.bum" ;
+    ebcov:rodinElement "issueSend" ;
+    ebcov:guard "phase=loaded" ;
+    ebcov:guard "elementKind∈ExecutedElement" ;
+    ebcov:guard "elementKind=sendElement" ;
+    ebcov:action "phase ≔ executed" ;
+    ebcov:action "idIssued ≔ TRUE" ;
+    ebcov:refines "issueId" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=loaded and the element is send, then phase ≔ executed and idIssued ≔ TRUE."@en ;
+    rdfs:label "send-id issueSend refinement"@en .
+
+scxml:EventB-send-id-issueInvoke-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rodinComponent "SendId_flag.bum" ;
+    ebcov:rodinElement "issueInvoke" ;
+    ebcov:guard "phase=loaded" ;
+    ebcov:guard "elementKind∈ExecutedElement" ;
+    ebcov:guard "elementKind=invokeElement" ;
+    ebcov:action "phase ≔ executed" ;
+    ebcov:action "idIssued ≔ TRUE" ;
+    ebcov:refines "issueId" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Transition; claim: phase=loaded and the element is invoke, then phase ≔ executed and idIssued ≔ TRUE."@en ;
+    rdfs:label "send-id issueInvoke refinement"@en .
+
+scxml:EventB-send-id-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SendId_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=executed exactly when idIssued is TRUE, for send and for invoke."@en ;
+    rdfs:label "send-id gluing invariant"@en .
+
+scxml:EventB-send-id-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SendId_flag.bum" ;
+    ebcov:rodinElement "idIssued" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idIssued records an identifier generated at execution. It is not a second instruction."@en ;
+    rdfs:label "send-id flag"@en .

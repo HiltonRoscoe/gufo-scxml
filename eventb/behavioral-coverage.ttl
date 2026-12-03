@@ -1,0 +1,270 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# Sentences of SCXML that this refinement does not put in a machine.
+# Not part of the reasoned ontology. The machine module does not import
+# this document or the vocabulary. Sentences discharged under eventb/ are
+# not repeated here.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#behavioral-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML Event-B sentences left out of the machines"@en ;
+    rdfs:comment "Shapes, classifications, undetermined readings, citations, and the foreach index step whose formula the Event-B fragment rejects."@en .
+
+scxml:EventB-foreach-index a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:clauseNumber "B.2.11" ;
+    ebcov:status "recorded" ;
+    ebcov:subject scxml:Foreach ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Foreach; class: Transition; claim: the first item, then each later item through the last, in the iteration order. The formula is rejected: index ≔ index+1 is not Event-B text, and item = array_name[index] is not Event-B text. This row does not replace that step with a Boolean. The shallow-copy machine and the declaration machine do not step the index."@en ;
+    rdfs:label "foreach index step Event-B coverage"@en .
+
+scxml:EventB-foreach-order-open a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.2.11" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Where ECMAScript does not define an order, an implementation may visit own enumerable properties in any order that visits each once. The edition does not choose one after-state."@en ;
+    rdfs:label "open foreach order Event-B coverage"@en .
+
+scxml:EventB-foreach-null a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:NullDataModel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#NullDataModel; class: Classification; claim: subclass scxml:DataModel. The null data model does not support foreach, assign, or script. That is part of the data-model individual, not a phase."@en ;
+    rdfs:label "null data model Event-B coverage"@en .
+
+scxml:EventB-legal-configuration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:LegalConfiguration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#LegalConfiguration; class: Shape; claim: the active states of one configuration. Exactly one child of scxml, one or more atomic states, every ancestor, exactly one child of a compound state, and every child of a parallel state. They are present together. The shape is not a phase."@en ;
+    rdfs:label "legal configuration Event-B coverage"@en .
+
+scxml:EventB-active-state a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Classification; claim: a configuration is the set of states that have been entered and not exited. The microstep machine places the next configuration. It does not redefine the set."@en ;
+    rdfs:label "active state Event-B coverage"@en .
+
+scxml:EventB-exit-entry-sets a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Shape; claim: the exit set and the entry set of a transition. The states are present together, and document order ranks them. The microstep machine exits, then runs content, then enters. It does not recompute the sets."@en ;
+    rdfs:label "exit and entry sets Event-B coverage"@en .
+
+scxml:EventB-optimal-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:Transition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Transition; class: Shape; claim: the optimal transition set. Enabled transitions that conflict are ranked by document order, and a descendant does not pre-empt its ancestor. The transitions are present together. Taking the set is the microstep machine."@en ;
+    rdfs:label "optimal transition set Event-B coverage"@en .
+
+scxml:EventB-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:Transition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Transition; class: Classification; claim: functional scxml:matches. A descriptor token is a case-sensitive prefix of the event name, and the star token matches any event. An eventless transition matches no event. The relation is part of the transition."@en ;
+    rdfs:label "event match Event-B coverage"@en .
+
+scxml:EventB-null-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:QueuedEvent ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; class: Classification; claim: NULL is a pseudo-event used only in definitions. It is not a queued event and it is not added to an enumeration. The eventless machine takes the transition. It does not queue NULL."@en ;
+    rdfs:label "NULL pseudo-event Event-B coverage"@en .
+
+scxml:EventB-history-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:HistoryType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#HistoryType; class: Classification; claim: enumeration of scxml:deepHistory and scxml:shallowHistory, and no other. The history machine copies those two individuals. It does not add a third."@en ;
+    rdfs:label "history type Event-B coverage"@en .
+
+scxml:EventB-event-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "3.12" ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:Transition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Transition; class: Classification; claim: disjoint scxml:Transition, scxml:Interpretation, and scxml:QueuedEvent. The run is not the document. The machines sit on those classes and do not identify them."@en ;
+    rdfs:label "event types Event-B coverage"@en .
+
+scxml:EventB-instructions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:ExecutableContent ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent; class: Classification; claim: disjoint from the event types. Raise, if, foreach, send, invoke, and the other instructions stay instructions. A machine that uses one does not reclassify it as an event."@en ;
+    rdfs:label "executable content Event-B coverage"@en .
+
+scxml:EventB-block-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:ExecutableContent ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent; class: Shape; claim: document order of the elements of one block. The elements are present together. Stopping the block after an error is the block machine."@en ;
+    rdfs:label "block order Event-B coverage"@en .
+
+scxml:EventB-powertype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:State ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#State; class: Classification; claim: scxml:State and scxml:StateMachine categorize their instances. The powertype is not a subclass of the base. That is the ontology, not a phase."@en ;
+    rdfs:label "powertype Event-B coverage"@en .
+
+scxml:EventB-id-uniqueness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:IdConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#IdConstraint; class: Classification; claim: subclass of the identifier constraint. Identifiers are unique. When an omitted identifier is generated is the load machine and the execution machine."@en ;
+    rdfs:label "identifier uniqueness Event-B coverage"@en .
+
+scxml:EventB-namespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:MachineNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#MachineNamespace; class: Classification; claim: the SCXML namespace name. The absolute name is part of the individual. Prefix binding is not this class."@en ;
+    rdfs:label "SCXML namespace Event-B coverage"@en .
+
+scxml:EventB-document-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:DocumentConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#DocumentConformance; class: Classification; claim: a conforming document has an scxml root, version 1.0, and the SCXML namespace. The constraints stay in the machine module."@en ;
+    rdfs:label "document conformance Event-B coverage"@en .
+
+scxml:EventB-xml-parse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:ProcessorConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#ProcessorConformance; class: Classification; claim: a processor parses well-formed XML. That parse is xml1:Parse in the imported XML 1.0 ontology. This refinement does not restate it."@en ;
+    rdfs:label "XML parse Event-B coverage"@en .
+
+scxml:EventB-nonconformant a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Behavior on a non-conformant or proprietary document is undefined. The edition does not choose an after-state."@en ;
+    rdfs:label "nonconformant document Event-B coverage"@en .
+
+scxml:EventB-expression-time a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.9.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An ill-formed expression may be rejected when the document is loaded, or the processor may wait and queue error.execution when the expression is evaluated. The edition does not choose one."@en ;
+    rdfs:label "expression error timing Event-B coverage"@en .
+
+scxml:EventB-event-suffix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A platform may add a suffix to an automatic event name. The edition does not require a suffix and does not choose one."@en ;
+    rdfs:label "automatic event suffix Event-B coverage"@en .
+
+scxml:EventB-extension-behavior a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. What a foreign executable element does is platform-dependent. The edition states that it must not itself change the configuration except by raising an event, and that prohibition is the extension machine."@en ;
+    rdfs:label "extension behavior Event-B coverage"@en .
+
+scxml:EventB-platform-variables a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. _x is the root for platform-specific variables. The edition does not name those variables or an after-state."@en ;
+    rdfs:label "platform variables Event-B coverage"@en .
+
+scxml:EventB-session-access a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Whether one session can address another is platform-dependent. The send machine uses that fact as a guard and does not decide it."@en ;
+    rdfs:label "session accessibility Event-B coverage"@en .
+
+scxml:EventB-http a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The Basic HTTP event I/O processor is optional, and the transport is not fixed by a single after-state. This refinement does not machine it."@en ;
+    rdfs:label "HTTP I/O processor Event-B coverage"@en .
+
+scxml:EventB-algorithm-guide a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix D is informative. An implementation may realize the semantics in any way it chooses. The procedures are not extra laws."@en ;
+    rdfs:label "appendix algorithm Event-B coverage"@en .
+
+scxml:EventB-macrostep-end a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A microstep ends, and a macrostep may be an unending sequence of microsteps. That is allowed, so there is no single after-state at which every macrostep stops."@en ;
+    rdfs:label "macrostep termination Event-B coverage"@en .
+
+scxml:EventB-determinism a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The interpretation is deterministic unless the document is written to be nondeterministic, and it is not deterministic when an external processor is invoked. The edition states the exception and does not choose one after-state for it."@en ;
+    rdfs:label "determinism exception Event-B coverage"@en .
+
+scxml:EventB-ecmascript-model a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:EcmaScriptDataModel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#EcmaScriptDataModel; class: Classification; claim: subclass scxml:DataModel, disjoint from the null data model. A conforming processor supports the ECMAScript data model. The class stays in the machine module."@en ;
+    rdfs:label "ECMAScript data model Event-B coverage"@en .
+
+scxml:EventB-ecmascript-objects a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Creating ECMAScript objects and DOM structures needs a carrier the closure does not declare. The closure of https://hiltonroscoe.com/ns/gufo/scxml#machine is that document, https://hiltonroscoe.com/ns/gufo/scxml#, http://purl.org/nemo/gufo#, https://hiltonroscoe.com/ns/gufo/markup#, and https://hiltonroscoe.com/ns/gufo/xml#. None of those documents is an ECMAScript ontology."@en ;
+    rdfs:label "ECMAScript objects Event-B coverage"@en .
+
+scxml:EventB-json-e4x a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A processor may support JSON or E4X. The edition does not require either and does not choose an after-state."@en ;
+    rdfs:label "JSON and E4X Event-B coverage"@en .
+
+scxml:EventB-xpath a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. https://hiltonroscoe.com/ns/gufo/xpath10# is not in the closure. This recommendation does not cite XPath 1.0, and this refinement does not restate that ontology."@en ;
+    rdfs:label "XPath data model Event-B coverage"@en .
+
+scxml:EventB-xmlns a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. https://hiltonroscoe.com/ns/gufo/xmlns# is not in the closure. The recommendation cites Namespaces in XML 1.0 Second Edition, and the modeled namespace ontology is the Third Edition. Prefix binding is not restated. The absolute SCXML namespace name stays scxml:MachineNamespace."@en ;
+    rdfs:label "namespace prefix binding Event-B coverage"@en .
+
+scxml:EventB-expressions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:Expression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Expression; class: Classification; claim: disjoint conditional, location, and value expressions, and the In predicate. The kind is part of the expression. It is not a phase."@en ;
+    rdfs:label "expression kinds Event-B coverage"@en .
+
+scxml:EventB-assign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject scxml:Assign ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Assign; class: Not imported; claim: not-imported. Assign replaces the value at a location. The value is a data-model value, and the ECMAScript and XPath carriers are not in the closure. The binding-time machine says when an initial value is stored and does not name the value. Assign stays an instruction."@en ;
+    rdfs:label "assign value Event-B coverage"@en .
+
+scxml:EventB-invoke-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Shape; claim: document order of the invoke handlers started after one macrostep. The handlers are present together. Starting them only after the macrostep is the invoke machine."@en ;
+    rdfs:label "invoke order Event-B coverage"@en .
+
+scxml:EventB-examples a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "G" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: no additional behavior. Appendix G is examples. An example is not a law about every machine."@en ;
+    rdfs:label "examples Event-B coverage"@en .
+
+scxml:EventB-citations a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: no additional behavior. Appendix I is citations. A citation is not a transition of this machine."@en ;
+    rdfs:label "citations Event-B coverage"@en .

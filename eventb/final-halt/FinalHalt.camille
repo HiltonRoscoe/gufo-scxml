@@ -1,0 +1,37 @@
+machine FinalHalt /* halt ends the run when a top-level final was entered. take is enabled only while the run has not halted. */
+
+sees ScxmlFinalHalt
+
+variables
+  phase /* Whether processing has halted. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ running
+  end
+
+  event halt /* Halt when the configuration entered a final child of scxml. Clause 3.13. */
+  any topLevelFinal
+  where
+  @grd_phase phase=running
+  @grd_final_type topLevelFinal∈BOOL
+  @grd_final topLevelFinal=TRUE
+  then
+  @act_phase phase ≔ halted
+  end
+
+  event take /* A transition is enabled only while processing has not halted. Clause 3.13. */
+  any topLevelFinal
+  where
+  @grd_phase phase=running
+  @grd_final_type topLevelFinal∈BOOL
+  @grd_open topLevelFinal=FALSE
+  then
+  @act_phase phase ≔ running
+  end
+
+end

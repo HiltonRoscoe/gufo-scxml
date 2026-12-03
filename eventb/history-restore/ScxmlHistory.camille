@@ -1,0 +1,18 @@
+context ScxmlHistory /* Shallow context for history. HistoryType copies scxml:deepHistory and scxml:shallowHistory and adds no member. Phase is machine state. */
+
+sets
+  Phase /* The marker is still pending, or a stored configuration has been restored. */
+  HistoryType /* The two scxml:HistoryType individuals. No other member. */
+
+constants
+  pending
+  deepRestored
+  shallowRestored
+  deepHistory
+  shallowHistory
+
+axioms
+  @phases partition(Phase,{pending},{deepRestored},{shallowRestored}) /* Pending, deep restoration, or shallow restoration. */
+  @depths partition(HistoryType,{deepHistory},{shallowHistory}) /* The deep individual and the shallow individual, and no other. */
+
+end

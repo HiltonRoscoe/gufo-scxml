@@ -1,0 +1,101 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML microstep order
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#microstep-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML microstep order"@en ;
+    rdfs:comment "Clause 3.13 requires exit, then executable content, then entry. The development is eventb/microstep/."@en .
+
+scxml:EventB-microstep-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlMicrostep.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is ready, exited, contentDone, or entered."@en ;
+    rdfs:label "microstep phase"@en .
+
+scxml:EventB-microstep-advance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Microstep.bum" ;
+    ebcov:rodinElement "advance" ;
+    ebcov:guard "phase∈{ready,exited,contentDone}" ;
+    ebcov:action "phase:∈{exited,contentDone,entered}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase is ready, exited, or contentDone, then phase is exited, contentDone, or entered."@en ;
+    rdfs:label "microstep advance"@en .
+
+scxml:EventB-microstep-exitStates-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Microstep_order.bum" ;
+    ebcov:rodinElement "exitStates" ;
+    ebcov:guard "phase∈{ready,exited,contentDone}" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:action "phase ≔ exited" ;
+    ebcov:action "enteredState ≔ FALSE" ;
+    ebcov:refines "advance" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=ready, then phase ≔ exited. Exit happens before executable content."@en ;
+    rdfs:label "microstep exitStates refinement"@en .
+
+scxml:EventB-microstep-executeContent-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Microstep_order.bum" ;
+    ebcov:rodinElement "executeContent" ;
+    ebcov:guard "phase∈{ready,exited,contentDone}" ;
+    ebcov:guard "phase=exited" ;
+    ebcov:action "phase ≔ contentDone" ;
+    ebcov:action "enteredState ≔ FALSE" ;
+    ebcov:refines "advance" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=exited, then phase ≔ contentDone. Executable content runs only after exit."@en ;
+    rdfs:label "microstep executeContent refinement"@en .
+
+scxml:EventB-microstep-enterStates-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Microstep_order.bum" ;
+    ebcov:rodinElement "enterStates" ;
+    ebcov:guard "phase∈{ready,exited,contentDone}" ;
+    ebcov:guard "phase=contentDone" ;
+    ebcov:action "phase ≔ entered" ;
+    ebcov:action "enteredState ≔ TRUE" ;
+    ebcov:refines "advance" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=contentDone, then phase ≔ entered and enteredState ≔ TRUE. Entry runs only after executable content."@en ;
+    rdfs:label "microstep enterStates refinement"@en .
+
+scxml:EventB-microstep-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Microstep_order.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=entered exactly when enteredState is TRUE."@en ;
+    rdfs:label "microstep gluing invariant"@en .
+
+scxml:EventB-microstep-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "D.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Microstep_order.bum" ;
+    ebcov:rodinElement "enteredState" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: enteredState records that entry has completed. The flag is machine state and is not a configuration."@en ;
+    rdfs:label "microstep flag"@en .

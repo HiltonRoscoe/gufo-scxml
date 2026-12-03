@@ -1,0 +1,13 @@
+context ScxmlSession /* Shallow context for the session-scoped system variables. Phase is machine state. _event is a different binding and is not this phase. */
+
+sets
+  Phase /* Unbound before load, or bound for the rest of the session. */
+
+constants
+  unbound
+  bound
+
+axioms
+  @phases partition(Phase,{unbound},{bound}) /* Not loaded, or bound until the session ends. */
+
+end

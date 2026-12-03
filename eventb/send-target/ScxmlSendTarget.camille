@@ -1,0 +1,22 @@
+context ScxmlSendTarget /* Shallow context for send targets. Target is machine state for the five targets the recommendation names. Phase is machine state. How a platform decides that a session is accessible stays recorded. */
+
+sets
+  Phase /* Not sent, on the internal queue, on an external queue, or rejected. */
+  Target /* The send targets. Not an OWL enumeration. */
+
+constants
+  pending
+  internallyQueued
+  externallyQueued
+  rejected
+  internalTarget
+  namedSession
+  parentSession
+  invokeSession
+  senderExternal
+
+axioms
+  @phases partition(Phase,{pending},{internallyQueued},{externallyQueued},{rejected}) /* Waiting, internal queue, external queue, or error.communication. */
+  @targets partition(Target,{internalTarget},{namedSession},{parentSession},{invokeSession},{senderExternal}) /* The internal target, a named session, the parent, the invoking state, or the sender external queue. */
+
+end

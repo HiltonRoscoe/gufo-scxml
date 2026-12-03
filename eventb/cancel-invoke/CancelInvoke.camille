@@ -1,0 +1,27 @@
+machine CancelInvoke /* cancelOngoing is enabled when the invocation's state is being exited. */
+
+sees ScxmlCancel
+
+variables
+  phase /* Whether the invocation has been cancelled. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ ongoing
+  end
+
+  event cancelOngoing /* Cancel an ongoing invocation while exiting its state. Clause 3.13. */
+  any exiting
+  where
+  @grd_phase phase=ongoing
+  @grd_exit_type exiting∈BOOL
+  @grd_exit exiting=TRUE
+  then
+  @act_phase phase ≔ cancelled
+  end
+
+end
