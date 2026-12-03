@@ -1,0 +1,13 @@
+context ScxmlEventBind /* Shallow context for the _event system variable. Phase is machine state. The variable stays scxml:SystemVariable. */
+
+sets
+  Phase /* Unbound at startup, or bound to the event being processed. */
+
+constants
+  unbound
+  bound
+
+axioms
+  @phases partition(Phase,{unbound},{bound}) /* Startup leaves _event unbound. A taken event binds it. */
+
+end

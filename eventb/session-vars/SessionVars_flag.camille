@@ -1,0 +1,32 @@
+machine SessionVars_flag /* The same guard. sessionBound records the binding. Initialization leaves them unbound. */
+
+refines SessionVars
+
+sees ScxmlSession
+
+variables
+  phase /* Retained from the abstract machine. */
+  sessionBound /* The session variables are bound. Not a second system variable. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag sessionBound∈BOOL /* The flag is Boolean. */
+  @glue phase=bound⇔sessionBound=TRUE /* Gluing invariant. Bound is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unbound
+  @init_flag sessionBound ≔ FALSE
+  end
+
+  event bindSession /* The same load guard, and record the binding. */
+  refines bindSession
+  where
+  @grd_phase phase=unbound
+  then
+  @act_phase phase ≔ bound
+  @act_flag sessionBound ≔ TRUE
+  end
+
+end

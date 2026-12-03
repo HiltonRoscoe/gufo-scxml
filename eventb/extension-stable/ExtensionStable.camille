@@ -1,0 +1,24 @@
+machine ExtensionStable /* runExtension finishes the platform instruction and does not enter a transition phase. */
+
+sees ScxmlExtension
+
+variables
+  phase /* Whether the platform instruction has finished. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event runExtension /* Run platform content without changing the configuration. Clause 4.10. */
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase ≔ finished
+  end
+
+end

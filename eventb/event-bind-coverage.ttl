@@ -1,0 +1,88 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML _event binding
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#event-bind-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML _event binding"@en ;
+    rdfs:comment "Clause 5.10 leaves _event unbound at startup and binds it when an event is taken from a queue."@en .
+
+scxml:EventB-event-bind-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlEventBind.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is unbound or bound."@en ;
+    rdfs:label "event-bind phase"@en .
+
+scxml:EventB-event-bind-bind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "EventBind.bum" ;
+    ebcov:rodinElement "bind" ;
+    ebcov:guard "phase=unbound" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=unbound, then phase ≔ bound. Initialization does not bind _event."@en ;
+    rdfs:label "event-bind bind"@en .
+
+scxml:EventB-event-bind-rebind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "EventBind.bum" ;
+    ebcov:rodinElement "rebind" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=bound, then phase stays bound when another event is processed."@en ;
+    rdfs:label "event-bind rebind"@en .
+
+scxml:EventB-event-bind-bind-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "EventBind_flag.bum" ;
+    ebcov:rodinElement "bind" ;
+    ebcov:guard "phase=unbound" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "eventBound ≔ TRUE" ;
+    ebcov:refines "bind" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=unbound, then phase ≔ bound and eventBound ≔ TRUE."@en ;
+    rdfs:label "event-bind bind refinement"@en .
+
+scxml:EventB-event-bind-rebind-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "EventBind_flag.bum" ;
+    ebcov:rodinElement "rebind" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "eventBound ≔ TRUE" ;
+    ebcov:refines "rebind" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=bound, then phase stays bound and eventBound stays TRUE."@en ;
+    rdfs:label "event-bind rebind refinement"@en .
+
+scxml:EventB-event-bind-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "EventBind_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=bound exactly when eventBound is TRUE."@en ;
+    rdfs:label "event-bind gluing invariant"@en .
+
+scxml:EventB-event-bind-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EventBind_flag.bum" ;
+    ebcov:rodinElement "eventBound" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: eventBound records that _event is bound. It is not a second system variable."@en ;
+    rdfs:label "event-bind flag"@en .

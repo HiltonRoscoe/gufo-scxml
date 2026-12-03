@@ -1,0 +1,41 @@
+machine InvokeAfter_flag /* The same guards. invokedNow records that invoke has started. */
+
+refines InvokeAfter
+
+sees ScxmlInvoke
+
+variables
+  phase /* Retained from the abstract machine. */
+  invokedNow /* Invoke has started. Not a second run. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag invokedNow∈BOOL /* The flag is Boolean. */
+  @glue phase=invoked⇔invokedNow=TRUE /* Gluing invariant. Invoked is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ beforeMacrostep
+  @init_flag invokedNow ≔ FALSE
+  end
+
+  event finishMacrostep /* The same macrostep guard. Invoke has not started. */
+  refines finishMacrostep
+  where
+  @grd_phase phase=beforeMacrostep
+  then
+  @act_phase phase ≔ macrostepDone
+  @act_flag invokedNow ≔ FALSE
+  end
+
+  event runInvoke /* The same post-macrostep guard, and record invoke. */
+  refines runInvoke
+  where
+  @grd_phase phase=macrostepDone
+  then
+  @act_phase phase ≔ invoked
+  @act_flag invokedNow ≔ TRUE
+  end
+
+end

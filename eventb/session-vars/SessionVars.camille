@@ -1,0 +1,24 @@
+machine SessionVars /* bindSession binds the session variables at load. No event unbinds them. */
+
+sees ScxmlSession
+
+variables
+  phase /* Whether the session variables are bound. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unbound
+  end
+
+  event bindSession /* Bind _sessionid, _name, and _ioprocessors at load. Clause 5.10. */
+  where
+  @grd_phase phase=unbound
+  then
+  @act_phase phase ≔ bound
+  end
+
+end

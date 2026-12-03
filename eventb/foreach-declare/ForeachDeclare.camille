@@ -1,0 +1,24 @@
+machine ForeachDeclare /* declareMissing declares item or index when it is absent. */
+
+sees ScxmlForeachDeclare
+
+variables
+  phase /* Whether item or index has been declared. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ absent
+  end
+
+  event declareMissing /* Declare item and index when they are absent. Clause 4.6. */
+  where
+  @grd_phase phase=absent
+  then
+  @act_phase phase ≔ declared
+  end
+
+end

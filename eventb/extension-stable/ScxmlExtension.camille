@@ -1,0 +1,13 @@
+context ScxmlExtension /* Shallow context for platform executable content. Phase is machine state. There is no transition-taken phase. */
+
+sets
+  Phase /* The extension has not run, or it has finished without a transition. */
+
+constants
+  idle
+  finished
+
+axioms
+  @phases partition(Phase,{idle},{finished}) /* Not run, or finished with the configuration unchanged. */
+
+end

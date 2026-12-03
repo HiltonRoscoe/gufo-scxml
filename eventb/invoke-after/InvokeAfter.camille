@@ -1,0 +1,31 @@
+machine InvokeAfter /* finishMacrostep completes the macrostep. runInvoke is enabled only after that. */
+
+sees ScxmlInvoke
+
+variables
+  phase /* Whether invoke is allowed yet. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ beforeMacrostep
+  end
+
+  event finishMacrostep /* Complete the macrostep before invoke handlers run. Clause 3.13. */
+  where
+  @grd_phase phase=beforeMacrostep
+  then
+  @act_phase phase ≔ macrostepDone
+  end
+
+  event runInvoke /* Start invoke only after the macrostep. Clauses 3.13 and 6.4. */
+  where
+  @grd_phase phase=macrostepDone
+  then
+  @act_phase phase ≔ invoked
+  end
+
+end

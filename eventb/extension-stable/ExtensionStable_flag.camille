@@ -1,0 +1,32 @@
+machine ExtensionStable_flag /* The same guard. The only after-state is finished. No event takes a transition. */
+
+refines ExtensionStable
+
+sees ScxmlExtension
+
+variables
+  phase /* Retained from the abstract machine. */
+  finishedExtension /* The platform instruction finished without a transition. Not a transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag finishedExtension∈BOOL /* The flag is Boolean. */
+  @glue phase=finished⇔finishedExtension=TRUE /* Gluing invariant. Finished is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ idle
+  @init_flag finishedExtension ≔ FALSE
+  end
+
+  event runExtension /* The same guard, and record that no transition was taken. */
+  refines runExtension
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase ≔ finished
+  @act_flag finishedExtension ≔ TRUE
+  end
+
+end

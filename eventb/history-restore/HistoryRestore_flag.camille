@@ -1,0 +1,47 @@
+machine HistoryRestore_flag /* expand_deep requires the deep individual. expand_shallow requires the shallow individual. Neither event adds a third depth. */
+
+refines HistoryRestore
+
+sees ScxmlHistory
+
+variables
+  phase /* Retained from the abstract machine. */
+  deepRestoredFlag /* The deep stored configuration was restored. Not a second history individual. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag deepRestoredFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=deepRestored⇔deepRestoredFlag=TRUE /* Gluing invariant. The deep restoration is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag deepRestoredFlag ≔ FALSE
+  end
+
+  event expand_deep /* Deep history restores the descendant configuration. */
+  refines expand
+  any depth
+  where
+  @grd_phase phase=pending
+  @grd_depth_type depth∈HistoryType
+  @grd_deep depth=deepHistory
+  then
+  @act_phase phase ≔ deepRestored
+  @act_flag deepRestoredFlag ≔ TRUE
+  end
+
+  event expand_shallow /* Shallow history restores only the child state. */
+  refines expand
+  any depth
+  where
+  @grd_phase phase=pending
+  @grd_depth_type depth∈HistoryType
+  @grd_shallow depth=shallowHistory
+  then
+  @act_phase phase ≔ shallowRestored
+  @act_flag deepRestoredFlag ≔ FALSE
+  end
+
+end

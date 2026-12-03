@@ -1,0 +1,17 @@
+context ScxmlDone /* Shallow context for done.state. ParentKind is machine state for compound and parallel parents. Phase is machine state. */
+
+sets
+  Phase /* The completion event is not queued yet, or it is queued. */
+  ParentKind /* A compound parent or a parallel parent. Not an OWL enumeration. */
+
+constants
+  open
+  queued
+  compoundParent
+  parallelParent
+
+axioms
+  @phases partition(Phase,{open},{queued}) /* Not queued, or done.state.id is on the queue. */
+  @parents partition(ParentKind,{compoundParent},{parallelParent}) /* The two parents that generate done.state.id. */
+
+end

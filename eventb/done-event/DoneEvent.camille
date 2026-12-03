@@ -1,0 +1,27 @@
+machine DoneEvent /* raiseDone queues the completion event after a final state was entered. */
+
+sees ScxmlDone
+
+variables
+  phase /* Whether done.state.id has been queued. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ open
+  end
+
+  event raiseDone /* Queue done.state.id after a final state is entered. Clause 3.13. */
+  any enteredFinal
+  where
+  @grd_phase phase=open
+  @grd_entered_type enteredFinal∈BOOL
+  @grd_entered enteredFinal=TRUE
+  then
+  @act_phase phase ≔ queued
+  end
+
+end

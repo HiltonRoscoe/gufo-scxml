@@ -1,0 +1,41 @@
+machine EventBind_flag /* The same guards. eventBound records that _event is bound. Nothing returns the phase to unbound. */
+
+refines EventBind
+
+sees ScxmlEventBind
+
+variables
+  phase /* Retained from the abstract machine. */
+  eventBound /* _event is bound to the event being processed. Not a second variable class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag eventBound∈BOOL /* The flag is Boolean. */
+  @glue phase=bound⇔eventBound=TRUE /* Gluing invariant. Bound is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unbound
+  @init_flag eventBound ≔ FALSE
+  end
+
+  event bind /* The same first-event guard, and record the binding. */
+  refines bind
+  where
+  @grd_phase phase=unbound
+  then
+  @act_phase phase ≔ bound
+  @act_flag eventBound ≔ TRUE
+  end
+
+  event rebind /* The same later-event guard. The variable stays bound. */
+  refines rebind
+  where
+  @grd_phase phase=bound
+  then
+  @act_phase phase ≔ bound
+  @act_flag eventBound ≔ TRUE
+  end
+
+end

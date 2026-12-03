@@ -1,0 +1,69 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML initial configuration
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#startup-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML initial configuration"@en ;
+    rdfs:comment "Clause 3.13 places the machine in the initial configuration at startup."@en .
+
+scxml:EventB-startup-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlStartup.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is unstarted or started."@en ;
+    rdfs:label "startup phase"@en .
+
+scxml:EventB-startup-placeInitial a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Startup.bum" ;
+    ebcov:rodinElement "placeInitial" ;
+    ebcov:guard "phase=unstarted" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Interpretation; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=unstarted, then phase ≔ started. Startup places the initial configuration."@en ;
+    rdfs:label "startup placeInitial"@en .
+
+scxml:EventB-startup-placeInitial-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Startup_flag.bum" ;
+    ebcov:rodinElement "placeInitial" ;
+    ebcov:guard "phase=unstarted" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "placed ≔ TRUE" ;
+    ebcov:refines "placeInitial" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Interpretation; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=unstarted, then phase ≔ started and placed ≔ TRUE."@en ;
+    rdfs:label "startup placeInitial refinement"@en .
+
+scxml:EventB-startup-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "Startup_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Interpretation; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=started exactly when placed is TRUE."@en ;
+    rdfs:label "startup gluing invariant"@en .
+
+scxml:EventB-startup-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Startup_flag.bum" ;
+    ebcov:rodinElement "placed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed records that the initial configuration is in force. It is not a second situation class."@en ;
+    rdfs:label "startup flag"@en .

@@ -1,0 +1,47 @@
+machine RaiseQueue_flag /* The same guards. processedRaise records that the queued event was processed. */
+
+refines RaiseQueue
+
+sees ScxmlRaise
+
+variables
+  phase /* Retained from the abstract machine. */
+  processedRaise /* The raised event was processed after the block. Not a second instruction. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag processedRaise∈BOOL /* The flag is Boolean. */
+  @glue phase=processed⇔processedRaise=TRUE /* Gluing invariant. Processed is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag processedRaise ≔ FALSE
+  end
+
+  event raiseNow /* The same in-block guard. The event is not processed yet. */
+  refines raiseNow
+  any blockRunning
+  where
+  @grd_phase phase=pending
+  @grd_block_type blockRunning∈BOOL
+  @grd_block blockRunning=TRUE
+  then
+  @act_phase phase ≔ queued
+  @act_flag processedRaise ≔ FALSE
+  end
+
+  event processRaised /* The same after-block guard, and record the processing. */
+  refines processRaised
+  any blockRunning
+  where
+  @grd_phase phase=queued
+  @grd_block_type blockRunning∈BOOL
+  @grd_done blockRunning=FALSE
+  then
+  @act_phase phase ≔ processed
+  @act_flag processedRaise ≔ TRUE
+  end
+
+end

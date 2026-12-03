@@ -1,0 +1,98 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML raise is processed after the block
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#raise-queue-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML raise is processed after the block"@en ;
+    rdfs:comment "Clause 4.2 places a raised event on the internal queue and does not process it until the current block has finished."@en .
+
+scxml:EventB-raise-queue-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlRaise.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending, queued, or processed."@en ;
+    rdfs:label "raise-queue phase"@en .
+
+scxml:EventB-raise-queue-raiseNow a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Raise ;
+    ebcov:rodinComponent "RaiseQueue.bum" ;
+    ebcov:rodinElement "raiseNow" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "blockRunning∈BOOL" ;
+    ebcov:guard "blockRunning=TRUE" ;
+    ebcov:action "phase ≔ queued" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Raise; class: Transition; claim: phase=pending and the block is still running, then phase ≔ queued. Raise stays an instruction."@en ;
+    rdfs:label "raise-queue raiseNow"@en .
+
+scxml:EventB-raise-queue-processRaised a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:QueuedEvent ;
+    ebcov:rodinComponent "RaiseQueue.bum" ;
+    ebcov:rodinElement "processRaised" ;
+    ebcov:guard "phase=queued" ;
+    ebcov:guard "blockRunning∈BOOL" ;
+    ebcov:guard "blockRunning=FALSE" ;
+    ebcov:action "phase ≔ processed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; class: Transition; claim: phase=queued and the block has finished, then phase ≔ processed."@en ;
+    rdfs:label "raise-queue processRaised"@en .
+
+scxml:EventB-raise-queue-raiseNow-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Raise ;
+    ebcov:rodinComponent "RaiseQueue_flag.bum" ;
+    ebcov:rodinElement "raiseNow" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "blockRunning∈BOOL" ;
+    ebcov:guard "blockRunning=TRUE" ;
+    ebcov:action "phase ≔ queued" ;
+    ebcov:action "processedRaise ≔ FALSE" ;
+    ebcov:refines "raiseNow" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Raise; class: Transition; claim: phase=pending and the block is still running, then phase ≔ queued and the event is not processed."@en ;
+    rdfs:label "raise-queue raiseNow refinement"@en .
+
+scxml:EventB-raise-queue-processRaised-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:QueuedEvent ;
+    ebcov:rodinComponent "RaiseQueue_flag.bum" ;
+    ebcov:rodinElement "processRaised" ;
+    ebcov:guard "phase=queued" ;
+    ebcov:guard "blockRunning∈BOOL" ;
+    ebcov:guard "blockRunning=FALSE" ;
+    ebcov:action "phase ≔ processed" ;
+    ebcov:action "processedRaise ≔ TRUE" ;
+    ebcov:refines "processRaised" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; class: Transition; claim: phase=queued and the block has finished, then phase ≔ processed and processedRaise ≔ TRUE."@en ;
+    rdfs:label "raise-queue processRaised refinement"@en .
+
+scxml:EventB-raise-queue-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:QueuedEvent ;
+    ebcov:rodinComponent "RaiseQueue_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#QueuedEvent; class: Transition; claim: phase=processed exactly when processedRaise is TRUE."@en ;
+    rdfs:label "raise-queue gluing invariant"@en .
+
+scxml:EventB-raise-queue-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RaiseQueue_flag.bum" ;
+    ebcov:rodinElement "processedRaise" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: processedRaise records that the raised event was processed. The raise instruction is not that event."@en ;
+    rdfs:label "raise-queue flag"@en .

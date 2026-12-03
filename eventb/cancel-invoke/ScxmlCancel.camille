@@ -1,0 +1,13 @@
+context ScxmlCancel /* Shallow context for cancelling an invocation during exit. Phase is machine state. The invocation stays distinct from the transition. */
+
+sets
+  Phase /* The invocation is ongoing, or exit has cancelled it. */
+
+constants
+  ongoing
+  cancelled
+
+axioms
+  @phases partition(Phase,{ongoing},{cancelled}) /* Still running, or cancelled because its state was exited. */
+
+end

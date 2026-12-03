@@ -1,0 +1,14 @@
+context ScxmlInvoke /* Shallow context for invoke timing. Phase is machine state. The invoke instruction stays disjoint from the run. */
+
+sets
+  Phase /* Before the macrostep finishes, after it finishes, or invoke has started. */
+
+constants
+  beforeMacrostep
+  macrostepDone
+  invoked
+
+axioms
+  @phases partition(Phase,{beforeMacrostep},{macrostepDone},{invoked}) /* The three phases of this timing law. */
+
+end

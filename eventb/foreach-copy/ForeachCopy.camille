@@ -1,0 +1,24 @@
+machine ForeachCopy /* takeCopy replaces the source location with the iteration collection. It does not step an index. */
+
+sees ScxmlForeachCopy
+
+variables
+  phase /* Whether foreach is walking a copy. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ source
+  end
+
+  event takeCopy /* Iterate a shallow copy of the collection. Clause 4.6. */
+  where
+  @grd_phase phase=source
+  then
+  @act_phase phase ≔ copied
+  end
+
+end

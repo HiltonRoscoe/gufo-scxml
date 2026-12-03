@@ -1,0 +1,13 @@
+context ScxmlFinalHalt /* Shallow context for halting on a top-level final. Phase is machine state, not a gUFO class. */
+
+sets
+  Phase /* Running or halted. Not an OWL class. */
+
+constants
+  running
+  halted
+
+axioms
+  @phases partition(Phase,{running},{halted}) /* Processing continues, or it has halted. */
+
+end

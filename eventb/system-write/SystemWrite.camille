@@ -1,0 +1,27 @@
+machine SystemWrite /* rejectWrite is enabled when the attempt targets a system variable. */
+
+sees ScxmlSystemWrite
+
+variables
+  phase /* Whether a system-variable write has been rejected. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ stable
+  end
+
+  event rejectWrite /* Fail a write of a system variable and queue the error. Clause 5.10. */
+  any targetsSystem
+  where
+  @grd_phase phase=stable
+  @grd_target_type targetsSystem∈BOOL
+  @grd_target targetsSystem=TRUE
+  then
+  @act_phase phase ≔ signaled
+  end
+
+end

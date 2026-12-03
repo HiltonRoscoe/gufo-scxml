@@ -1,0 +1,26 @@
+machine HistoryRestore /* expand replaces a pending history marker by one of the two stored depths. */
+
+sees ScxmlHistory
+
+variables
+  phase /* Whether history has been replaced, and at which depth. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event expand /* Replace the history marker by its stored configuration. Clause 3.10. */
+  any depth
+  where
+  @grd_phase phase=pending
+  @grd_depth_type depth∈HistoryType
+  then
+  @act_phase phase:∈{deepRestored,shallowRestored}
+  end
+
+end
