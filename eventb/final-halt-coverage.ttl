@@ -1,0 +1,101 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML halt on a top-level final
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#final-halt-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML halt on a top-level final"@en ;
+    rdfs:comment "Clause 3.13 halts processing after a top-level final is entered, and a transition is enabled only while processing has not halted."@en .
+
+scxml:EventB-final-halt-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlFinalHalt.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is running or halted."@en ;
+    rdfs:label "final-halt phase"@en .
+
+scxml:EventB-final-halt-halt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "FinalHalt.bum" ;
+    ebcov:rodinElement "halt" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "topLevelFinal∈BOOL" ;
+    ebcov:guard "topLevelFinal=TRUE" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Interpretation; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=running and a top-level final was entered, then phase ≔ halted."@en ;
+    rdfs:label "final-halt halt"@en .
+
+scxml:EventB-final-halt-take a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "FinalHalt.bum" ;
+    ebcov:rodinElement "take" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "topLevelFinal∈BOOL" ;
+    ebcov:guard "topLevelFinal=FALSE" ;
+    ebcov:action "phase ≔ running" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=running and no top-level final was entered, then phase stays running. A transition is not enabled after the halt."@en ;
+    rdfs:label "final-halt take"@en .
+
+scxml:EventB-final-halt-halt-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "FinalHalt_flag.bum" ;
+    ebcov:rodinElement "halt" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "topLevelFinal∈BOOL" ;
+    ebcov:guard "topLevelFinal=TRUE" ;
+    ebcov:action "phase ≔ halted" ;
+    ebcov:action "stopped ≔ TRUE" ;
+    ebcov:refines "halt" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Interpretation; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=running and a top-level final was entered, then phase ≔ halted and stopped ≔ TRUE."@en ;
+    rdfs:label "final-halt halt refinement"@en .
+
+scxml:EventB-final-halt-take-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "FinalHalt_flag.bum" ;
+    ebcov:rodinElement "take" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "topLevelFinal∈BOOL" ;
+    ebcov:guard "topLevelFinal=FALSE" ;
+    ebcov:action "phase ≔ running" ;
+    ebcov:action "stopped ≔ FALSE" ;
+    ebcov:refines "take" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=running and no top-level final was entered, then phase stays running and stopped stays FALSE."@en ;
+    rdfs:label "final-halt take refinement"@en .
+
+scxml:EventB-final-halt-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "FinalHalt_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Interpretation; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=halted exactly when stopped is TRUE."@en ;
+    rdfs:label "final-halt gluing invariant"@en .
+
+scxml:EventB-final-halt-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FinalHalt_flag.bum" ;
+    ebcov:rodinElement "stopped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: stopped records that processing halted. It is not a second situation class."@en ;
+    rdfs:label "final-halt flag"@en .

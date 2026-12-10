@@ -1,0 +1,53 @@
+machine DoneEvent_flag /* raiseDoneCompound is a final child of a compound state. raiseDoneParallel also requires every sibling to be final. */
+
+refines DoneEvent
+
+sees ScxmlDone
+
+variables
+  phase /* Retained from the abstract machine. */
+  doneQueued /* The completion event was queued. Not a second event class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag doneQueued∈BOOL /* The flag is Boolean. */
+  @glue phase=queued⇔doneQueued=TRUE /* Gluing invariant. Queued is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ open
+  @init_flag doneQueued ≔ FALSE
+  end
+
+  event raiseDoneCompound /* A final child of a compound state queues done.state.id. */
+  refines raiseDone
+  any enteredFinal parentKind
+  where
+  @grd_phase phase=open
+  @grd_entered_type enteredFinal∈BOOL
+  @grd_entered enteredFinal=TRUE
+  @grd_parent_type parentKind∈ParentKind
+  @grd_compound parentKind=compoundParent
+  then
+  @act_phase phase ≔ queued
+  @act_flag doneQueued ≔ TRUE
+  end
+
+  event raiseDoneParallel /* Every child of a parallel state is final, so done.state.id is queued for that parallel. */
+  refines raiseDone
+  any enteredFinal parentKind siblingsFinal
+  where
+  @grd_phase phase=open
+  @grd_entered_type enteredFinal∈BOOL
+  @grd_entered enteredFinal=TRUE
+  @grd_parent_type parentKind∈ParentKind
+  @grd_parallel parentKind=parallelParent
+  @grd_siblings_type siblingsFinal∈BOOL
+  @grd_siblings siblingsFinal=TRUE
+  then
+  @act_phase phase ≔ queued
+  @act_flag doneQueued ≔ TRUE
+  end
+
+end

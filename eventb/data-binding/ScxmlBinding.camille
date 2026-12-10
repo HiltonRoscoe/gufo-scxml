@@ -1,0 +1,17 @@
+context ScxmlBinding /* Shallow context for binding time. Binding is machine state: the recommendation names early and late, and they are not OWL individuals. Phase is machine state. */
+
+sets
+  Phase /* The initial value is absent, or it has been assigned. */
+  Binding /* Early or late binding. Not an OWL enumeration. */
+
+constants
+  unassigned
+  assigned
+  early
+  late
+
+axioms
+  @phases partition(Phase,{unassigned},{assigned}) /* No initial value yet, or the initial value is assigned. */
+  @bindings partition(Binding,{early},{late}) /* The two binding times the recommendation names. */
+
+end

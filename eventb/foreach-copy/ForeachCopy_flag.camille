@@ -1,0 +1,32 @@
+machine ForeachCopy_flag /* The same guard. copyHeld records the shallow copy. No action writes an index. */
+
+refines ForeachCopy
+
+sees ScxmlForeachCopy
+
+variables
+  phase /* Retained from the abstract machine. */
+  copyHeld /* The iteration collection is a shallow copy. Not the index. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag copyHeld∈BOOL /* The flag is Boolean. */
+  @glue phase=copied⇔copyHeld=TRUE /* Gluing invariant. Copied is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ source
+  @init_flag copyHeld ≔ FALSE
+  end
+
+  event takeCopy /* The same guard, and record the copy. */
+  refines takeCopy
+  where
+  @grd_phase phase=source
+  then
+  @act_phase phase ≔ copied
+  @act_flag copyHeld ≔ TRUE
+  end
+
+end

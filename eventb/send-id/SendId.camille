@@ -1,0 +1,26 @@
+machine SendId /* issueId issues the identifier when the element executes. Initialization leaves it unissued. */
+
+sees ScxmlSendId
+
+variables
+  phase /* Whether this element has been executed. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ loaded
+  end
+
+  event issueId /* Generate the identifier when the element is executed. Clause 3.14. */
+  any elementKind
+  where
+  @grd_phase phase=loaded
+  @grd_kind_type elementKind∈ExecutedElement
+  then
+  @act_phase phase ≔ executed
+  end
+
+end

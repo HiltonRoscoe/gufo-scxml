@@ -1,0 +1,82 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML block stop on error
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#block-error-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML block stop on error"@en ;
+    rdfs:comment "Clause 4.9 does not process the remaining elements of a block after one element raises an error. Clause 4.6 stops foreach the same way."@en .
+
+scxml:EventB-block-error-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlBlock.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is inBlock or blocked."@en ;
+    rdfs:label "block-error phase"@en .
+
+scxml:EventB-block-error-continueBlock a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:ExecutableContent ;
+    ebcov:rodinComponent "BlockError.bum" ;
+    ebcov:rodinElement "continueBlock" ;
+    ebcov:guard "phase=inBlock" ;
+    ebcov:action "phase:∈{inBlock,blocked}" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent; class: Transition; claim: phase=inBlock, then phase is inBlock or blocked. The instruction stays an instruction."@en ;
+    rdfs:label "block-error continueBlock"@en .
+
+scxml:EventB-block-error-continue_ok-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:ExecutableContent ;
+    ebcov:rodinComponent "BlockError_flag.bum" ;
+    ebcov:rodinElement "continue_ok" ;
+    ebcov:guard "phase=inBlock" ;
+    ebcov:action "phase ≔ inBlock" ;
+    ebcov:action "errorRaised ≔ FALSE" ;
+    ebcov:refines "continueBlock" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent; class: Transition; claim: phase=inBlock and no error was raised, then phase stays inBlock."@en ;
+    rdfs:label "block-error continue_ok refinement"@en .
+
+scxml:EventB-block-error-continue_fail-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:ExecutableContent ;
+    ebcov:rodinComponent "BlockError_flag.bum" ;
+    ebcov:rodinElement "continue_fail" ;
+    ebcov:guard "phase=inBlock" ;
+    ebcov:action "phase ≔ blocked" ;
+    ebcov:action "errorRaised ≔ TRUE" ;
+    ebcov:refines "continueBlock" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent; class: Transition; claim: phase=inBlock and an element raised an error, then phase ≔ blocked. Remaining elements are not processed."@en ;
+    rdfs:label "block-error continue_fail refinement"@en .
+
+scxml:EventB-block-error-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:ExecutableContent ;
+    ebcov:rodinComponent "BlockError_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#ExecutableContent; class: Transition; claim: phase=blocked exactly when errorRaised is TRUE."@en ;
+    rdfs:label "block-error gluing invariant"@en .
+
+scxml:EventB-block-error-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BlockError_flag.bum" ;
+    ebcov:rodinElement "errorRaised" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: errorRaised records that an element stopped the block. The error name is not the subject."@en ;
+    rdfs:label "block-error flag"@en .

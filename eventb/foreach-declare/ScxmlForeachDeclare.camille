@@ -1,0 +1,13 @@
+context ScxmlForeachDeclare /* Shallow context for declaring foreach variables. Phase is machine state. Declaring them does not advance an index. */
+
+sets
+  Phase /* The variable is absent, or it has been declared. */
+
+constants
+  absent
+  declared
+
+axioms
+  @phases partition(Phase,{absent},{declared}) /* Not declared, or declared before iteration. */
+
+end

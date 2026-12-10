@@ -1,0 +1,73 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML cancel invocations on exit
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#cancel-invoke-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML cancel invocations on exit"@en ;
+    rdfs:comment "Clause 3.13 cancels ongoing invocations when their state is exited."@en .
+
+scxml:EventB-cancel-invoke-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlCancel.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is ongoing or cancelled."@en ;
+    rdfs:label "cancel-invoke phase"@en .
+
+scxml:EventB-cancel-invoke-cancelOngoing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rodinComponent "CancelInvoke.bum" ;
+    ebcov:rodinElement "cancelOngoing" ;
+    ebcov:guard "phase=ongoing" ;
+    ebcov:guard "exiting∈BOOL" ;
+    ebcov:guard "exiting=TRUE" ;
+    ebcov:action "phase ≔ cancelled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Transition; claim: phase=ongoing and the state is being exited, then phase ≔ cancelled."@en ;
+    rdfs:label "cancel-invoke cancelOngoing"@en .
+
+scxml:EventB-cancel-invoke-cancelOngoing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rodinComponent "CancelInvoke_flag.bum" ;
+    ebcov:rodinElement "cancelOngoing" ;
+    ebcov:guard "phase=ongoing" ;
+    ebcov:guard "exiting∈BOOL" ;
+    ebcov:guard "exiting=TRUE" ;
+    ebcov:action "phase ≔ cancelled" ;
+    ebcov:action "invocationCancelled ≔ TRUE" ;
+    ebcov:refines "cancelOngoing" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Transition; claim: phase=ongoing and the state is being exited, then phase ≔ cancelled and invocationCancelled ≔ TRUE."@en ;
+    rdfs:label "cancel-invoke cancelOngoing refinement"@en .
+
+scxml:EventB-cancel-invoke-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rodinComponent "CancelInvoke_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Transition; claim: phase=cancelled exactly when invocationCancelled is TRUE."@en ;
+    rdfs:label "cancel-invoke gluing invariant"@en .
+
+scxml:EventB-cancel-invoke-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CancelInvoke_flag.bum" ;
+    ebcov:rodinElement "invocationCancelled" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: invocationCancelled records the cancellation. The invocation stays distinct from the transition."@en ;
+    rdfs:label "cancel-invoke flag"@en .

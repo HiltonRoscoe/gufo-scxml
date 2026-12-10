@@ -1,0 +1,13 @@
+context ScxmlStartup /* Shallow context for startup. Phase is machine state, not a gUFO class. */
+
+sets
+  Phase /* Before startup, or the initial configuration has been placed. */
+
+constants
+  unstarted
+  started
+
+axioms
+  @phases partition(Phase,{unstarted},{started}) /* Not yet started, or the initial configuration is in force. */
+
+end

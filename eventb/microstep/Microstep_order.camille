@@ -1,0 +1,53 @@
+machine Microstep_order /* Exit, then the transition content, then entry. Each event refines advance and keeps the abstract guard. The flag records that entry has completed. */
+
+refines Microstep
+
+sees ScxmlMicrostep
+
+variables
+  phase /* Retained from the abstract machine. */
+  enteredState /* Entry has completed. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag enteredState∈BOOL /* The flag is Boolean. */
+  @glue phase=entered⇔enteredState=TRUE /* Gluing invariant. The entered phase is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ ready
+  @init_flag enteredState ≔ FALSE
+  end
+
+  event exitStates /* Exit every state in the exit set before executable content runs. Clause 3.13. */
+  refines advance
+  where
+  @grd_open phase∈{ready,exited,contentDone}
+  @grd_ready phase=ready
+  then
+  @act_phase phase ≔ exited
+  @act_flag enteredState ≔ FALSE
+  end
+
+  event executeContent /* Executable content of the transitions runs only after exit. Clause 3.13. */
+  refines advance
+  where
+  @grd_open phase∈{ready,exited,contentDone}
+  @grd_exited phase=exited
+  then
+  @act_phase phase ≔ contentDone
+  @act_flag enteredState ≔ FALSE
+  end
+
+  event enterStates /* Entry runs only after executable content. Clause 3.13. */
+  refines advance
+  where
+  @grd_open phase∈{ready,exited,contentDone}
+  @grd_content phase=contentDone
+  then
+  @act_phase phase ≔ entered
+  @act_flag enteredState ≔ TRUE
+  end
+
+end

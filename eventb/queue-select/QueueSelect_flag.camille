@@ -1,0 +1,51 @@
+machine QueueSelect_flag /* consumeInternal is that guard. consumeExternal also requires a completed macrostep. Neither event adds NULL as a queued event. */
+
+refines QueueSelect
+
+sees ScxmlQueue
+
+variables
+  phase /* Retained from the abstract machine. */
+  consumedEvent /* A queued event was consumed. Not a second event class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag consumedEvent∈BOOL /* The flag is Boolean. */
+  @glue phase=consumed⇔consumedEvent=TRUE /* Gluing invariant. Consumed is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ held
+  @init_flag consumedEvent ≔ FALSE
+  end
+
+  event consumeInternal /* An internal event, and only when the eventless set is empty. */
+  refines consume
+  any nullEnabled queueKind
+  where
+  @grd_phase phase=held
+  @grd_null_type nullEnabled∈BOOL
+  @grd_null nullEnabled=FALSE
+  @grd_queue_type queueKind∈QueueKind
+  @grd_internal queueKind=internalQueue
+  then
+  @act_phase phase ≔ consumed
+  @act_flag consumedEvent ≔ TRUE
+  end
+
+  event consumeExternal /* An external event only after the macrostep, which already requires an empty eventless set. */
+  refines consume
+  any nullEnabled macrostepComplete
+  where
+  @grd_phase phase=held
+  @grd_null_type nullEnabled∈BOOL
+  @grd_null nullEnabled=FALSE
+  @grd_macro_type macrostepComplete∈BOOL
+  @grd_macro macrostepComplete=TRUE
+  then
+  @act_phase phase ≔ consumed
+  @act_flag consumedEvent ≔ TRUE
+  end
+
+end

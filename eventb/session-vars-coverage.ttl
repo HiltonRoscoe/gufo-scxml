@@ -1,0 +1,64 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML session variables
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#session-vars-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML session variables"@en ;
+    rdfs:comment "Clause 5.10 binds _sessionid, _name, and _ioprocessors when the document is loaded and keeps them bound until the session ends."@en .
+
+scxml:EventB-session-vars-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlSession.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is unbound or bound."@en ;
+    rdfs:label "session-vars phase"@en .
+
+scxml:EventB-session-vars-bindSession a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "SessionVars.bum" ;
+    ebcov:rodinElement "bindSession" ;
+    ebcov:guard "phase=unbound" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=unbound, then phase ≔ bound. The variables stay bound for the session."@en ;
+    rdfs:label "session-vars bindSession"@en .
+
+scxml:EventB-session-vars-bindSession-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "SessionVars_flag.bum" ;
+    ebcov:rodinElement "bindSession" ;
+    ebcov:guard "phase=unbound" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "sessionBound ≔ TRUE" ;
+    ebcov:refines "bindSession" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=unbound, then phase ≔ bound and sessionBound ≔ TRUE. No event returns them to unbound."@en ;
+    rdfs:label "session-vars bindSession refinement"@en .
+
+scxml:EventB-session-vars-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "SessionVars_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=bound exactly when sessionBound is TRUE."@en ;
+    rdfs:label "session-vars gluing invariant"@en .
+
+scxml:EventB-session-vars-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SessionVars_flag.bum" ;
+    ebcov:rodinElement "sessionBound" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: sessionBound records _sessionid, _name, and _ioprocessors. It is not _event."@en ;
+    rdfs:label "session-vars flag"@en .

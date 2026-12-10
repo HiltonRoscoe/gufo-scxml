@@ -1,0 +1,68 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML protected system variables
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#system-write-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML protected system variables"@en ;
+    rdfs:comment "Clause 5.10 rejects an attempt to change a system variable and queues error.execution."@en .
+
+scxml:EventB-system-write-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlSystemWrite.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is stable or signaled."@en ;
+    rdfs:label "system-write phase"@en .
+
+scxml:EventB-system-write-rejectWrite a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "SystemWrite.bum" ;
+    ebcov:rodinElement "rejectWrite" ;
+    ebcov:guard "phase=stable" ;
+    ebcov:guard "targetsSystem∈BOOL" ;
+    ebcov:guard "targetsSystem=TRUE" ;
+    ebcov:action "phase ≔ signaled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#ErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=stable and the write targets a system variable, then phase ≔ signaled."@en ;
+    rdfs:label "system-write rejectWrite"@en .
+
+scxml:EventB-system-write-rejectWrite-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "SystemWrite_flag.bum" ;
+    ebcov:rodinElement "rejectWrite" ;
+    ebcov:guard "phase=stable" ;
+    ebcov:guard "targetsSystem∈BOOL" ;
+    ebcov:guard "targetsSystem=TRUE" ;
+    ebcov:action "phase ≔ signaled" ;
+    ebcov:action "signaledError ≔ TRUE" ;
+    ebcov:refines "rejectWrite" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#ErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=stable and the write targets a system variable, then phase ≔ signaled and signaledError ≔ TRUE."@en ;
+    rdfs:label "system-write rejectWrite refinement"@en .
+
+scxml:EventB-system-write-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:SystemVariable ;
+    ebcov:rodinComponent "SystemWrite_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#ErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#SystemVariable; class: Transition; claim: phase=signaled exactly when signaledError is TRUE."@en ;
+    rdfs:label "system-write gluing invariant"@en .
+
+scxml:EventB-system-write-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SystemWrite_flag.bum" ;
+    ebcov:rodinElement "signaledError" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: signaledError records the queued error. The error name is not the subject."@en ;
+    rdfs:label "system-write flag"@en .

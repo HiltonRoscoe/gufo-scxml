@@ -1,0 +1,26 @@
+machine DataBinding /* assignInitial stores the initial value while it is still absent. The binding time is the concrete guard. */
+
+sees ScxmlBinding
+
+variables
+  phase /* Whether the initial value has been assigned. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unassigned
+  end
+
+  event assignInitial /* Assign an initial value that is not yet stored. Clause 5.3.3. */
+  any binding
+  where
+  @grd_phase phase=unassigned
+  @grd_binding_type binding∈Binding
+  then
+  @act_phase phase ≔ assigned
+  end
+
+end

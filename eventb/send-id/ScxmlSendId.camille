@@ -1,0 +1,17 @@
+context ScxmlSendId /* Shallow context for an identifier issued at execution. ExecutedElement is machine state for send and invoke. Phase is machine state. Load does not issue the identifier. */
+
+sets
+  Phase /* The document is loaded, or this element has been executed. */
+  ExecutedElement /* A send element or an invoke element. Not an OWL enumeration. */
+
+constants
+  loaded
+  executed
+  sendElement
+  invokeElement
+
+axioms
+  @phases partition(Phase,{loaded},{executed}) /* Loaded without a fresh identifier, or the element has been executed. */
+  @elements partition(ExecutedElement,{sendElement},{invokeElement}) /* The two elements whose identifiers are generated at execution, and no other. */
+
+end

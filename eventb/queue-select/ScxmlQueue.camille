@@ -1,0 +1,17 @@
+context ScxmlQueue /* Shallow context for queue selection. Phase and QueueKind are machine state. NULL is not a queued-event individual. */
+
+sets
+  Phase /* Held on a queue, or consumed. */
+  QueueKind /* Internal or external queue. Not an OWL class. */
+
+constants
+  held
+  consumed
+  internalQueue
+  externalQueue
+
+axioms
+  @phases partition(Phase,{held},{consumed}) /* Waiting, or removed for a transition. */
+  @queues partition(QueueKind,{internalQueue},{externalQueue}) /* The internal queue and the external queue. */
+
+end

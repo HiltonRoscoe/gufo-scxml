@@ -1,0 +1,73 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML eventless transition
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#eventless-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML eventless transition"@en ;
+    rdfs:comment "Clauses 3.12.1 and 3.13 take an eventless transition when NULL enables one, before a queued event is removed."@en .
+
+scxml:EventB-eventless-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlEventless.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is checking or taken."@en ;
+    rdfs:label "eventless phase"@en .
+
+scxml:EventB-eventless-takeNull a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "EventlessTake.bum" ;
+    ebcov:rodinElement "takeNull" ;
+    ebcov:guard "phase=checking" ;
+    ebcov:guard "nullEnables∈BOOL" ;
+    ebcov:guard "nullEnables=TRUE" ;
+    ebcov:action "phase ≔ taken" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=checking and NULL enables a non-empty set, then phase ≔ taken."@en ;
+    rdfs:label "eventless takeNull"@en .
+
+scxml:EventB-eventless-takeNull-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "EventlessTake_flag.bum" ;
+    ebcov:rodinElement "takeNull" ;
+    ebcov:guard "phase=checking" ;
+    ebcov:guard "nullEnables∈BOOL" ;
+    ebcov:guard "nullEnables=TRUE" ;
+    ebcov:action "phase ≔ taken" ;
+    ebcov:action "tookEventless ≔ TRUE" ;
+    ebcov:refines "takeNull" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=checking and NULL enables a non-empty set, then phase ≔ taken and tookEventless ≔ TRUE."@en ;
+    rdfs:label "eventless takeNull refinement"@en .
+
+scxml:EventB-eventless-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "EventlessTake_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=taken exactly when tookEventless is TRUE."@en ;
+    rdfs:label "eventless gluing invariant"@en .
+
+scxml:EventB-eventless-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EventlessTake_flag.bum" ;
+    ebcov:rodinElement "tookEventless" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: tookEventless records an eventless transition. It is not a queued event and NULL is not added to an enumeration."@en ;
+    rdfs:label "eventless flag"@en .

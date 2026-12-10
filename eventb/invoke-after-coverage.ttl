@@ -1,0 +1,93 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML invoke after a macrostep
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#invoke-after-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML invoke after a macrostep"@en ;
+    rdfs:comment "Clause 3.13 executes invoke handlers only after the macrostep that entered their states."@en .
+
+scxml:EventB-invoke-after-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlInvoke.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is beforeMacrostep, macrostepDone, or invoked."@en ;
+    rdfs:label "invoke-after phase"@en .
+
+scxml:EventB-invoke-after-finishMacrostep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "InvokeAfter.bum" ;
+    ebcov:rodinElement "finishMacrostep" ;
+    ebcov:guard "phase=beforeMacrostep" ;
+    ebcov:action "phase ≔ macrostepDone" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=beforeMacrostep, then phase ≔ macrostepDone."@en ;
+    rdfs:label "invoke-after finishMacrostep"@en .
+
+scxml:EventB-invoke-after-runInvoke a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rodinComponent "InvokeAfter.bum" ;
+    ebcov:rodinElement "runInvoke" ;
+    ebcov:guard "phase=macrostepDone" ;
+    ebcov:action "phase ≔ invoked" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Transition; claim: phase=macrostepDone, then phase ≔ invoked. Invoke stays an instruction."@en ;
+    rdfs:label "invoke-after runInvoke"@en .
+
+scxml:EventB-invoke-after-finishMacrostep-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Configuration ;
+    ebcov:rodinComponent "InvokeAfter_flag.bum" ;
+    ebcov:rodinElement "finishMacrostep" ;
+    ebcov:guard "phase=beforeMacrostep" ;
+    ebcov:action "phase ≔ macrostepDone" ;
+    ebcov:action "invokedNow ≔ FALSE" ;
+    ebcov:refines "finishMacrostep" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#Transition; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Configuration; class: Transition; claim: phase=beforeMacrostep, then phase ≔ macrostepDone and invokedNow stays FALSE."@en ;
+    rdfs:label "invoke-after finishMacrostep refinement"@en .
+
+scxml:EventB-invoke-after-runInvoke-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rodinComponent "InvokeAfter_flag.bum" ;
+    ebcov:rodinElement "runInvoke" ;
+    ebcov:guard "phase=macrostepDone" ;
+    ebcov:action "phase ≔ invoked" ;
+    ebcov:action "invokedNow ≔ TRUE" ;
+    ebcov:refines "runInvoke" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Transition; claim: phase=macrostepDone, then phase ≔ invoked and invokedNow ≔ TRUE."@en ;
+    rdfs:label "invoke-after runInvoke refinement"@en .
+
+scxml:EventB-invoke-after-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Invoke ;
+    ebcov:rodinComponent "InvokeAfter_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Invoke; class: Transition; claim: phase=invoked exactly when invokedNow is TRUE."@en ;
+    rdfs:label "invoke-after gluing invariant"@en .
+
+scxml:EventB-invoke-after-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InvokeAfter_flag.bum" ;
+    ebcov:rodinElement "invokedNow" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: invokedNow records that invoke has started. The instruction is not the run."@en ;
+    rdfs:label "invoke-after flag"@en .

@@ -1,0 +1,32 @@
+machine ForeachDeclare_flag /* The same guard. variableDeclared records the declaration. No action steps an index. */
+
+refines ForeachDeclare
+
+sees ScxmlForeachDeclare
+
+variables
+  phase /* Retained from the abstract machine. */
+  variableDeclared /* The missing variable was declared. Not an index value. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag variableDeclared∈BOOL /* The flag is Boolean. */
+  @glue phase=declared⇔variableDeclared=TRUE /* Gluing invariant. Declared is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ absent
+  @init_flag variableDeclared ≔ FALSE
+  end
+
+  event declareMissing /* The same guard, and record the declaration. */
+  refines declareMissing
+  where
+  @grd_phase phase=absent
+  then
+  @act_phase phase ≔ declared
+  @act_flag variableDeclared ≔ TRUE
+  end
+
+end

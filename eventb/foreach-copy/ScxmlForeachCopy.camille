@@ -1,0 +1,13 @@
+context ScxmlForeachCopy /* Shallow context for the foreach iteration collection. Phase is machine state. The index step is not an action of this machine. */
+
+sets
+  Phase /* The source location, or the shallow copy being iterated. */
+
+constants
+  source
+  copied
+
+axioms
+  @phases partition(Phase,{source},{copied}) /* The location, or the copy foreach walks. */
+
+end

@@ -1,0 +1,172 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML send targets
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#send-target-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML send targets"@en ;
+    rdfs:comment "Clause 6.2 and appendix C.1 place a send on the internal queue, on an external queue, or queue error.communication when the session is missing."@en .
+
+scxml:EventB-send-target-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlSendTarget.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending, internallyQueued, externallyQueued, or rejected."@en ;
+    rdfs:label "send-target phase"@en .
+
+scxml:EventB-send-target-kind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlSendTarget.buc" ;
+    ebcov:rodinElement "Target" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: target is internalTarget, namedSession, parentSession, invokeSession, or senderExternal. Machine state for the targets the recommendation names."@en ;
+    rdfs:label "send target"@en .
+
+scxml:EventB-send-target-route a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget.bum" ;
+    ebcov:rodinElement "route" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "sessionKnown∈BOOL" ;
+    ebcov:action "phase:∈{internallyQueued,externallyQueued,rejected}" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=pending, then phase is internallyQueued, externallyQueued, or rejected."@en ;
+    rdfs:label "send-target route"@en .
+
+scxml:EventB-send-target-routeInternal-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "routeInternal" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "sessionKnown∈BOOL" ;
+    ebcov:guard "target=internalTarget" ;
+    ebcov:action "phase ≔ internallyQueued" ;
+    ebcov:action "rejectedSend ≔ FALSE" ;
+    ebcov:refines "route" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=pending and the target is internal, then phase ≔ internallyQueued."@en ;
+    rdfs:label "send-target routeInternal refinement"@en .
+
+scxml:EventB-send-target-routeSender-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "routeSender" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "sessionKnown∈BOOL" ;
+    ebcov:guard "target=senderExternal" ;
+    ebcov:action "phase ≔ externallyQueued" ;
+    ebcov:action "rejectedSend ≔ FALSE" ;
+    ebcov:refines "route" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=pending and no target was given, then phase ≔ externallyQueued on the sending session."@en ;
+    rdfs:label "send-target routeSender refinement"@en .
+
+scxml:EventB-send-target-routeNamed-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "routeNamed" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "sessionKnown∈BOOL" ;
+    ebcov:guard "target=namedSession" ;
+    ebcov:guard "sessionKnown=TRUE" ;
+    ebcov:action "phase ≔ externallyQueued" ;
+    ebcov:action "rejectedSend ≔ FALSE" ;
+    ebcov:refines "route" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=pending, the target is a named session, and that session is present, then phase ≔ externallyQueued."@en ;
+    rdfs:label "send-target routeNamed refinement"@en .
+
+scxml:EventB-send-target-routeParent-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "routeParent" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "sessionKnown∈BOOL" ;
+    ebcov:guard "target=parentSession" ;
+    ebcov:guard "sessionKnown=TRUE" ;
+    ebcov:action "phase ≔ externallyQueued" ;
+    ebcov:action "rejectedSend ≔ FALSE" ;
+    ebcov:refines "route" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=pending, the target is the parent, and that session is present, then phase ≔ externallyQueued."@en ;
+    rdfs:label "send-target routeParent refinement"@en .
+
+scxml:EventB-send-target-routeInvoke-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "routeInvoke" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "sessionKnown∈BOOL" ;
+    ebcov:guard "target=invokeSession" ;
+    ebcov:guard "sessionKnown=TRUE" ;
+    ebcov:action "phase ≔ externallyQueued" ;
+    ebcov:action "rejectedSend ≔ FALSE" ;
+    ebcov:refines "route" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=pending, the target is the invoking session, and that session is present, then phase ≔ externallyQueued."@en ;
+    rdfs:label "send-target routeInvoke refinement"@en .
+
+scxml:EventB-send-target-routeMissing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "routeMissing" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "sessionKnown∈BOOL" ;
+    ebcov:guard "target∈{namedSession,parentSession,invokeSession}" ;
+    ebcov:guard "sessionKnown=FALSE" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "rejectedSend ≔ TRUE" ;
+    ebcov:refines "route" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/scxml#ErrorEvent; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=pending and the named, parent, or invoking session is missing, then phase ≔ rejected."@en ;
+    rdfs:label "send-target routeMissing refinement"@en .
+
+scxml:EventB-send-target-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Send ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Send; class: Transition; claim: phase=rejected exactly when rejectedSend is TRUE."@en ;
+    rdfs:label "send-target gluing invariant"@en .
+
+scxml:EventB-send-target-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SendTarget_flag.bum" ;
+    ebcov:rodinElement "rejectedSend" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: rejectedSend records error.communication. The error name is not the subject."@en ;
+    rdfs:label "send-target flag"@en .

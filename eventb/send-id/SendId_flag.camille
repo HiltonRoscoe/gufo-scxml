@@ -1,0 +1,47 @@
+machine SendId_flag /* issueSend requires a send element. issueInvoke requires an invoke element. Both keep the abstract guard. Load still does not issue the identifier. */
+
+refines SendId
+
+sees ScxmlSendId
+
+variables
+  phase /* Retained from the abstract machine. */
+  idIssued /* A fresh identifier was issued at execution. Not a second instruction. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag idIssued∈BOOL /* The flag is Boolean. */
+  @glue phase=executed⇔idIssued=TRUE /* Gluing invariant. Executed is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ loaded
+  @init_flag idIssued ≔ FALSE
+  end
+
+  event issueSend /* A send identifier is generated when send is executed. */
+  refines issueId
+  any elementKind
+  where
+  @grd_phase phase=loaded
+  @grd_kind_type elementKind∈ExecutedElement
+  @grd_send elementKind=sendElement
+  then
+  @act_phase phase ≔ executed
+  @act_flag idIssued ≔ TRUE
+  end
+
+  event issueInvoke /* An invoke identifier is generated when invoke is executed. */
+  refines issueId
+  any elementKind
+  where
+  @grd_phase phase=loaded
+  @grd_kind_type elementKind∈ExecutedElement
+  @grd_invoke elementKind=invokeElement
+  then
+  @act_phase phase ≔ executed
+  @act_flag idIssued ≔ TRUE
+  end
+
+end

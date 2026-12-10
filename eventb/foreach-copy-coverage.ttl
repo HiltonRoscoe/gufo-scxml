@@ -1,0 +1,64 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix scxml: <https://hiltonroscoe.com/ns/gufo/scxml#> .
+
+# SCXML foreach shallow copy
+# Not part of the reasoned ontology. The machine module does not import this
+# document or the vocabulary. The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#
+# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/scxml#foreach-copy-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SCXML foreach shallow copy"@en ;
+    rdfs:comment "Clause 4.6 iterates a shallow copy. The index step is recorded and is not replaced by this flag."@en .
+
+scxml:EventB-foreach-copy-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScxmlForeachCopy.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is source or copied."@en ;
+    rdfs:label "foreach-copy phase"@en .
+
+scxml:EventB-foreach-copy-takeCopy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject scxml:Foreach ;
+    ebcov:rodinComponent "ForeachCopy.bum" ;
+    ebcov:rodinElement "takeCopy" ;
+    ebcov:guard "phase=source" ;
+    ebcov:action "phase ≔ copied" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Foreach; class: Transition; claim: phase=source, then phase ≔ copied. Foreach walks a shallow copy."@en ;
+    rdfs:label "foreach-copy takeCopy"@en .
+
+scxml:EventB-foreach-copy-takeCopy-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Foreach ;
+    ebcov:rodinComponent "ForeachCopy_flag.bum" ;
+    ebcov:rodinElement "takeCopy" ;
+    ebcov:guard "phase=source" ;
+    ebcov:action "phase ≔ copied" ;
+    ebcov:action "copyHeld ≔ TRUE" ;
+    ebcov:refines "takeCopy" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Foreach; class: Transition; claim: phase=source, then phase ≔ copied and copyHeld ≔ TRUE. The index step is not this action."@en ;
+    rdfs:label "foreach-copy takeCopy refinement"@en .
+
+scxml:EventB-foreach-copy-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject scxml:Foreach ;
+    ebcov:rodinComponent "ForeachCopy_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/scxml#Foreach; class: Transition; claim: phase=copied exactly when copyHeld is TRUE."@en ;
+    rdfs:label "foreach-copy gluing invariant"@en .
+
+scxml:EventB-foreach-copy-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ForeachCopy_flag.bum" ;
+    ebcov:rodinElement "copyHeld" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: copyHeld records the shallow copy. It does not stand for the next index."@en ;
+    rdfs:label "foreach-copy flag"@en .

@@ -1,0 +1,41 @@
+machine BlockError_flag /* continue_ok stays in the block only while no error was raised. continue_fail stops the block. Later elements are not enabled from blocked. */
+
+refines BlockError
+
+sees ScxmlBlock
+
+variables
+  phase /* Retained from the abstract machine. */
+  errorRaised /* An element raised an error. Not a second event class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag errorRaised∈BOOL /* The flag is Boolean. */
+  @glue phase=blocked⇔errorRaised=TRUE /* Gluing invariant. Blocked is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ inBlock
+  @init_flag errorRaised ≔ FALSE
+  end
+
+  event continue_ok /* Process the next element while the block has not raised an error. */
+  refines continueBlock
+  where
+  @grd_phase phase=inBlock
+  then
+  @act_phase phase ≔ inBlock
+  @act_flag errorRaised ≔ FALSE
+  end
+
+  event continue_fail /* An element raised an error, so the remaining elements of the block are not processed. */
+  refines continueBlock
+  where
+  @grd_phase phase=inBlock
+  then
+  @act_phase phase ≔ blocked
+  @act_flag errorRaised ≔ TRUE
+  end
+
+end

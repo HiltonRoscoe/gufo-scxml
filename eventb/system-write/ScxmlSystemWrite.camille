@@ -1,0 +1,13 @@
+context ScxmlSystemWrite /* Shallow context for a refused write of a system variable. Phase is machine state. The error name is a guard, not the subject. */
+
+sets
+  Phase /* No failed write yet, or the error has been queued. */
+
+constants
+  stable
+  signaled
+
+axioms
+  @phases partition(Phase,{stable},{signaled}) /* Untouched, or the write was rejected. */
+
+end

@@ -1,0 +1,51 @@
+machine DataBinding_flag /* assign_early requires early binding. assign_late requires late binding, first entry, and a point before onentry. */
+
+refines DataBinding
+
+sees ScxmlBinding
+
+variables
+  phase /* Retained from the abstract machine. */
+  valueAssigned /* The initial value was assigned. Not a second data item. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag valueAssigned∈BOOL /* The flag is Boolean. */
+  @glue phase=assigned⇔valueAssigned=TRUE /* Gluing invariant. Assigned is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unassigned
+  @init_flag valueAssigned ≔ FALSE
+  end
+
+  event assign_early /* Early binding assigns the initial value at initialization. */
+  refines assignInitial
+  any binding
+  where
+  @grd_phase phase=unassigned
+  @grd_binding_type binding∈Binding
+  @grd_early binding=early
+  then
+  @act_phase phase ≔ assigned
+  @act_flag valueAssigned ≔ TRUE
+  end
+
+  event assign_late /* Late binding assigns the initial value on first entry, before onentry. */
+  refines assignInitial
+  any binding firstEntry beforeOnentry
+  where
+  @grd_phase phase=unassigned
+  @grd_binding_type binding∈Binding
+  @grd_late binding=late
+  @grd_first_type firstEntry∈BOOL
+  @grd_first firstEntry=TRUE
+  @grd_before_type beforeOnentry∈BOOL
+  @grd_before beforeOnentry=TRUE
+  then
+  @act_phase phase ≔ assigned
+  @act_flag valueAssigned ≔ TRUE
+  end
+
+end

@@ -1,0 +1,32 @@
+machine LoadId_flag /* The same guard. issuedAtLoad records the identifier. Execution-time identifiers are not this event. */
+
+refines LoadId
+
+sees ScxmlLoadId
+
+variables
+  phase /* Retained from the abstract machine. */
+  issuedAtLoad /* The identifier was generated at load. Not a second constraint. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag issuedAtLoad∈BOOL /* The flag is Boolean. */
+  @glue phase=issued⇔issuedAtLoad=TRUE /* Gluing invariant. Issued is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag issuedAtLoad ≔ FALSE
+  end
+
+  event issueAtLoad /* The same load guard, and record the identifier. */
+  refines issueAtLoad
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ issued
+  @act_flag issuedAtLoad ≔ TRUE
+  end
+
+end

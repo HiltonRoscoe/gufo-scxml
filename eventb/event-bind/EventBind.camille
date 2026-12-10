@@ -1,0 +1,31 @@
+machine EventBind /* bind is the first event taken off a queue. rebind keeps _event bound when another event is processed. Initialization does not bind it. */
+
+sees ScxmlEventBind
+
+variables
+  phase /* Whether _event is bound. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unbound
+  end
+
+  event bind /* Bind _event when the first event is taken from a queue. Clause 5.10. */
+  where
+  @grd_phase phase=unbound
+  then
+  @act_phase phase ≔ bound
+  end
+
+  event rebind /* Keep _event bound to the event now being processed. Clause 5.10. */
+  where
+  @grd_phase phase=bound
+  then
+  @act_phase phase ≔ bound
+  end
+
+end
