@@ -1,0 +1,8 @@
+{
+  "title": "gufo-scxml",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "machine": "machine.ttl"
+  }
+}
